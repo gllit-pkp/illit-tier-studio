@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff1f8">
+<meta name="description" content="ILLITの楽曲を自分だけの基準で並べる、ファンメイドのティアメーカー。">
+<title>ILLIT TIER STUDIO</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f5f7;--paper:#fff;--paper-soft:#fbf9fb;--ink:#302833;--muted:#756b77;--soft:#918793;
+  --line:#e9e3ea;--line-strong:#d9cfda;--plum:#5a4661;--plum-2:#755e7d;--pink:#ead2df;--pink-2:#f7eaf0;
+  --mint:#e1eee7;--lav:#ebe6f3;--shadow:0 16px 40px rgba(57,43,61,.07);--r:20px;
+  --tier-s:#e9c5d3;--tier-a:#efd9bd;--tier-b:#efe8bd;--tier-c:#d9e9dd;--tier-d:#d9e3f0;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid rgba(117,94,125,.38);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}.app{width:min(1420px,calc(100% - 48px));margin:auto;padding:22px 0 50px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 0 17px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;min-width:0}.brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#e9cfdd,#ddd8ed);display:grid;place-items:center;color:#654e6b;font-size:20px;font-weight:900}.brand-text{display:grid;gap:2px}.brand-name{font-size:12px;font-weight:900;letter-spacing:.16em}.brand-tag{font-size:9px;color:var(--soft);letter-spacing:.15em}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}.save-label{font-size:10px;color:var(--muted);padding-right:7px;white-space:nowrap}.action{min-height:38px;padding:8px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:11px;font-weight:800;transition:.16s}.action:hover{border-color:#cfc0d2;background:#fcf9fc;transform:translateY(-1px)}.action.primary{background:var(--plum);border-color:var(--plum);color:#fff}.action.primary:hover{background:#493750}.action.subtle{background:var(--pink-2);border-color:#efdee7;color:#664c60}.action.icon{width:38px;padding:0;font-size:15px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:28px 2px 21px}.eyebrow{font-size:9px;font-weight:900;letter-spacing:.22em;color:#92738f}.intro h1{margin:8px 0 7px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(29px,4vw,43px);font-weight:500;letter-spacing:-.035em;color:#433748}.intro p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}.intro-side{text-align:right;min-width:130px}.intro-side strong{display:block;font-size:26px;letter-spacing:-.05em;color:var(--plum);font-variant-numeric:tabular-nums}.intro-side span{font-size:9px;font-weight:800;letter-spacing:.13em;color:var(--soft)}
+.progress-line{height:5px;border-radius:10px;background:#e9e3eb;overflow:hidden;margin-top:8px}.progress-line span{display:block;height:100%;width:0;background:linear-gradient(90deg,#d8a9bf,#b9aecf);border-radius:inherit;transition:width .2s}
+.shared-banner{display:none;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 14px;border:1px solid #dbcfe3;border-radius:15px;background:#f1edf6;color:#52445a;font-size:11px}.shared-banner.show{display:flex}.shared-copy{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.shared-actions{display:flex;gap:7px;flex-wrap:wrap}.shared-banner .action{min-height:32px;padding:6px 10px;font-size:10px}
+.mobile-tabs{display:none}.layout{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(390px,.9fr);gap:17px;align-items:start}.panel{min-width:0;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);box-shadow:var(--shadow)}
+.library{overflow:hidden}.library-head{padding:19px 19px 13px;border-bottom:1px solid var(--line)}.section-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-kicker{font-size:9px;font-weight:900;letter-spacing:.18em;color:#92758e}.section-title{margin:5px 0 0;font-size:17px;font-weight:850;letter-spacing:-.025em}.counter{padding:5px 9px;border-radius:30px;background:#f3edf4;color:#6d5873;font-size:10px;font-weight:850;white-space:nowrap}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:13px 17px 10px}.search{position:relative;min-width:0}.search input{width:100%;height:40px;padding:9px 13px 9px 37px;border:1px solid var(--line);border-radius:12px;background:#fcfbfc;color:var(--ink);font-size:12px;outline:none}.search input:focus{border-color:#bda9c3;box-shadow:0 0 0 3px rgba(117,94,125,.1)}.search:before{content:"⌕";position:absolute;left:13px;top:7px;color:#95869a;font-size:20px;line-height:1}.sort-select{height:40px;max-width:145px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:#fcfbfc;color:var(--muted);font-size:11px}
+.filter-row{display:flex;gap:6px;padding:0 17px 12px;overflow-x:auto;scrollbar-width:none}.filter-row::-webkit-scrollbar{display:none}.filter{flex:0 0 auto;padding:7px 10px;border:1px solid transparent;border-radius:9px;background:#f6f3f6;color:#766b78;font-size:11px;font-weight:800;white-space:nowrap}.filter.active{background:#eee7f1;border-color:#ded2e2;color:#59445f}.filter small{margin-left:4px;opacity:.72;font-size:9px}
+.selected-strip{display:none;margin:0 17px 13px;padding:12px;border:1px solid #dcd0e2;border-radius:14px;background:linear-gradient(120deg,#faf5f8,#f5f2fa)}.selected-strip.show{display:block;position:sticky;top:7px;z-index:10;box-shadow:0 8px 22px rgba(57,43,61,.10)}.selected-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.selected-meta{min-width:0}.selected-title{font-size:13px;font-weight:850;overflow-wrap:anywhere}.selected-release{margin-top:2px;font-size:9px;color:var(--muted)}.selected-close{width:28px;height:28px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--muted);font-size:16px}.rank-options{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rank-option{min-width:42px;height:34px;padding:0 12px;border:1px solid rgba(70,55,70,.08);border-radius:9px;color:#3d3440;font-size:11px;font-weight:950;transition:transform .12s,box-shadow .12s}.rank-option:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(54,42,58,.12)}.rank-option.current{outline:2px solid #66536d;outline-offset:2px}.strip-tool{height:32px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--muted);font-size:9px;font-weight:800}
+.library-summary{display:flex;justify-content:space-between;gap:9px;padding:0 18px 9px;color:var(--soft);font-size:9px}.track-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 16px 17px}.track-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;color:var(--ink);transition:transform .15s,border-color .15s,box-shadow .15s}.track-card:hover{transform:translateY(-2px);border-color:#cdbdd1;box-shadow:0 9px 20px rgba(57,43,61,.1)}.track-select:focus-visible{outline:3px solid rgba(117,94,125,.55)!important;outline-offset:-4px!important;border-radius:12px}.track-card.selected{border:2px solid #796181;box-shadow:0 0 0 3px rgba(121,97,129,.12)}.track-card.is-ranked .rank-mark{display:grid}.track-art{position:relative;aspect-ratio:1.36/1;background:linear-gradient(135deg,#ead7e2,#ddd9ed 55%,#d9e8e0);overflow:hidden}.track-art img{width:100%;height:100%;object-fit:cover;display:block}.track-art.no-art:before{content:'ILLIT';position:absolute;left:10px;top:10px;color:rgba(74,58,80,.55);font:900 11px Georgia,serif;letter-spacing:.22em}.ranked-track.no-art:before{content:'ILLIT';position:absolute;left:8px;top:8px;color:rgba(74,58,80,.45);font:900 9px Georgia,serif;letter-spacing:.16em}.track-art:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(30,22,32,.48));pointer-events:none}.rank-mark{display:none;position:absolute;left:7px;top:7px;z-index:2;min-width:23px;height:23px;padding:0 5px;place-items:center;border-radius:7px;background:rgba(255,255,255,.94);color:#4e3f54;font-size:10px;font-weight:950;box-shadow:0 2px 8px rgba(28,20,30,.12)}.track-body{display:grid;gap:3px;padding:9px 9px 10px;min-height:58px}.track-title{font-size:11px;font-weight:850;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.track-release{font-size:9px;color:var(--muted);line-height:1.3;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.track-actions{position:absolute;right:6px;top:6px;z-index:3;display:flex;gap:4px}.mini-action{width:25px;height:25px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.66);border-radius:8px;background:rgba(35,27,38,.68);color:#fff;font-size:10px;font-weight:900;text-decoration:none;backdrop-filter:blur(7px)}.mini-action:hover{background:rgba(35,27,38,.9)}.track-card[draggable="true"]{cursor:grab}.track-card.dragging{opacity:.45}
+.empty-state{padding:35px 15px;text-align:center;color:var(--muted);font-size:11px;line-height:1.7}.empty-state strong{display:block;margin-bottom:5px;color:var(--ink);font-size:13px}.empty-state span{display:block;max-width:360px;margin:0 auto}.empty-state .action{margin-top:14px}
+.board{position:sticky;top:14px;padding:18px;overflow:hidden}.board-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}.board-name-wrap{min-width:0;flex:1}.board-title{width:100%;border:0;border-bottom:1px solid transparent;padding:2px 0 6px;background:transparent;color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:600;letter-spacing:-.03em;outline:none}.board-title:focus{border-bottom-color:#bfaac6}.board-subtitle{margin-top:4px;color:var(--muted);font-size:9px}.board-meta{text-align:right;white-space:nowrap}.board-meta strong{display:block;font-size:18px;color:var(--plum);font-variant-numeric:tabular-nums}.board-meta span{font-size:8px;color:var(--soft);letter-spacing:.12em;font-weight:800}
+.board-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.board-toolbar-note{font-size:9px;color:var(--muted)}.text-button{padding:5px 7px;border:0;background:transparent;color:#715a79;font-size:9px;font-weight:850}.text-button:hover{text-decoration:underline}.tier-list{display:grid;gap:8px}.tier-row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px;min-height:94px}.tier-label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(65,49,60,.07);border-radius:13px;padding:8px 4px;color:#453a48}.tier-label input[type="text"]{width:100%;min-width:0;border:0;background:transparent;color:inherit;text-align:center;font-size:22px;font-weight:950;letter-spacing:-.05em;outline:none}.tier-label input[type="color"]{width:22px;height:15px;padding:0;border:1px solid rgba(50,40,50,.16);border-radius:5px;background:transparent;cursor:pointer}.tier-remove{position:absolute;right:4px;top:3px;width:19px;height:19px;border:0;border-radius:6px;background:rgba(255,255,255,.65);color:#6d5e70;font-size:13px;opacity:.62}.tier-remove:hover,.tier-remove:focus-visible{opacity:1}.tier-drop{display:flex;align-content:flex-start;align-items:flex-start;flex-wrap:wrap;gap:6px;min-width:0;min-height:94px;padding:7px;border:1px dashed #ddd4df;border-radius:13px;background:#fcfbfc;transition:.15s}.tier-drop.drag-over{border-color:#9b7fa2;background:#f7f1f8;box-shadow:inset 0 0 0 2px rgba(122,96,130,.1)}.tier-placeholder{align-self:center;margin:auto;color:#a89eaa;font-size:10px;pointer-events:none}.ranked-track{position:relative;width:104px;height:76px;flex:0 0 auto;overflow:hidden;border:1px solid rgba(50,40,50,.08);border-radius:9px;background:linear-gradient(135deg,#ead7e2,#ddd9ed 55%,#d9e8e0);cursor:grab}.ranked-track img{width:100%;height:100%;object-fit:cover;display:block}.ranked-track:focus-visible{outline:3px solid #8c7595;outline-offset:2px}.ranked-track:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(24,19,26,.76));pointer-events:none}.ranked-track span{position:absolute;z-index:1;left:6px;right:23px;bottom:6px;color:white;font-size:10px;font-weight:850;line-height:1.25;text-shadow:0 1px 4px rgba(0,0,0,.45);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ranked-track .remove-track{position:absolute;z-index:3;right:4px;top:4px;width:20px;height:20px;border:1px solid rgba(255,255,255,.65);border-radius:6px;background:rgba(35,27,38,.7);color:#fff;font-size:12px}.board-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}.board-actions-left{display:flex;gap:5px;flex-wrap:wrap}.small-button{min-height:32px;padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#6f6073;font-size:9px;font-weight:800}.small-button:hover{background:#faf6fa;border-color:#d4c5d8}.small-button.primary{background:#f0e9f3;border-color:#e4d7e8;color:#5d4665}
+.tier-settings{display:none;margin-top:11px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbf9fb}.tier-settings.show{display:block}.tier-settings-title{margin-bottom:8px;color:var(--muted);font-size:9px;font-weight:850}.tier-settings-list{display:grid;gap:6px}.tier-setting{display:flex;align-items:center;gap:8px}.tier-setting input[type=text]{width:70px;height:30px;border:1px solid var(--line);border-radius:7px;padding:5px 8px;font-size:10px}.tier-setting input[type=color]{width:27px;height:24px;border:0;background:transparent}.tier-setting span{flex:1;color:var(--muted);font-size:9px}
+.preview-toggle{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#66526d;font-size:9px;font-weight:850}.preview-toggle[aria-pressed="true"]{background:#eee7f1;border-color:#cfc0d7}.preview-dock{position:fixed;z-index:50;right:14px;bottom:14px;width:244px;padding:9px;border:1px solid #dcd2df;border-radius:15px;background:rgba(255,255,255,.97);box-shadow:0 14px 40px rgba(38,27,42,.22);backdrop-filter:blur(15px)}.preview-dock[hidden]{display:none}.preview-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}.preview-name{min-width:0;font-size:9px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.preview-close{width:24px;height:24px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}#ytPreviewPlayer{width:220px;height:200px;min-width:200px;min-height:200px;border-radius:9px;overflow:hidden;background:#17131a}.preview-help{margin:6px 1px 0;font-size:8px;line-height:1.45;color:var(--soft)}
+.footer{padding:18px 5px 0;text-align:center;color:#807681;font-size:9px;line-height:1.8}.toast{position:fixed;z-index:120;left:50%;bottom:20px;transform:translate(-50%,12px);padding:10px 15px;border-radius:30px;background:#493b4e;color:#fff;font-size:10px;opacity:0;pointer-events:none;transition:.18s;box-shadow:0 8px 25px rgba(40,29,43,.2)}.toast.show{opacity:1;transform:translate(-50%,0)}
+body.shared-mode .edit-only{display:none!important}
+@media(max-width:1050px){.app{width:min(100% - 30px,900px)}.layout{grid-template-columns:minmax(0,1fr) minmax(345px,.92fr)}.track-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ranked-track{width:94px}.board{padding:14px}}
+@media(max-width:760px){body[data-mobile-view="library"] .board{display:none}body[data-mobile-view="board"] .library{display:none}.app{width:calc(100% - 20px);padding:11px 0 35px}.header{padding-bottom:11px;gap:8px}.brand-mark{width:34px;height:34px}.brand-name{font-size:10px}.brand-tag{font-size:8px}.save-label{display:none}.header-actions{gap:5px}.action{min-height:34px;padding:7px 9px;font-size:9px}.action.icon{width:34px}.intro{padding:19px 2px 14px;align-items:center}.intro h1{font-size:29px}.intro p{font-size:10px}.intro-side{min-width:90px}.intro-side strong{font-size:22px}.intro-side span{font-size:8px}.mobile-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 11px;padding:4px;border:1px solid var(--line);border-radius:12px;background:#f0edf1}.mobile-tab{min-height:37px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:10px;font-weight:850}.mobile-tab.active{background:#fff;color:var(--plum);box-shadow:0 2px 8px rgba(50,40,55,.08)}.layout{grid-template-columns:minmax(0,1fr);gap:0}.board{position:static;padding:13px}.library{max-height:none}.library-head{padding:14px 13px 11px}.tools{grid-template-columns:minmax(0,1fr) auto;padding:10px 11px 8px}.search input,.sort-select{height:38px}.sort-select{max-width:114px}.filter-row{padding:0 11px 10px;gap:5px}.filter{padding:7px 9px;font-size:9px}.selected-strip{margin:0 11px 10px;padding:10px}.selected-title{font-size:11px}.rank-option{height:33px;min-width:39px}.library-summary{padding:0 12px 8px;font-size:8px}.track-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 10px 12px}.track-art{aspect-ratio:1.55/1}.track-body{min-height:54px;padding:8px}.track-title{font-size:10px}.track-release{font-size:8px}.tier-row{grid-template-columns:47px minmax(0,1fr);gap:6px;min-height:86px}.tier-drop{min-height:86px;padding:5px;gap:5px}.tier-label input[type=text]{font-size:19px}.ranked-track{width:88px;height:72px}.board-title{font-size:19px}.board-actions{align-items:flex-start;flex-wrap:wrap}.preview-dock{right:7px;bottom:7px;width:232px;padding:8px}#ytPreviewPlayer{width:212px;height:200px}.shared-banner{align-items:flex-start;flex-direction:column}.shared-actions{width:100%}}
+@media(max-width:380px){.brand-tag{display:none}.intro h1{font-size:26px}.intro p{max-width:225px}.tools{grid-template-columns:1fr}.sort-select{max-width:none;width:100%;height:34px}.track-grid{gap:7px}.track-art{aspect-ratio:1.35/1}.ranked-track{width:78px}.tier-row{grid-template-columns:43px minmax(0,1fr)}}
+
+
+/* ===== ILLIT DREAMY PLAYGROUND / visual refresh ===== */
+:root{
+  color-scheme:light;
+  --bg:#fff8fc;--paper:rgba(255,255,255,.91);--paper-soft:#fffafd;--ink:#352642;--muted:#71617d;--soft:#87788e;
+  --line:#eaddec;--line-strong:#d9c9e5;--plum:#624477;--plum-2:#8665a1;--pink:#f5c3dc;--pink-2:#fff0f7;
+  --mint:#ccefdc;--lav:#d9c9ff;--shadow:0 18px 46px rgba(91,61,117,.11);--r:25px;
+  --tier-s:#f5c3dc;--tier-a:#d9c9ff;--tier-b:#ffe8a8;--tier-c:#ccefdc;--tier-d:#ccecff;
+}
+html{background:var(--bg)}
+body{
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(255,198,222,.46),transparent 27rem),
+    radial-gradient(ellipse at 92% 12%,rgba(209,194,255,.39),transparent 29rem),
+    radial-gradient(ellipse at 78% 82%,rgba(194,234,248,.32),transparent 30rem),
+    linear-gradient(160deg,#fff9fc 0%,#fbf8ff 48%,#f5fbff 100%);
+  font-family:"Arial Rounded MT Bold","Avenir Next","Trebuchet MS","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.27;background-image:radial-gradient(rgba(132,103,158,.20) .7px,transparent .7px);background-size:18px 18px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.app{position:relative;width:min(1450px,calc(100% - 52px));padding-top:19px}
+.header{position:relative;padding:0 1px 16px;border-bottom:1px dashed #ddcce5}
+.brand{gap:13px}
+.brand-mark{position:relative;width:44px;height:44px;border:2px solid rgba(255,255,255,.95);border-radius:16px;background:linear-gradient(145deg,#ffd2e6 0%,#d9c8ff 58%,#c8eff5 100%);box-shadow:0 5px 0 #eadced,0 9px 18px rgba(114,76,139,.16);color:#67417d;font-family:Georgia,serif;font-size:27px;transform:rotate(-7deg);transition:transform .25s}
+.brand:hover .brand-mark{transform:rotate(7deg) scale(1.06)}
+.brand-name{font-size:13px;letter-spacing:.15em;color:#4b345e;font-weight:1000}
+.brand-tag{width:max-content;max-width:100%;padding:3px 7px;border-radius:20px;background:#f4eaff;color:#806395;font-size:8px;font-weight:900;letter-spacing:.12em}
+.header-actions{gap:8px}
+.action{min-height:39px;padding:9px 14px;border:1.5px solid #e5d5eb;border-radius:14px;background:rgba(255,255,255,.86);color:#5c476c;font-size:11px;font-weight:900;box-shadow:0 3px 0 rgba(221,204,231,.65);transition:transform .16s,box-shadow .16s,background .16s}
+.action:hover{transform:translateY(-2px);border-color:#cbb5df;background:#fff;box-shadow:0 5px 0 rgba(221,204,231,.7)}
+.action:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(221,204,231,.7)}
+.action.primary{border-color:#65467f;background:linear-gradient(135deg,#76518d,#594272);color:white;box-shadow:0 4px 0 #e1d2eb,0 8px 18px rgba(91,66,114,.18)}
+.action.primary:hover{background:linear-gradient(135deg,#86629e,#62477d)}
+.action.subtle{background:#fff0f7;border-color:#f0d2e1;color:#7b4c69}
+.action.icon{width:39px;padding:0;font-size:17px}
+.save-label{color:#75637f;font-size:10px;font-weight:800}
+.intro{
+  position:relative;isolation:isolate;overflow:hidden;align-items:center;
+  margin:22px 0 18px;padding:29px 31px 28px;
+  border:1.5px solid rgba(255,255,255,.95);border-radius:30px;
+  background:linear-gradient(112deg,rgba(255,229,240,.93) 0%,rgba(242,231,255,.93) 53%,rgba(224,246,252,.93) 100%);
+  box-shadow:0 9px 0 rgba(226,211,236,.55),0 18px 34px rgba(105,76,127,.08);
+}
+.intro:before{content:"";position:absolute;z-index:-1;width:230px;height:230px;right:95px;top:-145px;border:1px solid rgba(255,255,255,.65);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.13),0 0 0 39px rgba(255,255,255,.10)}
+.intro:after{content:"✦";position:absolute;z-index:-1;right:245px;top:14px;color:rgba(255,255,255,.72);font-size:80px;line-height:1;text-shadow:0 5px 20px rgba(140,98,165,.10);animation:star-drift 5s ease-in-out infinite}
+.intro>div:first-child{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;margin-bottom:3px;padding:6px 10px;border:1px solid rgba(255,255,255,.78);border-radius:30px;background:rgba(255,255,255,.55);color:#79588c;font-size:9px;font-weight:1000;letter-spacing:.15em}
+.intro h1{margin:8px 0 7px;color:#422e58;font-family:"Arial Rounded MT Bold","Trebuchet MS","Yu Gothic",sans-serif;font-size:clamp(31px,4.2vw,48px);font-weight:1000;letter-spacing:-.055em;text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.intro p{color:#695873;font-size:13px;font-weight:700}
+.intro-side{position:relative;z-index:1;min-width:155px;padding:14px 17px;border:1px solid rgba(255,255,255,.9);border-radius:22px;background:rgba(255,255,255,.58);text-align:left;box-shadow:0 6px 18px rgba(130,93,151,.07);backdrop-filter:blur(10px)}
+.intro-side strong{color:#64467d;font-size:30px;font-weight:1000;letter-spacing:-.06em}
+.intro-side span{color:#806b8b;font-size:9px;font-weight:1000;letter-spacing:.12em}
+.progress-line{height:8px;margin-top:9px;border:2px solid rgba(255,255,255,.85);background:#eadff1}
+.progress-line span{background:linear-gradient(90deg,#f39ec4,#b89aea,#91d4e6)}
+.shared-banner{border:1.5px solid #d8c6ee;border-radius:18px;background:linear-gradient(110deg,#f8edff,#fff0f7);box-shadow:0 5px 0 #eee2f3;color:#543f68}
+.mobile-tabs{border:1.5px solid #e6d8ef;border-radius:17px;background:rgba(246,238,251,.9);box-shadow:inset 0 2px 4px rgba(94,67,118,.04)}
+.mobile-tab{border-radius:13px;color:#786582;font-weight:950}
+.mobile-tab.active{background:linear-gradient(135deg,#fff,#fff7fc);color:#64447c;box-shadow:0 3px 0 #ead9ef,0 5px 12px rgba(95,69,116,.09)}
+.layout{gap:19px}
+.panel{position:relative;border:1.5px solid rgba(255,255,255,.98);border-radius:26px;background:rgba(255,255,255,.88);box-shadow:0 9px 0 rgba(227,214,236,.52),0 18px 40px rgba(91,64,113,.09);backdrop-filter:blur(12px)}
+.library{overflow:hidden}
+.library-head{padding:20px 20px 14px;border-bottom:1px dashed #e7d8ed;background:linear-gradient(115deg,rgba(255,239,247,.78),rgba(245,239,255,.72))}
+.section-kicker{display:inline-flex;padding:4px 8px;border-radius:20px;background:#f3e8fb;color:#795a90;font-size:9px;font-weight:1000;letter-spacing:.15em}
+.section-title{margin:7px 0 0;color:#463454;font-size:19px;font-weight:1000;letter-spacing:-.04em}
+.counter{border:1px solid #efdae9;background:#fff0f7;color:#874f70;font-size:10px;font-weight:1000}
+.tools{padding:14px 17px 10px}
+.search input{height:43px;border:1.5px solid #eaddec;border-radius:15px;background:#fffafd;color:#3f304c;font-size:12px;font-weight:650}
+.search input:focus{border-color:#c49cda;box-shadow:0 0 0 4px rgba(189,151,215,.14)}
+.search:before{top:9px;color:#9b7cb0}
+.sort-select{height:43px;border:1.5px solid #eaddec;border-radius:14px;background:#fffafd;color:#6f5c7c}
+.filter-row{gap:7px;padding-left:17px;padding-right:17px}
+.filter{border:1px solid #eee4f1;border-radius:20px;background:#f8f2fa;color:#796a83;font-size:10px;font-weight:900;transition:.15s}
+.filter:hover{border-color:#d9c3e7;background:#fff}
+.filter.active{border-color:#d8c1e8;background:linear-gradient(120deg,#eddcff,#ffe8f2);color:#5d4175;box-shadow:0 2px 0 #e6d7ee}
+.selected-strip{border:1.5px solid #d9c4ea;border-radius:18px;background:linear-gradient(120deg,#fff0f7,#f2eaff 65%,#e9f8fc);box-shadow:0 5px 0 rgba(223,205,237,.55)}
+.selected-title{color:#493357;font-size:14px;font-weight:1000}
+.selected-release{color:#806d8a;font-size:10px}
+.selected-close{border:1px solid #e4d5ea;border-radius:10px;background:#fff;color:#795b8d}
+.rank-options{gap:8px}
+.rank-option{min-width:45px;height:37px;border:1.5px solid rgba(88,61,102,.10);border-radius:12px;color:#463550;font-size:12px;font-weight:1000;box-shadow:0 3px 0 rgba(80,55,90,.08);transition:transform .13s,box-shadow .13s}
+.rank-option:hover{transform:translateY(-2px);box-shadow:0 5px 0 rgba(80,55,90,.10)}
+.strip-tool{height:34px;border:1.5px solid #e8d9ef;border-radius:11px;background:#fff;color:#6c557b;font-size:10px}
+.library-summary{color:#87758e;font-size:10px;font-weight:750}
+.track-grid{gap:12px;padding:0 16px 19px}
+.track-card{border:1.5px solid #ebdfee;border-radius:18px;background:#fff;box-shadow:0 3px 0 rgba(224,211,233,.50);transition:transform .18s,border-color .18s,box-shadow .18s}
+.track-card:hover{transform:translateY(-4px) rotate(-.35deg);border-color:#d5b9e7;box-shadow:0 7px 0 rgba(221,203,234,.72),0 12px 22px rgba(91,64,113,.11)}
+.track-card.selected{border:2px solid #a986c7;box-shadow:0 0 0 4px rgba(200,168,225,.20),0 5px 0 #e6d6ef}
+.track-card.is-ranked .track-body:after{content:"✓ IN YOUR LIST";display:inline-block;width:max-content;margin-top:2px;padding:2px 6px;border-radius:9px;background:#e9f7ee;color:#4d8064;font-size:7px;font-weight:1000;letter-spacing:.08em}
+.track-art{aspect-ratio:1.28/1;background:linear-gradient(135deg,#ffcce1 0%,#d8caff 48%,#c7eef5 100%)}
+.track-art.no-art{background:radial-gradient(circle at 50% 46%,rgba(255,255,255,.84) 0 13%,transparent 14%),linear-gradient(135deg,#ffd7e8,#ded2ff 58%,#cdeef4)}
+.track-art.no-art:before{content:"✧";z-index:2;left:50%;top:43%;transform:translate(-50%,-50%);color:rgba(111,73,137,.60);font:normal 54px Georgia,serif;letter-spacing:0;text-shadow:0 2px 0 rgba(255,255,255,.8)}
+.track-art:after{background:linear-gradient(transparent 55%,rgba(41,27,52,.50));}
+.track-body{padding:10px 10px 11px;min-height:66px;gap:4px}
+.track-title{color:#3d2d4e;font-size:12px;font-weight:950;line-height:1.35}
+.track-release{color:#806d8c;font-size:9px;font-weight:700}
+.track-actions{right:7px;top:7px;gap:5px}
+.mini-action{width:28px;height:28px;border:1.5px solid rgba(255,255,255,.85);border-radius:10px;background:rgba(75,49,94,.72);box-shadow:0 2px 5px rgba(39,27,49,.15);font-size:10px}
+.mini-action:hover{background:#593f70;transform:translateY(-1px)}
+.rank-mark{border:1.5px solid rgba(255,255,255,.9);border-radius:9px;color:#4d365e;font-weight:1000}
+.empty-state{padding:30px 15px;text-align:center;color:#806d8c}
+.board{padding:20px;overflow:hidden}
+.board:before{content:"✦";position:absolute;right:19px;top:10px;color:rgba(201,171,222,.30);font-size:37px;pointer-events:none}
+.board-head{position:relative;margin-bottom:15px}
+.board-title{border-bottom:1px dashed transparent;color:#453153;font-family:"Arial Rounded MT Bold","Trebuchet MS","Yu Gothic",sans-serif;font-size:23px;font-weight:1000;letter-spacing:-.04em}
+.board-title:focus{border-bottom-color:#b998cf}
+.board-subtitle{color:#826f8d;font-size:10px;font-weight:650}
+.board-meta strong{color:#694782;font-size:21px;font-weight:1000}
+.board-meta span{color:#927b9d;font-size:9px;font-weight:950}
+.board-toolbar{padding:9px 11px;border-radius:13px;background:linear-gradient(110deg,#fff0f7,#f4edff);}
+.board-toolbar-note{color:#80688e;font-size:10px;font-weight:800}
+.text-button{border:1px solid #e2d2ec;border-radius:10px;background:#fff;color:#6d4e83;font-size:10px;font-weight:900}
+.tier-list{gap:10px}
+.tier-row{grid-template-columns:62px minmax(0,1fr);gap:9px;min-height:101px}
+.tier-label{border:1.5px solid rgba(255,255,255,.9);border-radius:17px;box-shadow:0 4px 0 rgba(112,82,132,.10),0 6px 14px rgba(91,64,113,.07);transform:rotate(-1deg)}
+.tier-label input[type=text]{color:#483454;font-size:25px;font-weight:1000}
+.tier-label input[type=color]{border:1.5px solid rgba(73,52,86,.18);border-radius:6px}
+.tier-remove{border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.82);color:#674a7a}
+.tier-drop{min-height:101px;gap:8px;padding:9px;border:1.5px dashed #e2d5eb;border-radius:17px;background:rgba(255,255,255,.67)}
+.tier-row:nth-child(1) .tier-drop{background:linear-gradient(100deg,rgba(255,232,243,.58),rgba(255,255,255,.8))}
+.tier-row:nth-child(2) .tier-drop{background:linear-gradient(100deg,rgba(239,230,255,.58),rgba(255,255,255,.8))}
+.tier-row:nth-child(3) .tier-drop{background:linear-gradient(100deg,rgba(255,247,218,.58),rgba(255,255,255,.8))}
+.tier-row:nth-child(4) .tier-drop{background:linear-gradient(100deg,rgba(228,248,235,.58),rgba(255,255,255,.8))}
+.tier-row:nth-child(5) .tier-drop{background:linear-gradient(100deg,rgba(228,245,255,.58),rgba(255,255,255,.8))}
+.tier-drop.drag-over{border:2px solid #a985c5;background:#f7edff;box-shadow:inset 0 0 0 3px rgba(190,153,215,.12)}
+.tier-placeholder{color:#9a88a4;font-size:10px;font-weight:800}
+.ranked-track{width:112px;height:80px;border:1.5px solid rgba(255,255,255,.95);border-radius:12px;background:linear-gradient(135deg,#ffd7e8,#ded2ff 58%,#cdeef4);box-shadow:0 3px 0 rgba(216,200,231,.65);transition:transform .16s,box-shadow .16s}
+.ranked-track:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 6px 0 rgba(216,200,231,.65)}
+.ranked-track.no-art:before{content:"✧";left:50%;top:22%;transform:translateX(-50%);color:rgba(255,255,255,.8);font:normal 22px Georgia,serif}
+.ranked-track:after{inset:25% 0 0;background:linear-gradient(transparent,rgba(38,24,50,.78))}
+.ranked-track span{font-size:10px;font-weight:950}
+.remove-track{border:1px solid rgba(255,255,255,.8)!important;border-radius:7px!important}
+.board-actions{border-top:1px dashed #e4d7ea}
+.small-button{min-height:34px;border:1.5px solid #e7d8ed;border-radius:11px;background:#fff;color:#755b83;font-size:10px;font-weight:900;box-shadow:0 2px 0 rgba(225,211,235,.5);transition:.15s}
+.small-button:hover{transform:translateY(-1px);background:#fff7fc;border-color:#d2b9e2}
+.small-button.primary{border-color:#e3d2ee;background:linear-gradient(120deg,#f1e2ff,#ffe8f3);color:#604477}
+.tier-settings{border:1.5px solid #e6d8ee;border-radius:16px;background:#fff9fd}
+.preview-toggle{border:1.5px solid #e4d4ed;border-radius:12px;background:#fff8fd;color:#6a4c80;font-size:10px}
+.preview-toggle[aria-pressed="true"]{border-color:#c5a6dd;background:linear-gradient(120deg,#f0ddff,#ffe8f4);color:#53396a}
+.preview-dock{border:1.5px solid #e0cde9;border-radius:19px;background:rgba(255,250,254,.97);box-shadow:0 9px 0 rgba(218,199,231,.55),0 18px 44px rgba(57,34,74,.22)}
+.preview-name{color:#604875;font-size:10px;font-weight:900}
+.preview-close{border:1px solid #e7d8ef;border-radius:9px;background:#fff;color:#694c7d}
+#ytPreviewPlayer{border:2px solid #fff;border-radius:12px;background:linear-gradient(135deg,#3c284e,#8a699e)}
+.preview-help{color:#806d8a;font-size:9px}
+.footer{padding:21px 10px 0;color:#88748f;font-size:10px;font-weight:650}
+.toast{border:1px solid rgba(255,255,255,.28);border-radius:16px;background:linear-gradient(120deg,#634779,#8a649e);box-shadow:0 7px 0 rgba(215,196,229,.7),0 12px 28px rgba(54,34,67,.2);font-size:11px;font-weight:850}
+@keyframes star-drift{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-7px) rotate(12deg)}}
+@keyframes sticker-pop{0%{transform:scale(.96) rotate(-1deg)}60%{transform:scale(1.025) rotate(.5deg)}100%{transform:scale(1) rotate(0)}}
+.track-card.selected{animation:sticker-pop .22s ease-out}
+@media(max-width:1050px){.app{width:min(100% - 34px,930px)}.layout{gap:14px}.board{padding:16px}.ranked-track{width:100px}}
+@media(max-width:760px){
+  .app{width:calc(100% - 18px);padding:9px 0 30px}
+  .header{padding-bottom:12px}
+  .brand{gap:9px}.brand-mark{width:38px;height:38px;border-radius:14px;font-size:24px}.brand-name{font-size:10px}.brand-tag{font-size:7px;padding:3px 6px}
+  .header-actions{gap:5px}.action{min-height:33px;padding:7px 9px;border-radius:11px;font-size:9px}.action.icon{width:33px}
+  .intro{margin:15px 0 14px;padding:19px 17px 18px;border-radius:23px;gap:9px}.intro:before{right:-50px;top:-135px}.intro:after{right:116px;top:8px;font-size:54px}
+  .eyebrow{font-size:7px;letter-spacing:.11em;padding:5px 7px}.intro h1{font-size:28px;line-height:1.1}.intro p{max-width:225px;font-size:10px;line-height:1.55}
+  .intro-side{min-width:93px;padding:9px 10px;border-radius:16px}.intro-side strong{font-size:22px}.intro-side span{font-size:7px;letter-spacing:.08em}.progress-line{height:6px;margin-top:6px}
+  .mobile-tabs{margin-bottom:10px;padding:4px}.mobile-tab{min-height:39px;font-size:10px}
+  .panel{border-radius:21px}
+  .library-head{padding:14px 13px 11px}.section-title{font-size:17px}.section-kicker{font-size:8px}
+  .tools{padding:10px 11px 8px;gap:6px}.search input{height:40px;font-size:11px}.sort-select{height:40px;max-width:112px;font-size:9px}
+  .filter-row{padding:0 11px 9px;gap:5px}.filter{padding:7px 9px;font-size:9px}
+  .selected-strip{margin:0 11px 10px;padding:10px;border-radius:15px}.selected-title{font-size:12px}.rank-option{min-width:39px;height:34px;border-radius:10px}
+  .library-summary{padding:0 12px 8px;font-size:8px}
+  .track-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 10px 13px}
+  .track-card{border-radius:16px}.track-art{aspect-ratio:1.25/1}.track-body{min-height:61px;padding:8px 9px 9px}.track-title{font-size:11px}.track-release{font-size:8px}.mini-action{width:26px;height:26px}
+  .board{padding:14px}.board-title{font-size:19px}.board-subtitle{font-size:9px}.board-meta strong{font-size:18px}
+  .tier-row{grid-template-columns:49px minmax(0,1fr);gap:7px;min-height:88px}.tier-label{border-radius:14px}.tier-label input[type=text]{font-size:20px}.tier-drop{min-height:88px;padding:6px;gap:6px;border-radius:14px}.ranked-track{width:84px;height:70px;border-radius:10px}.ranked-track span{font-size:9px}
+  .board-actions{gap:7px}.small-button{font-size:9px;padding:6px 8px}
+  .preview-dock{right:6px;bottom:6px;width:232px;padding:8px;border-radius:16px}#ytPreviewPlayer{width:212px;height:200px}
+  .footer{font-size:8px}
+}
+@media(max-width:380px){.header-actions{gap:4px}.action{padding:6px 7px;font-size:8px}.brand-tag{display:none}.intro{padding:17px 13px}.intro h1{font-size:25px}.intro-side{min-width:82px}.intro-side strong{font-size:20px}.tools{grid-template-columns:1fr}.sort-select{max-width:none;width:100%;height:35px}.track-grid{gap:7px}.track-art{aspect-ratio:1.2/1}.tier-row{grid-template-columns:44px minmax(0,1fr)}.ranked-track{width:76px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+
+
+/* Status lanes share the same board and drag/drop interaction as S-D. */
+.strip-tool.current-status{border-color:#bda2d3;background:#f2e8fa;color:#604477;box-shadow:inset 0 0 0 1px rgba(150,112,176,.12)}
+
+.status-board-heading{display:flex;flex-direction:column;gap:3px;padding:10px 2px 0;border-top:1px dashed #e4d7ea;color:#806b8a}.status-board-heading span{font:900 9px var(--font-display);letter-spacing:.15em}.status-board-heading small{font:600 9px var(--font-jp);color:#9a8ca2}.status-tier-row{min-height:86px;grid-template-columns:74px minmax(0,1fr)}
+.status-tier-label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1.5px solid rgba(255,255,255,.95);border-radius:16px;padding:7px 4px;color:#53465b;text-align:center;box-shadow:0 3px 0 rgba(112,82,132,.08)}
+.status-tier-label strong{font:800 9px var(--font-jp);line-height:1.25;white-space:nowrap}
+.status-tier-label small{display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:20px;background:rgba(255,255,255,.72);font:800 10px var(--font-display)}
+.status-drop{min-height:86px;border-style:dashed;background:rgba(255,255,255,.58)}
+.status-drop[data-drop-status="unheard"]{background:linear-gradient(100deg,rgba(218,241,250,.65),rgba(255,255,255,.8))}
+.status-drop[data-drop-status="later"]{background:linear-gradient(100deg,rgba(239,226,250,.68),rgba(255,255,255,.8))}
+.status-drop[data-drop-status="skip"]{background:linear-gradient(100deg,rgba(232,231,237,.75),rgba(255,255,255,.8))}
+.status-drop.drag-over{border-color:#9b7fc2;background:#f5edff}
+.status-track{width:104px;height:76px}
+.status-track .status-chip{position:absolute;z-index:2;left:5px;top:5px;padding:3px 6px;border-radius:7px;background:rgba(255,255,255,.92);color:#5b4a65;font:800 8px var(--font-jp);box-shadow:0 2px 7px rgba(35,24,42,.10)}
+.status-track .remove-track{font-size:11px}
+.board-status-note{margin:4px 0 0;color:#887992;font:600 9px var(--font-jp);line-height:1.5}
+@media(max-width:760px){.status-tier-row{min-height:82px;grid-template-columns:80px minmax(0,1fr)}.status-tier-label{border-radius:13px}.status-tier-label strong{font-size:9px}.status-drop{min-height:82px}.status-track{width:88px;height:72px}}
+
+/* ===== Progressive track library ===== */
+.library-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.add-track-open{min-height:34px;padding:7px 12px;border-radius:11px;font-size:10px;white-space:nowrap;box-shadow:0 3px 0 rgba(143,93,157,.15)}
+.library-intro{margin:9px 0 0;color:#846f8e;font-size:11px;line-height:1.65}
+.add-dialog{width:min(820px,calc(100vw - 28px));max-width:none;max-height:min(88vh,900px);padding:0;border:1.5px solid #ead8f0;border-radius:25px;background:#fffafd;color:#43334e;box-shadow:0 24px 90px rgba(58,36,75,.28);overflow:hidden}
+.add-dialog::backdrop{background:rgba(48,32,58,.38);backdrop-filter:blur(5px)}
+.add-dialog-shell{display:flex;flex-direction:column;max-height:min(88vh,900px)}
+.add-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:22px 23px 16px;background:linear-gradient(120deg,#fff0f7,#f2ebff 60%,#ecf8ff);border-bottom:1px dashed #e8d8ef}
+.add-dialog-head h2{margin:5px 0 4px;font:600 26px var(--font-display);letter-spacing:-.025em;color:#583b6d}
+.add-dialog-head p{margin:0;color:#806f89;font-size:11px;line-height:1.6}
+.add-close{flex:0 0 auto;width:34px;height:34px;border:1px solid #e5d7ed;border-radius:12px;background:#fff;color:#765c85;font-size:21px}
+.add-tabs{display:flex;gap:7px;padding:13px 20px 11px;overflow:auto;border-bottom:1px solid #f0e7f2}
+.add-tab{flex:0 0 auto;padding:9px 13px;border:1px solid #e9deed;border-radius:999px;background:#fff;color:#806d89;font-size:10px;font-weight:900}
+.add-tab.active{border-color:#cbb1df;background:linear-gradient(120deg,#efdefb,#ffe5f1);color:#5d3e75;box-shadow:0 3px 0 rgba(202,174,220,.22)}
+.add-track-groups{padding:14px 19px 18px;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:11px}
+.add-collection{min-width:0;border:1px solid #ecdfef;border-radius:16px;background:linear-gradient(150deg,#fff,#fff9fd);padding:12px}
+.add-collection-head{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;margin-bottom:9px}
+.add-collection-title{font:600 15px var(--font-display);color:#59416a;line-height:1.2;overflow-wrap:anywhere}
+.add-collection-meta{margin-top:4px;color:#927f9a;font-size:9px}
+.add-collection-bulk{flex:0 0 auto;padding:6px 8px;border:1px solid #e3d2ed;border-radius:9px;background:#f8effb;color:#76568a;font-size:9px;font-weight:900}
+.add-song-list{display:grid;gap:5px}
+.add-song-row{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 8px;border-radius:10px;background:#fbf7fc}
+.add-song-row input{width:16px;height:16px;flex:0 0 auto;accent-color:#9a70b5}
+.add-song-copy{display:grid;gap:2px;min-width:0;flex:1}
+.add-song-copy strong{font-size:10px;font-weight:850;line-height:1.35;overflow-wrap:anywhere}
+.add-song-copy small{font-size:8px;color:#9a899f}
+.add-song-badge{flex:0 0 auto;padding:4px 6px;border-radius:7px;background:#e8f5ed;color:#548064;font-size:8px;font-weight:900}
+.add-song-badge.main{background:#fff0d5;color:#906d3d}
+.add-dialog-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px;background:#fff;border-top:1px solid #eee4f0;color:#806c8b;font-size:10px;font-weight:850}
+.add-dialog-foot>div{display:flex;gap:7px}.add-dialog-foot .action{min-height:36px}
+.add-empty{grid-column:1/-1;padding:28px;text-align:center;color:#8e7c98;font-size:12px}
+@media(max-width:760px){.library-head-actions{gap:6px}.add-track-open{min-height:32px;padding:6px 9px;font-size:9px}.library-intro{font-size:10px}.add-dialog{width:calc(100vw - 14px);max-height:91vh;border-radius:20px}.add-dialog-shell{max-height:91vh}.add-dialog-head{padding:17px 15px 12px}.add-dialog-head h2{font-size:22px}.add-dialog-head p{font-size:10px}.add-tabs{padding:10px 12px}.add-track-groups{grid-template-columns:1fr;padding:11px;gap:8px}.add-collection{padding:11px}.add-dialog-foot{padding:10px 11px;align-items:center}.add-dialog-foot .action{padding:7px 9px;font-size:9px}}
+
+/* ===== V4 typography system: DREAMY DISPLAY / FRIENDLY UI ===== */
+:root{
+  --font-display:"Fredoka","M PLUS Rounded 1c","Arial Rounded MT Bold",sans-serif;
+  --font-ui:"Nunito Sans","M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --font-jp:"M PLUS Rounded 1c","Nunito Sans","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+}
+html,body{font-synthesis:none}
+body{font-family:var(--font-ui);font-optical-sizing:auto;letter-spacing:.005em}
+button,input,select,textarea{font-family:var(--font-ui)}
+.brand-name,.intro h1,.board-title,.tier-label input[type=text],.intro-side strong,.board-meta strong,.rank-option,.rank-mark,.counter{
+  font-family:var(--font-display);
+  font-optical-sizing:auto;
+}
+.brand-name{font-size:14px;font-weight:600;letter-spacing:.075em;line-height:1.05}
+.brand-tag{font-family:var(--font-ui);font-size:8px;font-weight:900;letter-spacing:.105em}
+.intro h1{font-size:clamp(34px,4.5vw,52px);font-weight:600;letter-spacing:-.035em;line-height:1.04}
+.intro p{font-family:var(--font-jp);font-size:13px;font-weight:600;letter-spacing:.015em;line-height:1.75}
+.eyebrow,.section-kicker,.board-meta span,.intro-side span,.library-summary,.save-label{
+  font-family:var(--font-ui);font-weight:900;letter-spacing:.12em}
+.section-title,.selected-title,.track-title,.board-subtitle,.track-release,.tier-placeholder,.shared-banner,.preview-help,.footer{
+  font-family:var(--font-jp);
+}
+.section-title{font-size:19px;font-weight:800;letter-spacing:-.025em}
+.selected-title{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.track-title{font-size:12px;font-weight:800;letter-spacing:-.015em;line-height:1.45}
+.track-release{font-size:9px;font-weight:600;letter-spacing:0;line-height:1.45}
+.board-title{font-size:25px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.board-subtitle{font-size:10px;font-weight:600;letter-spacing:.015em}
+.intro-side strong,.board-meta strong{font-size:31px;font-weight:600;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.intro-side span,.board-meta span{font-size:9px;letter-spacing:.13em}
+.rank-option{font-size:14px;font-weight:600;letter-spacing:.015em}
+.rank-mark{font-size:11px;font-weight:600}
+.tier-label input[type=text]{font-size:27px;font-weight:600;letter-spacing:-.025em}
+.ranked-track span{font-family:var(--font-jp);font-size:10px;font-weight:800;letter-spacing:-.015em;line-height:1.3}
+.action,.small-button,.text-button,.filter,.mobile-tab,.strip-tool,.preview-toggle,.mini-action{
+  font-family:var(--font-ui);font-weight:800;letter-spacing:.005em}
+.action{font-size:11px}
+.filter{font-size:10px}
+.counter{font-size:10px;font-weight:600;letter-spacing:.015em}
+.search input,.sort-select{font-family:var(--font-jp);font-weight:500}
+.search input::placeholder{font-family:var(--font-jp);font-weight:500}
+.shared-banner{font-size:11px;line-height:1.65;font-weight:600}
+.toast{font-family:var(--font-jp);font-size:11px;font-weight:700;letter-spacing:.01em}
+.footer{font-size:10px;font-weight:600;letter-spacing:.01em}
+@media(max-width:760px){
+  .brand-name{font-size:11px;letter-spacing:.055em}
+  .brand-tag{font-size:7px;letter-spacing:.08em}
+  .intro h1{font-size:30px;letter-spacing:-.035em}
+  .intro p{font-size:10px}
+  .section-title{font-size:17px}
+  .track-title{font-size:11px;font-weight:800}
+  .board-title{font-size:21px}
+  .tier-label input[type=text]{font-size:21px}
+  .rank-option{font-size:13px}
+  .ranked-track span{font-size:9px}
+}
+@media(max-width:380px){
+  .brand-name{font-size:10px}
+  .intro h1{font-size:27px}
+  .board-title{font-size:19px}
+}
+
+
+/* ===== V4.1: WORK-FIRST LIBRARY + ALBUM DISCOVERY ===== */
+.library-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 17px 2px}
+.library-stat{display:flex;align-items:baseline;justify-content:space-between;gap:5px;padding:9px 11px;border:1px solid #eee3f1;border-radius:13px;background:linear-gradient(135deg,#fff9fc,#f8f4ff)}
+.library-stat strong{font:700 17px var(--font-display);color:#634875;font-variant-numeric:tabular-nums;white-space:nowrap}
+.library-stat span{font-size:9px;font-weight:850;color:#897792;white-space:nowrap}
+.work-filter-wrap{display:flex;align-items:center;gap:10px;padding:0 17px 13px}
+.work-filter-wrap label{flex:0 0 auto;color:#806b8b;font-size:10px;font-weight:900}
+.release-filter{width:100%;min-width:0;height:38px;padding:7px 34px 7px 11px;border:1.5px solid #eaddec;border-radius:13px;background:#fffafd;color:#5e4a68;font-size:11px;font-weight:800}
+.library-summary{padding-top:2px}
+.add-track-groups{display:block;padding:14px 19px 18px;overflow:auto;overscroll-behavior:contain;min-height:230px}
+.collection-hint{margin:0 0 12px;padding:10px 12px;border:1px dashed #e5d3ee;border-radius:13px;background:linear-gradient(110deg,#fff5fa,#f7f1ff);color:#806c8a;font-size:10px;line-height:1.6}
+.collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.collection-tile{min-width:0;overflow:hidden;padding:0;border:1.5px solid #ebdfee;border-radius:17px;background:#fff;text-align:left;color:#493756;box-shadow:0 3px 0 rgba(224,211,233,.45);transition:transform .16s,border-color .16s,box-shadow .16s}
+.collection-tile:hover{transform:translateY(-3px) rotate(-.25deg);border-color:#d5b9e7;box-shadow:0 6px 0 rgba(221,203,234,.68),0 12px 20px rgba(91,64,113,.10)}
+.collection-cover{position:relative;aspect-ratio:1.42/1;overflow:hidden;background:linear-gradient(135deg,#ffcce1,#d8caff 52%,#c7eef5)}
+.collection-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.collection-cover:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(39,25,47,.55));pointer-events:none}
+.collection-cover-fallback{display:grid;place-items:center;height:100%;font:700 25px var(--font-display);letter-spacing:-.04em;color:rgba(83,56,98,.65)}
+.collection-count{position:absolute;z-index:2;right:8px;top:8px;padding:4px 7px;border:1px solid rgba(255,255,255,.6);border-radius:20px;background:rgba(255,255,255,.88);color:#634875;font-size:9px;font-weight:950}
+.collection-copy{display:grid;gap:5px;padding:10px 11px 12px}
+.collection-title{font:650 14px var(--font-display);line-height:1.2;overflow-wrap:anywhere;color:#513b63}
+.collection-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#8c7b94;font-size:9px;font-weight:800}
+.collection-progress{height:5px;overflow:hidden;border-radius:8px;background:#f0eaf2}
+.collection-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ef9fc4,#b59ae5)}
+.collection-open{display:flex;align-items:center;justify-content:space-between;margin-top:2px;color:#8a659e;font-size:9px;font-weight:950}
+.collection-open span:last-child{font-size:15px}
+.add-detail-top{display:grid;grid-template-columns:140px minmax(0,1fr);gap:15px;align-items:center;margin-bottom:14px;padding:12px;border:1px solid #eadcf0;border-radius:17px;background:linear-gradient(120deg,#fff6fb,#f6f0ff)}
+.add-detail-art{aspect-ratio:1/1;overflow:hidden;border-radius:12px;background:linear-gradient(135deg,#ffcce1,#d8caff 52%,#c7eef5)}
+.add-detail-art img{width:100%;height:100%;object-fit:cover}
+.add-detail-copy{min-width:0}.add-detail-copy h3{margin:0 0 5px;font:650 20px var(--font-display);color:#513b63;overflow-wrap:anywhere}
+.add-detail-copy p{margin:0;color:#87758e;font-size:10px;line-height:1.55}
+.add-detail-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.add-detail-actions button{padding:7px 10px;border:1px solid #e1d1eb;border-radius:10px;background:#fff;color:#76568a;font-size:9px;font-weight:900}
+.add-detail-actions button.primary{background:#74548a;color:#fff;border-color:#74548a}
+.lead-status{display:inline-flex;align-items:center;padding:7px 9px;border-radius:10px;background:#fff0d8;color:#8a6b3d;font-size:9px;font-weight:900}
+.add-detail-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 11px;padding:6px 0;border:0;background:transparent;color:#84678f;font-size:10px;font-weight:950}
+.add-song-section-label{margin:12px 0 7px;color:#8c7894;font-size:9px;font-weight:950;letter-spacing:.08em}
+.add-song-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.add-song-row{min-height:48px;border:1px solid #f0e7f2;background:#fff}
+.add-song-row:has(input:checked){border-color:#c9a9de;background:#fbf6ff}
+.add-song-copy strong{font-size:11px;color:#51405a}
+.add-song-copy small{font-size:9px}
+.add-song-badge{font-size:9px}
+.add-dialog-foot{min-height:60px}
+.add-dialog-foot #addSelectedCount{font-size:11px}
+.add-dialog-foot #addSelectedCount strong{color:#674781;font:700 17px var(--font-display)}
+@media(max-width:760px){.library-stats{padding:10px 11px 1px;gap:6px}.library-stat{display:grid;gap:1px;padding:8px 9px}.library-stat strong{font-size:16px}.library-stat span{font-size:8px}.work-filter-wrap{padding:0 11px 10px;gap:7px}.work-filter-wrap label{font-size:9px}.release-filter{height:36px;font-size:10px}.add-track-groups{padding:11px}.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.collection-copy{padding:8px 9px 10px}.collection-title{font-size:12px}.collection-meta{font-size:8px}.add-detail-top{grid-template-columns:94px minmax(0,1fr);gap:10px;padding:9px}.add-detail-copy h3{font-size:17px}.add-detail-copy p{font-size:9px}.add-detail-actions button{padding:6px 8px;font-size:8px}.add-song-list{grid-template-columns:1fr}.add-song-row{padding:8px}.add-dialog-foot{align-items:center}.add-dialog-foot #addSelectedCount{max-width:100px;line-height:1.4}}
+@media(max-width:380px){.collection-grid{gap:7px}.collection-title{font-size:11px}.library-stat strong{font-size:14px}.work-filter-wrap{align-items:flex-start;flex-direction:column}.release-filter{width:100%}}
+
+.collection-cover{display:block}
+.collection-cover.no-cover:after{content:"ILLIT ✦";display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.56),transparent 42%),linear-gradient(135deg,#ffd3e7,#ded1ff 54%,#c8eff3);color:rgba(83,56,98,.62);font:700 27px var(--font-display);letter-spacing:.08em}
+.collection-cover-fallback{width:100%;font-size:23px;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.56),transparent 42%),linear-gradient(135deg,#ffd3e7,#ded1ff 54%,#c8eff3)}
+.add-detail-art.no-cover{display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.56),transparent 42%),linear-gradient(135deg,#ffd3e7,#ded1ff 54%,#c8eff3);color:rgba(83,56,98,.62);font:700 22px var(--font-display)}
+.add-detail-art.no-cover:before{content:"ILLIT ✦"}
+
+/* ===== V4.2: ALWAYS-VISIBLE DISCOVER SHELF ===== */
+.discover-section{margin-top:8px;padding:18px 17px 20px;border-top:1px dashed #e8d8ed;background:linear-gradient(180deg,rgba(255,248,252,.72),rgba(249,245,255,.56))}
+.discover-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:13px}
+.discover-heading h3{margin:7px 0 4px;font:650 20px var(--font-display);letter-spacing:-.025em;color:#513b63}
+.discover-heading p{margin:0;max-width:420px;color:#806f89;font:600 10px/1.6 var(--font-jp)}
+.discover-note{flex:0 0 auto;padding:6px 9px;border:1px dashed #dfcbe9;border-radius:20px;background:rgba(255,255,255,.72);color:#967fa2;font:900 8px var(--font-ui);letter-spacing:.09em}
+.discover-tabs{display:flex;gap:7px;margin:0 0 12px;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:none}
+.discover-tabs::-webkit-scrollbar{display:none}
+.discover-tab{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;min-height:34px;padding:7px 11px;border:1.5px solid #eaddec;border-radius:999px;background:#fff;color:#806d89;font:850 10px var(--font-jp);white-space:nowrap;transition:.15s}
+.discover-tab span{display:inline-grid;min-width:19px;height:19px;place-items:center;padding:0 5px;border-radius:20px;background:#f4edf7;color:#80638f;font:700 10px var(--font-display)}
+.discover-tab:hover{border-color:#d5b9e7;transform:translateY(-1px)}
+.discover-tab.active{border-color:#c9addc;background:linear-gradient(120deg,#f7eaff,#fff0f7);color:#614477;box-shadow:0 3px 0 rgba(202,174,220,.22)}
+.discover-tab.active span{background:#fff;color:#65477a}
+.discover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.discover-grid .collection-tile{border-radius:15px;box-shadow:0 3px 0 rgba(224,211,233,.35)}
+.discover-grid .collection-cover{aspect-ratio:1.35/1}
+.discover-grid .collection-copy{padding:9px 10px 10px;gap:5px}
+.discover-grid .collection-title{font-size:13px}
+.discover-grid .collection-meta{font-size:8px}
+.discover-grid .collection-open{font-size:9px}
+.discover-empty{grid-column:1/-1;padding:20px 13px;border:1px dashed #e8d8ed;border-radius:14px;background:rgba(255,255,255,.65);text-align:center;color:#8c7a95;font:600 11px/1.6 var(--font-jp)}
+.empty-state .discover-hint{display:block;margin-top:7px;color:#916d9e;font-weight:800}
+.add-dialog{width:min(680px,calc(100vw - 28px));max-height:min(86vh,820px)}
+.add-dialog-shell{max-height:min(86vh,820px)}
+.add-track-groups{padding:13px 18px 17px;min-height:0}
+.add-detail-back{margin-bottom:8px}
+@media(max-width:1050px){.discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.discover-heading{align-items:flex-start;flex-direction:column;gap:7px}}
+@media(max-width:760px){.discover-section{margin-top:5px;padding:16px 11px 17px}.discover-heading h3{font-size:19px}.discover-heading p{font-size:10px}.discover-note{font-size:7px}.discover-tabs{gap:6px;margin-bottom:10px}.discover-tab{min-height:33px;padding:6px 9px;font-size:9px}.discover-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.discover-grid .collection-title{font-size:12px}.discover-grid .collection-cover{aspect-ratio:1.4/1}.add-dialog{max-height:91vh}.add-dialog-shell{max-height:91vh}.add-track-groups{padding:10px}.add-song-list{grid-template-columns:1fr}}
+@media(max-width:380px){.discover-grid{gap:7px}.discover-grid .collection-copy{padding:7px 8px 9px}.discover-grid .collection-title{font-size:11px}}
+
+
+/* ===== V4.3: GUIDED DISCOVERY JOURNEY ===== */
+.journey-section{padding:18px 17px 20px;background:linear-gradient(145deg,#fff8fc 0%,#faf5ff 55%,#f2fbff 100%)}
+.journey-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}
+.journey-kicker{color:#9978aa;font:900 9px var(--font-ui);letter-spacing:.18em}
+.journey-title{margin:5px 0 4px;color:#513b63;font:700 21px var(--font-display);line-height:1.2}
+.journey-copy{margin:0;color:#806f89;font:600 10px/1.65 var(--font-jp);max-width:560px}
+.journey-progress{flex:0 0 auto;min-width:86px;padding:8px 10px;border:1px solid #e8d9ef;border-radius:14px;background:rgba(255,255,255,.75);text-align:center}
+.journey-progress strong{display:block;color:#715187;font:700 20px var(--font-display);line-height:1.1}
+.journey-progress span{display:block;margin-top:3px;color:#9a88a3;font:800 8px var(--font-ui);letter-spacing:.08em}
+.journey-meter{height:7px;margin:12px 0 14px;overflow:hidden;border-radius:20px;background:#ece3f0}
+.journey-meter span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#f39ec4,#b89aea,#91d4e6);transition:width .2s}
+.journey-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px}
+.journey-choice{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:162px;padding:15px;border:1.5px solid #e8d8ef;border-radius:18px;background:rgba(255,255,255,.82);color:#513b63;text-align:left;box-shadow:0 4px 0 rgba(224,211,233,.45);transition:transform .16s,border-color .16s,box-shadow .16s}
+.journey-choice:hover{transform:translateY(-3px);border-color:#c9addc;box-shadow:0 7px 0 rgba(221,203,234,.58),0 12px 22px rgba(91,64,113,.09)}
+.journey-choice .choice-no{display:grid;place-items:center;width:29px;height:29px;border-radius:10px;background:#f4e6fa;color:#8a65a4;font:700 14px var(--font-display)}
+.journey-choice strong{font:700 16px var(--font-jp);line-height:1.35}
+.journey-choice small{color:#887691;font:600 10px/1.6 var(--font-jp)}
+.journey-choice .choice-arrow{position:absolute;right:14px;bottom:12px;color:#a17bb5;font-size:18px}
+.journey-current{padding:14px;border:1px solid #e8d8ef;border-radius:17px;background:rgba(255,255,255,.78)}
+.journey-current-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.journey-step-pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:30px;background:#f1e8f7;color:#76558c;font:900 8px var(--font-ui);letter-spacing:.07em}
+.journey-current h4{margin:0;color:#513b63;font:700 17px var(--font-display);overflow-wrap:anywhere}
+.journey-current p{margin:5px 0 0;color:#85728e;font:600 10px/1.6 var(--font-jp)}
+.journey-current-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.journey-stat{padding:5px 8px;border:1px solid #eee3f1;border-radius:20px;background:#fff;color:#806b8b;font:800 9px var(--font-jp)}
+.journey-map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.journey-map-item{min-width:0;padding:8px 7px;border:1px solid #e9e0ec;border-radius:12px;background:rgba(255,255,255,.58);color:#a092a6;text-align:left}
+.journey-map-item strong{display:block;font:800 9px var(--font-jp);line-height:1.35}
+.journey-map-item small{display:block;margin-top:3px;font:700 8px var(--font-ui);opacity:.85}
+.journey-map-item.done{border-color:#cfe4d5;background:#f1faf4;color:#5e8b6d}
+.journey-map-item.current{border-color:#c9addc;background:#f7effc;color:#73508b;box-shadow:0 2px 0 rgba(202,174,220,.28)}
+.journey-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.journey-mode-change{padding:7px 10px;border:1px solid #e5d7eb;border-radius:10px;background:#fff;color:#80668f;font:800 9px var(--font-jp)}
+.journey-mode-note{color:#9a899f;font:600 9px var(--font-jp)}
+.journey-complete{padding:18px;border:1px solid #d8e8dd;border-radius:17px;background:linear-gradient(130deg,#f5fff7,#f9f4ff);text-align:center}
+.journey-complete strong{display:block;color:#587f67;font:700 18px var(--font-display)}
+.journey-complete p{margin:6px 0 0;color:#7f8f82;font:600 10px/1.6 var(--font-jp)}
+@media(max-width:760px){.journey-section{padding:14px 11px 16px}.journey-title{font-size:19px}.journey-copy{font-size:9px}.journey-choice-grid{grid-template-columns:1fr;gap:8px}.journey-choice{min-height:120px;padding:12px}.journey-choice strong{font-size:14px}.journey-map{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-map-item:last-child{grid-column:1/-1}.journey-current{padding:11px}.journey-current h4{font-size:15px}}
+
+
+/* ===== V4.4: SIMPLE ALBUM-BY-ALBUM JOURNEY ===== */
+.album-picker-view .library-stats,
+.album-picker-view .tools,
+.album-picker-view .work-filter-wrap,
+.album-picker-view #selectedStrip,
+.album-picker-view .library-summary,
+.album-picker-view #trackGrid,
+.album-picker-view #emptyState{display:none!important}
+.album-picker-view .journey-section{margin-top:0;border-top:0;border-radius:0 0 24px 24px;padding-top:19px}
+.album-journey-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:13px}
+.album-journey-card{min-width:0;overflow:hidden;padding:0;border:1.5px solid #eaddec;border-radius:17px;background:rgba(255,255,255,.9);text-align:left;color:#513b63;box-shadow:0 3px 0 rgba(224,211,233,.42);transition:transform .16s,border-color .16s,box-shadow .16s}
+.album-journey-card:hover:not(:disabled){transform:translateY(-3px);border-color:#cbaedb;box-shadow:0 6px 0 rgba(221,203,234,.55),0 10px 18px rgba(91,64,113,.08)}
+.album-journey-card.current{border-color:#ad8ac5;box-shadow:0 0 0 3px rgba(194,165,218,.17),0 3px 0 rgba(224,211,233,.42)}
+.album-journey-card.complete{opacity:.66;cursor:default}
+.album-journey-art{position:relative;display:block;aspect-ratio:1.65/1;overflow:hidden;background:linear-gradient(135deg,#ffd3e7,#ded1ff 54%,#c8eff3)}
+.album-journey-art img{display:block;width:100%;height:100%;object-fit:cover}
+.album-journey-art:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(transparent,rgba(34,23,44,.44));pointer-events:none}
+.album-journey-art.no-art{display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.58),transparent 43%),linear-gradient(135deg,#ffd3e7,#ded1ff 54%,#c8eff3)}
+.album-journey-art.no-art:before{content:"✧";position:absolute;color:rgba(111,73,137,.5);font:normal 52px Georgia,serif}
+.album-journey-art.no-art span{position:relative;z-index:1;color:#76578c;font:700 21px var(--font-display)}
+.album-journey-status{position:absolute;z-index:2;left:8px;top:8px;padding:5px 8px;border:1px solid rgba(255,255,255,.8);border-radius:30px;background:rgba(255,255,255,.9);color:#71547f;font:900 8px var(--font-ui);letter-spacing:.05em}
+.album-journey-copy{display:grid;gap:5px;padding:10px 11px 11px}
+.album-journey-copy strong{color:#493456;font:700 14px var(--font-display);line-height:1.25;overflow-wrap:anywhere}
+.album-journey-copy small{color:#8a7893;font:600 9px var(--font-jp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.album-journey-progress,.active-album-meter{display:block;height:5px;overflow:hidden;border-radius:10px;background:#f0e8f3}
+.album-journey-progress i,.active-album-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ef9fc4,#b59ae5);transition:width .2s}
+.album-journey-count{color:#8c7b94;font:800 8px var(--font-jp)}
+.active-album-card{display:grid;grid-template-columns:105px minmax(0,1fr);gap:12px;align-items:center;padding:11px;border:1px solid #e8d8ef;border-radius:17px;background:rgba(255,255,255,.8)}
+.active-album-art{aspect-ratio:1;overflow:hidden;border-radius:12px;background:linear-gradient(135deg,#ffd3e7,#ded1ff 54%,#c8eff3)}
+.active-album-art img{display:block;width:100%;height:100%;object-fit:cover}
+.active-album-art.no-art{display:grid;place-items:center;color:#76578c;font:700 16px var(--font-display)}
+.active-album-info{display:grid;gap:6px;min-width:0}
+.active-album-info strong{color:#493456;font:700 15px var(--font-display);overflow-wrap:anywhere}
+.active-album-info small{color:#8a7893;font:600 9px/1.5 var(--font-jp)}
+.active-album-meter{margin-top:2px}
+.post-album-stage{padding:14px;border:1px solid #e8d8ef;border-radius:17px;background:rgba(255,255,255,.8)}
+.post-album-stage h4{margin:8px 0 4px;color:#513b63;font:700 17px var(--font-display)}
+.post-album-stage p{margin:0;color:#85728e;font:600 10px/1.6 var(--font-jp)}
+.journey-controls{margin-top:11px}
+@media(max-width:760px){.album-journey-grid{gap:8px}.album-journey-copy{padding:8px 9px 9px}.album-journey-copy strong{font-size:12px}.album-journey-copy small{font-size:8px}.album-journey-art{aspect-ratio:1.45/1}.active-album-card{grid-template-columns:82px minmax(0,1fr);gap:9px;padding:9px}.active-album-info strong{font-size:13px}.journey-controls{align-items:flex-start;flex-direction:column}.journey-mode-change{min-height:34px}}
+@media(max-width:360px){.album-journey-copy strong{font-size:11px}.album-journey-count{font-size:7px}.active-album-card{grid-template-columns:72px minmax(0,1fr)}}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;600;700;800;900&family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+</head>
+<body data-mobile-view="library">
+<div class="app">
+  <header class="header">
+    <a class="brand" href="#top" aria-label="ILLIT TIER STUDIO">
+      <span class="brand-mark" aria-hidden="true">✧</span>
+      <span class="brand-text"><span class="brand-name">ILLIT TIER STUDIO</span><span class="brand-tag">A DREAMY PLAYGROUND FOR GLLIT</span></span>
+    </a>
+    <div class="header-actions">
+      <span id="saveLabel" class="save-label" aria-live="polite">この端末に保存</span>
+      <button id="undoBtn" class="action icon edit-only" type="button" title="元に戻す" aria-label="元に戻す" disabled>↶</button>
+      <button id="redoBtn" class="action icon edit-only" type="button" title="やり直す" aria-label="やり直す" disabled>↷</button>
+      <button id="previewToggle" class="action edit-only primary" type="button" aria-pressed="true">♫ 試聴 ON</button>
+      <button id="shareBtn" class="action" type="button">共有リンク</button>
+      <button id="exportBtn" class="action primary" type="button">画像を保存 ↗</button>
+    </div>
+  </header>
+
+  <section class="intro" id="top">
+    <div><div class="eyebrow">GLLIT'S LITTLE DREAMY PLAYGROUND ✦</div><h1>My ILLIT Ranking</h1><p>まずは作品のメイン曲から。好きな曲を少しずつ追加しよう。</p></div>
+    <div class="intro-side"><strong id="rankedCount">0 / 0</strong><span>TRACKS RANKED<div class="progress-line"><span id="progressBar"></span></div></span></div>
+  </section>
+
+  <section id="sharedBanner" class="shared-banner" aria-live="polite">
+    <div class="shared-copy"><strong>共有されたランキングを閲覧中</strong><span>あなたの保存データは変更されません。</span></div>
+    <div class="shared-actions"><button id="cloneSharedBtn" class="action primary" type="button">自分用にコピー</button><button id="backLocalBtn" class="action" type="button">自分のランキングへ戻る</button></div>
+  </section>
+
+  <nav class="mobile-tabs" aria-label="画面切り替え">
+    <button id="libraryTab" class="mobile-tab active" type="button" aria-pressed="true">楽曲を選ぶ <span id="libraryTabCount">7</span></button>
+    <button id="boardTab" class="mobile-tab" type="button" aria-pressed="false">ランキング <span id="boardTabCount">0</span></button>
+  </nav>
+
+  <main class="layout">
+    <section class="panel library" aria-label="楽曲ライブラリ">
+      <div class="library-head">
+        <div class="section-top"><div><div class="section-kicker">01 / TO BE RANKED ✦</div><h2 class="section-title">MY TRACKS</h2></div><div class="library-head-actions"><span id="libraryCounter" class="counter">作品を選んでスタート</span></div></div>
+        <p class="library-intro">選んだ作品の曲だけがここに並びます。ランクを付けるとリストから移動します。</p>
+      </div>
+      <section id="journeySection" class="discover-section journey-section" aria-label="作品選択と開拓状況">
+        <div id="journeyContent" aria-live="polite"></div>
+      </section>
+      <div class="library-stats" aria-label="楽曲の進捗">
+        <div class="library-stat"><strong id="addedTrackCount">7 / 75</strong><span>追加済み</span></div>
+        <div class="library-stat"><strong id="unrankedTrackCount">7</strong><span>評価待ち</span></div>
+        <div class="library-stat"><strong id="rankedTrackCount">0</strong><span>ランク済み</span></div>
+      </div>
+      <div class="tools">
+        <label class="search"><input id="searchInput" type="search" placeholder="未評価の曲を検索" aria-label="未評価の楽曲を検索"></label>
+        <select id="sortSelect" class="sort-select" aria-label="楽曲の並び順"><option value="release">収録順</option><option value="name">曲名順</option></select>
+      </div>
+      <div class="work-filter-wrap">
+        <label for="releaseFilter">作品で絞り込む</label>
+        <select id="releaseFilter" class="release-filter" aria-label="作品で絞り込む"><option value="all">すべての作品</option></select>
+      </div>
+            <div id="selectedStrip" class="selected-strip" aria-live="polite">
+        <div class="selected-top"><div class="selected-meta"><div id="selectedTitle" class="selected-title">曲を選択</div><div id="selectedRelease" class="selected-release"></div></div><button id="clearSelection" class="selected-close" type="button" aria-label="選択を解除">×</button></div>
+        <div id="rankOptions" class="rank-options"></div>
+      </div>
+      <div class="library-summary"><span id="librarySummary">追加した作品の未評価曲</span><span id="visibleCount">7曲表示</span></div>
+      <div id="trackGrid" class="track-grid"></div>
+      <div id="emptyState" class="empty-state" hidden></div>
+
+      <div id="discoverGrid" hidden aria-hidden="true"></div>
+    </section>
+
+    <section class="panel board" aria-label="あなたのティア表">
+      <div class="board-head"><div class="board-name-wrap"><div class="section-kicker">02 / YOUR TIER LIST</div><input id="boardTitle" class="board-title" type="text" maxlength="42" value="MY ILLIT RANKING" aria-label="ランキングタイトル"><div class="board-subtitle">ランクの中の曲順もドラッグで変更できます。</div></div><div class="board-meta"><strong id="boardCount">0 / 75</strong><span>RANKED</span></div></div>
+      <div class="board-toolbar"><span class="board-toolbar-note">ドラッグで移動 ／ タップで選んで変更</span><button id="tierSettingsBtn" class="text-button edit-only" type="button" aria-expanded="false">ランクを編集 ⚙</button></div>
+      <div id="tierList" class="tier-list"></div>
+      <div id="tierSettings" class="tier-settings edit-only"><div class="tier-settings-title">ランク名・カラー</div><div id="tierSettingsList" class="tier-settings-list"></div><button id="addTierBtn" class="small-button" type="button" style="margin-top:9px">＋ ランクを追加</button></div>
+      <div class="board-actions"><div class="board-actions-left"><button id="clearRanksBtn" class="small-button edit-only" type="button">ランクを全て解除</button><button id="resetBtn" class="small-button edit-only" type="button">初期化</button><button id="restoreBackupBtn" class="small-button" type="button" hidden>コピー前のランキングを復元</button></div><button id="jumpLibraryBtn" class="small-button primary" type="button">曲を選びに戻る ↓</button></div>
+    </section>
+  </main>
+  <dialog id="addTracksDialog" class="add-dialog" aria-labelledby="addTracksTitle">
+    <div class="add-dialog-shell">
+      <div class="add-dialog-head">
+        <div><div class="section-kicker">PICK YOUR TRACKS ✦</div><h2 id="addTracksTitle">この作品から曲を選ぼう</h2><p id="addTracksDescription">追加したい曲を選んでください。追加した曲はMY TRACKSに表示されます。</p></div>
+        <button id="closeAddTracks" class="add-close" type="button" aria-label="閉じる">×</button>
+      </div>
+      <div id="addTrackGroups" class="add-track-groups"></div>
+      <div class="add-dialog-foot"><span id="addSelectedCount">0曲選択中</span><div><button id="cancelAddTracks" class="action" type="button">閉じる</button><button id="confirmAddTracks" class="action primary" type="button" disabled>選択した曲を追加</button></div></div>
+    </div>
+  </dialog>
+
+  <footer class="footer">Unofficial fan-made tool. ILLIT and all music, videos and artwork belong to their respective rights holders.<br>非公式のファン制作ツールです。楽曲・動画・画像等の権利は各権利者に帰属します。</footer>
+</div>
+
+<section id="previewDock" class="preview-dock" hidden aria-label="YouTube公式プレーヤー"><div class="preview-top"><span id="previewStatus" class="preview-name">試聴を準備しています</span><button id="previewClose" class="preview-close" type="button" aria-label="試聴を閉じる">×</button></div><div id="ytPreviewPlayer"></div><div class="preview-help">ホバー試聴は最初からON。最初の曲は一度クリック／タップすると再生が始まり、その後はホバーで切り替えられます。ブラウザの設定により初回再生が制限される場合があります。</div></section>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{'use strict';
+const TRACKS=[{"id":"1","title":"My World","release":"SUPER REAL ME","type":"original","videoId":"X1xQhbffaN8"},{"id":"2","title":"Magnetic","release":"SUPER REAL ME","type":"original","videoId":"Vk5-c_v4gMU"},{"id":"3","title":"Midnight Fiction","release":"SUPER REAL ME","type":"original","videoId":"Sr7dWdf4Z3U"},{"id":"4","title":"Lucky Girl Syndrome","release":"SUPER REAL ME","type":"original","videoId":"UCmgGZbfjmk"},{"id":"5","title":"My World (Sped Up)","release":"SUPER REAL ME (Sped Up)","type":"remix","videoId":"0BAeu60R7oA"},{"id":"6","title":"Magnetic (Sped Up)","release":"SUPER REAL ME (Sped Up)","type":"remix","videoId":"LKXXpDjCfPI"},{"id":"7","title":"Midnight Fiction (Sped Up)","release":"SUPER REAL ME (Sped Up)","type":"remix","videoId":"EyLPuXpknOM"},{"id":"8","title":"Lucky Girl Syndrome (Sped Up)","release":"SUPER REAL ME (Sped Up)","type":"remix","videoId":"J6oerT_HBO4"},{"id":"9","title":"Magnetic (R&B Remix)","release":"Magnetic (Remixes)","type":"remix","videoId":"7naXJ6n4eKQ"},{"id":"10","title":"Magnetic (Starlight Remix)","release":"Magnetic (Remixes)","type":"remix","videoId":"4PmUPcI8MnY"},{"id":"11","title":"Magnetic (City Night Remix)","release":"Magnetic (Remixes)","type":"remix","videoId":"x1YcuXLeaoc"},{"id":"12","title":"I'll Like You","release":"I'LL LIKE YOU","type":"original","videoId":"NChlBP5DSc4"},{"id":"13","title":"Cherish (My Love)","release":"I'LL LIKE YOU","type":"original","videoId":"tbDGl7jEazA"},{"id":"14","title":"IYKYK (If You Know You Know)","release":"I'LL LIKE YOU","type":"original","videoId":"qh7F1sFkOaY"},{"id":"15","title":"Pimple","release":"I'LL LIKE YOU","type":"original","videoId":"4ehnJaIcEAI"},{"id":"16","title":"Tick-Tack","release":"I'LL LIKE YOU","type":"original","videoId":"-nEGVrzPaiU"},{"id":"17","title":"Cherish (My Love) (Deep Dive Remix)","release":"Cherish (My Love) [Remixes]","type":"remix","videoId":"bSOuNc0k2Ic"},{"id":"18","title":"Cherish (My Love) (Moonlight Remix)","release":"Cherish (My Love) [Remixes]","type":"remix","videoId":"RnH7MRVi3C4"},{"id":"19","title":"Cherish (My Love) (Fever Remix)","release":"Cherish (My Love) [Remixes]","type":"remix","videoId":"F1T8s7Rx3-8"},{"id":"20","title":"Cherish (My Love) (Sped Up)","release":"Cherish (My Love) [Remixes]","type":"remix","videoId":"x1sJN22pLpA"},{"id":"21","title":"Cherish (My Love) (Slowed + Reverb)","release":"Cherish (My Love) [Remixes]","type":"remix","videoId":"vPsQDjjQCmU"},{"id":"22","title":"Baby It's Both (Tick-Tack English Ver.)","release":"Baby It's Both","type":"version","videoId":"xiWrbnnRKWQ"},{"id":"23","title":"Almond Chocolate (Korean Ver.)","release":"Almond Chocolate","type":"version","videoId":"qjebIv8FYMI"},{"id":"24","title":"See U Tonight","release":"See U Tonight (YUNAH & MINJU)","type":"other","videoId":"vJB6baLzeHw"},{"id":"25","title":"See U Tonight (Remix)","release":"See U Tonight (Remix)","type":"remix","videoId":"6FqHnw0PVW0"},{"id":"26","title":"little monster","release":"bomb","type":"original","videoId":"O4GnXupvK3Y"},{"id":"27","title":"Billyeoon Goyangi (Do the Dance)","release":"bomb","type":"original","videoId":"negtrQu5mTA"},{"id":"28","title":"jellyous","release":"bomb","type":"original","videoId":"GkG60kISnfc"},{"id":"29","title":"oops!","release":"bomb","type":"original","videoId":"iIFTQcBiEJA"},{"id":"30","title":"bamsopoong","release":"bomb","type":"original","videoId":"imnphAoMVL0"},{"id":"31","title":"Billyeoon Goyangi (Do the Dance) (Snail's House Remix)","release":"Do the Dance [Remixes]","type":"remix","videoId":"1npRQWACRUg"},{"id":"32","title":"Billyeoon Goyangi (Do the Dance) (Sunlight Remix)","release":"Do the Dance [Remixes]","type":"remix","videoId":"blQn1jHarV0"},{"id":"33","title":"Billyeoon Goyangi (Do the Dance) (Fig Tape Remix)","release":"Do the Dance [Remixes]","type":"remix","videoId":"wcfu-Sm7SAo"},{"id":"34","title":"Billyeoon Goyangi (Do the Dance) (Breakbot & Irfane Remix)","release":"Do the Dance [Remixes]","type":"remix","videoId":"Wz1tglvY4uw"},{"id":"35","title":"Billyeoon Goyangi (Do the Dance) (Slowed + Reverb)","release":"Do the Dance [Remixes]","type":"remix","videoId":"tOpicgenvYs"},{"id":"36","title":"jellyous (Feat. Sophie Powers)","release":"jellyous (Sophie Powers)","type":"other","videoId":"omlhd5Xm-zU"},{"id":"37","title":"時よ止まれ","release":"時よ止まれ","type":"original","videoId":"HeqsjDF7Lw0"},{"id":"38","title":"Topping","release":"時よ止まれ","type":"original","videoId":"2BAXPAkLl88"},{"id":"39","title":"借りてきた猫 (Do the Dance) (Japanese Ver.)","release":"時よ止まれ","type":"version","videoId":"Ga7eSUkFZBQ"},{"id":"40","title":"Almond Chocolate","release":"時よ止まれ","type":"original","videoId":"qlgEadao-Sk"},{"id":"41","title":"Secret Quest","release":"Pokémon | Secret Quest OST","type":"other","videoId":"ez6je1mUpaM"},{"id":"42","title":"NOT CUTE ANYMORE","release":"NOT CUTE ANYMORE","type":"original","videoId":"x_RYZsOfpKY"},{"id":"43","title":"NOT ME","release":"NOT CUTE ANYMORE","type":"original","videoId":"9nEp9eeGaJk"},{"id":"44","title":"ALL FOR YOU","release":"ALL FOR YOU","type":"original","videoId":"kURYgogXHrk"},{"id":"45","title":"NOT CUTE ANYMORE (Holiday Party ver.)","release":"NOT CUTE ANYMORE (Holiday Remixes)","type":"remix","videoId":"fcKxJxoRLg4"},{"id":"46","title":"NOT CUTE ANYMORE (Holiday Night ver.)","release":"NOT CUTE ANYMORE (Holiday Remixes)","type":"remix","videoId":"iGj7zmka_qQ"},{"id":"47","title":"NOT CUTE ANYMORE (Sped Up ver.)","release":"NOT CUTE ANYMORE (Holiday Remixes)","type":"remix","videoId":"3buWRXyxEW4"},{"id":"48","title":"NOT CUTE ANYMORE (Holiday Party Sped Up ver.)","release":"NOT CUTE ANYMORE (Holiday Remixes)","type":"remix","videoId":"Q5bO79MuvU4"},{"id":"49","title":"NOT CUTE ANYMORE (Holiday Night Sped Up ver.)","release":"NOT CUTE ANYMORE (Holiday Remixes)","type":"remix","videoId":"r8RetIw9UYE"},{"id":"50","title":"Bubee","release":"Bubee","type":"original","videoId":"OZ44P4JU87E"},{"id":"51","title":"Bubee (Korean Ver.)","release":"Bubee (Korean Ver.)","type":"version","videoId":"dLkfa-X_H9E"},{"id":"52","title":"GRWM (Get Ready With Me)","release":"MAMIHLAPINATAPAI","type":"original","videoId":"pJusqOVhoFk"},{"id":"53","title":"It's Me","release":"MAMIHLAPINATAPAI","type":"original","videoId":"bMhDJ0S0OBA"},{"id":"54","title":"paw, paw!","release":"MAMIHLAPINATAPAI","type":"original","videoId":"b8xFEnrDuIU"},{"id":"55","title":"Mamihlapinatapai","release":"MAMIHLAPINATAPAI","type":"original","videoId":"Lds_DyEYAk0"},{"id":"56","title":"Love, older you","release":"MAMIHLAPINATAPAI","type":"original","videoId":"Pf74EiO_Z4A"},{"id":"57","title":"ICONIC BY MISTAKE","release":"ILLIT × LE SSERAFIM × KATSEYE","type":"other","videoId":"27C4pfRsf9g"},{"id":"58","title":"Bubee (TV size)","release":"魔法の姉妹ルルットリリィ OST","type":"other","videoId":"O1DilL3tvQg"},{"id":"59","title":"I Got Your Back (Feat. JISOO, MOMOKA of HANA)","release":"I Got Your Back","type":"other","videoId":"_Pk6xfju3l0"},{"id":"60","title":"Sunday Morning","release":"I Got Your Back","type":"original","videoId":"-01oDwXKSuE"},{"id":"61","title":"I Got Your Back (Korean Ver.)","release":"I Got Your Back","type":"version","videoId":"jGvihirVVQg"},{"id":"62","title":"Swingin' Magic","release":"Swingin' Magic","type":"original","videoId":"m8wbH22ZEus"},{"id":"63","title":"Swingin' Magic (Korean Ver.)","release":"Swingin' Magic","type":"version","videoId":"6Xr3nCSxs_A"},{"id":"64","title":"Oops! - Bounce Dance","release":"Oops! - Bounce Dance","type":"other","videoId":"wpokz1JhGl0"},{"id":"65","title":"Super in Love","release":"BREAK EVEN","type":"original","videoId":"AQUrMavKqVg"},{"id":"66","title":"More","release":"BREAK EVEN","type":"original","videoId":"oSJX4sCLFfo"},{"id":"67","title":"You're Under Arrest","release":"BREAK EVEN","type":"original","videoId":"V2V9-9VhYJo"},{"id":"68","title":"Pop","release":"BREAK EVEN","type":"original","videoId":"M2Tb2kjzzxo"},{"id":"69","title":"ICONIC BY MISTAKE (Mixed)","release":"Today's Hits: November 2026 (DJ Mix)","type":"remix","videoId":"27C4pfRsf9g"},{"id":"70","title":"You're Under Arrest (Kids Remix)","release":"You're Under Arrest (Remixes)","type":"remix","videoId":"AZdn2mqFHAg"},{"id":"71","title":"You're Under Arrest (Whistle Remix)","release":"You're Under Arrest (Remixes)","type":"remix","videoId":"v06yzMeaXJo"},{"id":"72","title":"You're Under Arrest (Club Remix)","release":"You're Under Arrest (Remixes)","type":"remix","videoId":"57HKmSZED3E"},{"id":"73","title":"You're Under Arrest (Hyper Remix)","release":"You're Under Arrest (Remixes)","type":"remix","videoId":"h-tPBbXGYFI"},{"id":"74","title":"You're Under Arrest (Sped Up)","release":"You're Under Arrest (Remixes)","type":"remix","videoId":"YA44S9C4dB0"},{"id":"75","title":"You're Under Arrest (Slowed + Reverb)","release":"You're Under Arrest (Remixes)","type":"remix","videoId":"-FXAvpHtPhc"}];
+const STARTER_IDS=['2','13','27','37','42','53','67'];
+// Main-track IDs verified against official discography/release notices.
+const MAIN_ALBUMS=[
+  {release:'SUPER REAL ME',lead:'2'},
+  {release:"I'LL LIKE YOU",lead:'13'},
+  {release:'bomb',lead:'27'},
+  {release:'時よ止まれ',lead:'37'},
+  {release:'NOT CUTE ANYMORE',lead:'42'},
+  {release:'MAMIHLAPINATAPAI',lead:'53'},
+  {release:'BREAK EVEN',lead:'67'}
+];
+const MAIN_RELEASES=new Set(MAIN_ALBUMS.map(x=>x.release));
+const DEFAULT_TIERS=[{id:'s',label:'S',color:'#f5c3dc'},{id:'a',label:'A',color:'#d9c9ff'},{id:'b',label:'B',color:'#ffe8a8'},{id:'c',label:'C',color:'#ccefdc'},{id:'d',label:'D',color:'#ccecff'}];
+const STORAGE='illit-tier-studio-v3',LEGACY='illit-tier-maker-v1',BACKUP='illit-tier-studio-v3-backup';
+const $=id=>document.getElementById(id);const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const typeName=t=>({original:'オリジナル',version:'別バージョン',remix:'Remix・加工',other:'Special'}[t]||'');
+let sourceMode=new URLSearchParams(location.search).has('s')?'shared':'local';let sharedInitial=sourceMode==='shared'?readShareState():null;
+let saveStatus='自動保存 ON';let localState=loadLocalState();let state=sharedInitial?normalizeState(sharedInitial,true):clone(localState);let selectedId=null,releaseFilter='all',toastTimer=null;let pendingAddIds=new Set(),addTab='albums',addView='collections',addCurrentGroupIndex=-1;
+const PREVIEW_PREF='illitTierStudioPreviewEnabled';let previewEnabled=(()=>{try{return localStorage.getItem(PREVIEW_PREF)!=='0';}catch(e){return true;}})();let undoStack=[],redoStack=[];let previewPlayer=null,previewReady=false,previewLoading=false,previewFailed=false,currentPreviewId=null,hoverTimer=null;
+function clone(x){return JSON.parse(JSON.stringify(x));}
+function normalizeTierColor(c,i){const old={'#e9c5d3':'#f5c3dc','#efd9bd':'#d9c9ff','#efe8bd':'#ffe8a8','#d9e9dd':'#ccefdc','#d9e3f0':'#ccecff'};if(typeof c==='string'&&old[c.toLowerCase()])return old[c.toLowerCase()];return /^#[0-9a-f]{6}$/i.test(c||'')?c:DEFAULT_TIERS[i%5].color;}
+function freshState(){return{title:'MY ILLIT RANKING',tiers:clone(DEFAULT_TIERS),includedIds:[],placements:{},tierOrders:{},youtubeOverrides:{},journeyMode:null,activeAlbumRelease:null,albumPickerOpen:false,journeyStageIndex:0,unheardIds:[],deferredIds:[],skippedIds:[]};}
+function validYoutubeId(s){return typeof s==='string'&&/^[A-Za-z0-9_-]{11}$/.test(s);}
+function albumTrackIds(release){return TRACKS.filter(t=>t.release===release&&t.type==='original').map(t=>t.id);}
+function albumIsResolved(draft,release){const album=MAIN_ALBUMS.find(a=>a.release===release);return !!album&&albumTrackIds(release).every(id=>resolvedIn(draft,id));}
+function allAlbumsResolved(draft){return MAIN_ALBUMS.every(a=>albumIsResolved(draft,a.release));}
+function getPostAlbumStages(){const special=TRACKS.filter(t=>!MAIN_RELEASES.has(t.release)&&!['remix','version'].includes(t.type)).map(t=>t.id);const versions=TRACKS.filter(t=>t.type==='version').map(t=>t.id);const remixes=TRACKS.filter(t=>t.type==='remix').map(t=>t.id);const stages=[];if(special.length)stages.push({key:'special',phase:'special',title:'シングル・ドラマ／映画などの提供曲',description:'アルバム以外でリリースされた曲や、ドラマ・ゲームなどに提供された曲を開拓しよう。',ids:special});if(versions.length)stages.push({key:'versions',phase:'versions',title:'別バージョン',description:'日本語版・韓国語版など、同じ曲の違いを楽しもう。',ids:versions});if(remixes.length)stages.push({key:'remixes',phase:'remixes',title:'Remix・アレンジ',description:'最後は公式RemixやSped Upなどのアレンジ版。',ids:remixes});return stages;}
+function resolvedIn(draft,id){return !!draft.placements?.[id]||(draft.unheardIds||[]).includes(id)||(draft.deferredIds||[]).includes(id)||(draft.skippedIds||[]).includes(id);}
+function normalizeState(raw,preserveLegacyStarter=false){raw=raw&&typeof raw==='object'?raw:{};let tiers=Array.isArray(raw.tiers)?raw.tiers.filter(t=>t&&typeof t.id==='string').slice(0,10).map((t,i)=>({id:t.id,label:String(t.label||DEFAULT_TIERS[i%5].label).slice(0,12),color:normalizeTierColor(t.color,i)})):[];if(!tiers.length)tiers=clone(DEFAULT_TIERS);const ids=new Set(tiers.map(t=>t.id));const placements={};if(raw.placements&&typeof raw.placements==='object')for(const [id,tid]of Object.entries(raw.placements))if(TRACKS.some(t=>t.id===id)&&ids.has(tid))placements[id]=tid;const unheardIds=[...new Set((Array.isArray(raw.unheardIds)?raw.unheardIds:[]).map(String).filter(id=>TRACKS.some(t=>t.id===id)&&!placements[id]))];const unheardSet=new Set(unheardIds);const deferredIds=[...new Set((Array.isArray(raw.deferredIds)?raw.deferredIds:[]).map(String).filter(id=>TRACKS.some(t=>t.id===id)&&!placements[id]&&!unheardSet.has(id)))];const deferredSet=new Set(deferredIds);const skippedIds=[...new Set((Array.isArray(raw.skippedIds)?raw.skippedIds:[]).map(String).filter(id=>TRACKS.some(t=>t.id===id)&&!placements[id]&&!unheardSet.has(id)&&!deferredSet.has(id)))];const statusSet=new Set([...unheardIds,...deferredIds,...skippedIds]);const includedSet=new Set(Array.isArray(raw.includedIds)?raw.includedIds.filter(id=>TRACKS.some(t=>t.id===String(id))).map(String):STARTER_IDS);Object.keys(placements).forEach(id=>includedSet.add(id));statusSet.forEach(id=>includedSet.add(id));let includedIds=TRACKS.filter(t=>includedSet.has(t.id)).map(t=>t.id);let journeyMode=['album','titles'].includes(raw.journeyMode)?'album':null;let activeAlbumRelease=MAIN_ALBUMS.some(a=>a.release===raw.activeAlbumRelease)?raw.activeAlbumRelease:null;let albumPickerOpen=raw.albumPickerOpen===true;let journeyStageIndex=Number.isInteger(raw.journeyStageIndex)&&raw.journeyStageIndex>=0?raw.journeyStageIndex:0;
+// Migrate earlier two-mode journeys to the simpler album-by-album flow without dropping ranked/status tracks.
+if(raw.journeyMode==='album')journeyStageIndex=journeyStageIndex>=14?journeyStageIndex-14:0;else if(raw.journeyMode==='titles')journeyStageIndex=journeyStageIndex>=2?journeyStageIndex-2:0;else journeyStageIndex=0;
+const progressDraft={placements,unheardIds,deferredIds,skippedIds};
+if(journeyMode&&!albumPickerOpen&&!activeAlbumRelease&&!allAlbumsResolved(progressDraft)){
+  // Recover older saves that reached an empty in-between state: resume the next unfinished work.
+  activeAlbumRelease=MAIN_ALBUMS.find(a=>{const workIds=albumTrackIds(a.release);return workIds.some(id=>includedSet.has(id))&&!workIds.every(id=>resolvedIn(progressDraft,id));})?.release||nextUnresolvedAlbum(progressDraft)?.release||null;
+}
+if(journeyMode&&activeAlbumRelease){
+  const activeAlbum=MAIN_ALBUMS.find(a=>a.release===activeAlbumRelease);
+  const activeIds=activeAlbum?(resolvedIn(progressDraft,activeAlbum.lead)?new Set(albumTrackIds(activeAlbumRelease).filter(id=>id!==activeAlbum.lead&&!resolvedIn(progressDraft,id))):new Set([activeAlbum.lead])):new Set();
+  activeIds.forEach(id=>includedSet.add(id));
+  includedIds=TRACKS.filter(t=>includedSet.has(t.id)).map(t=>t.id).filter(id=>{const song=songById(id);if(!song||!MAIN_RELEASES.has(song.release))return true;if(resolvedIn(progressDraft,id))return true;return song.release===activeAlbumRelease&&activeIds.has(id);});
+}
+if(journeyMode&&!activeAlbumRelease&&allAlbumsResolved(progressDraft)){
+  // Also restore the current post-album stage when opening a save created before auto-advance.
+  const stages=getPostAlbumStages();
+  let stage=Math.min(journeyStageIndex,stages.length),guard=0;
+  while(stage<stages.length&&guard++<stages.length+1&&stages[stage].ids.every(id=>resolvedIn(progressDraft,id)))stage++;
+  journeyStageIndex=stage;
+  if(stage<stages.length){stages[stage].ids.filter(id=>!resolvedIn(progressDraft,id)).forEach(id=>includedSet.add(id));includedIds=TRACKS.filter(t=>includedSet.has(t.id)).map(t=>t.id);}
+}
+const hasProgress=Object.keys(placements).length>0||statusSet.size>0||includedIds.some(id=>!STARTER_IDS.includes(id));if(!preserveLegacyStarter&&!journeyMode&&!hasProgress&&includedIds.length===STARTER_IDS.length&&STARTER_IDS.every(id=>includedSet.has(id)))includedIds=[];const tierOrders={};if(raw.tierOrders&&typeof raw.tierOrders==='object')for(const [tid,arr]of Object.entries(raw.tierOrders))if(ids.has(tid)&&Array.isArray(arr))tierOrders[tid]=arr.filter(id=>includedSet.has(id)&&placements[id]===tid);const youtubeOverrides={};if(raw.youtubeOverrides&&typeof raw.youtubeOverrides==='object')for(const [id,vid]of Object.entries(raw.youtubeOverrides))if(TRACKS.some(t=>t.id===id)&&validYoutubeId(vid))youtubeOverrides[id]=vid;return{title:typeof raw.title==='string'?raw.title.slice(0,42):'MY ILLIT RANKING',tiers,includedIds,placements,tierOrders,youtubeOverrides,journeyMode,activeAlbumRelease,albumPickerOpen,journeyStageIndex,unheardIds,deferredIds,skippedIds};}
+function removeUnresolvedAlbumTracks(draft,release){if(!release)return;const ids=new Set(albumTrackIds(release).filter(id=>!resolvedIn(draft,id)));draft.includedIds=(draft.includedIds||[]).filter(id=>!ids.has(id));}
+function addIncludedTracks(draft,ids){const set=new Set(draft.includedIds||[]);ids.forEach(id=>set.add(id));draft.includedIds=TRACKS.filter(t=>set.has(t.id)).map(t=>t.id);}
+function nextUnresolvedAlbum(draft, afterRelease=null){
+  const start=afterRelease?MAIN_ALBUMS.findIndex(a=>a.release===afterRelease):-1;
+  const ordered=[...MAIN_ALBUMS.slice(start+1),...MAIN_ALBUMS.slice(0,start+1)];
+  return ordered.find(album=>!albumTrackIds(album.release).every(id=>resolvedIn(draft,id)))||null;
+}
+function advanceJourneyState(draft){
+  if(draft.journeyMode!=='album')return;
+  // While an album is active, expose only its next unresolved track(s).
+  if(draft.activeAlbumRelease){
+    const currentRelease=draft.activeAlbumRelease;
+    const album=MAIN_ALBUMS.find(a=>a.release===currentRelease);
+    if(!album){draft.activeAlbumRelease=null;}
+    else{
+      const ids=albumTrackIds(album.release);
+      const nextIds=!resolvedIn(draft,album.lead)?[album.lead]:ids.filter(id=>id!==album.lead&&!resolvedIn(draft,id));
+      addIncludedTracks(draft,nextIds);
+      if(ids.every(id=>resolvedIn(draft,id))){
+        // Automatically open the next unfinished work instead of leaving an empty MY TRACKS.
+        const nextAlbum=nextUnresolvedAlbum(draft,currentRelease);
+        draft.activeAlbumRelease=nextAlbum?.release||null;
+        if(nextAlbum&&!resolvedIn(draft,nextAlbum.lead))addIncludedTracks(draft,[nextAlbum.lead]);
+      }
+    }
+  }
+  if(!allAlbumsResolved(draft))return;
+  const stages=getPostAlbumStages();let i=Math.min(draft.journeyStageIndex||0,stages.length);let guard=0;
+  while(i<stages.length&&guard++<stages.length+1){
+    const pending=stages[i].ids.filter(id=>!resolvedIn(draft,id));
+    addIncludedTracks(draft,pending);
+    if(pending.length)break;
+    i++;
+  }
+  draft.journeyStageIndex=i;
+  if(i<stages.length)addIncludedTracks(draft,stages[i].ids.filter(id=>!resolvedIn(draft,id)));
+}
+function isUnheard(id){return (state.unheardIds||[]).includes(String(id));}
+function isDeferred(id){return (state.deferredIds||[]).includes(String(id));}
+function isSkipped(id){return (state.skippedIds||[]).includes(String(id));}
+function trackStatus(id){return isUnheard(id)?'unheard':isDeferred(id)?'later':isSkipped(id)?'skip':null;}
+function selectJourneyAlbum(release){if(sourceMode!=='local'||!MAIN_ALBUMS.some(a=>a.release===release)||albumIsResolved(state,release))return;releaseFilter='all';$('releaseFilter').value='all';$('searchInput').value='';commit(()=>{if(state.activeAlbumRelease&&state.activeAlbumRelease!==release)removeUnresolvedAlbumTracks(state,state.activeAlbumRelease);state.journeyMode='album';state.albumPickerOpen=false;state.activeAlbumRelease=release;},`${release}を開拓しよう`);}
+function returnToAlbumPicker(){if(sourceMode!=='local')return;commit(()=>{if(state.activeAlbumRelease)removeUnresolvedAlbumTracks(state,state.activeAlbumRelease);state.activeAlbumRelease=null;state.albumPickerOpen=true;},'作品一覧に戻りました');selectedId=null;}
+function markTrackStatus(id,status){if(sourceMode!=='local'||!state.includedIds.includes(String(id)))return;const song=songById(id);if(!song)return;commit(()=>{const sid=String(id);const old=state.placements[sid];if(old){state.tierOrders[old]=(state.tierOrders[old]||tierSongIds(old)).filter(x=>x!==sid);delete state.placements[sid];}state.unheardIds=(state.unheardIds||[]).filter(x=>x!==sid);state.deferredIds=(state.deferredIds||[]).filter(x=>x!==sid);state.skippedIds=(state.skippedIds||[]).filter(x=>x!==sid);if(status==='unheard')state.unheardIds.push(sid);else if(status==='later')state.deferredIds.push(sid);else if(status==='skip')state.skippedIds.push(sid);},({unheard:'未試聴',later:'あとで聴く',skip:'今回はパス'}[status]||'ステータス')+'に移しました');if(selectedId===String(id))selectedId=null;renderLibrary();renderSelected();}
+function restoreTrackStatus(id){if(sourceMode!=='local')return;const song=songById(id);if(!song)return;commit(()=>{state.unheardIds=(state.unheardIds||[]).filter(x=>x!==String(id));state.deferredIds=(state.deferredIds||[]).filter(x=>x!==String(id));state.skippedIds=(state.skippedIds||[]).filter(x=>x!==String(id));if(song.type==='original'&&MAIN_RELEASES.has(song.release)){if(state.activeAlbumRelease&&state.activeAlbumRelease!==song.release)removeUnresolvedAlbumTracks(state,state.activeAlbumRelease);state.journeyMode='album';state.activeAlbumRelease=song.release;if(MAIN_ALBUMS.some(a=>a.release===song.release&&a.lead===String(id))){const side=new Set(albumTrackIds(song.release).filter(x=>x!==String(id)&&!resolvedIn(state,x)));state.includedIds=state.includedIds.filter(x=>!side.has(x));}}else{const stages=getPostAlbumStages();const i=stages.findIndex(st=>st.ids.includes(String(id)));if(i>=0){if(state.activeAlbumRelease)removeUnresolvedAlbumTracks(state,state.activeAlbumRelease);state.activeAlbumRelease=null;state.journeyMode='album';state.journeyStageIndex=Math.min(state.journeyStageIndex,i);}}},'MY TRACKSに戻しました');selectedId=null;renderLibrary();renderSelected();}
+function loadLocalState(){try{const current=localStorage.getItem(STORAGE);if(current)return normalizeState(JSON.parse(current));const legacy=localStorage.getItem(LEGACY);if(legacy){const migrated=normalizeState(JSON.parse(legacy));localStorage.setItem(STORAGE,JSON.stringify(migrated));return migrated;}}catch(e){saveStatus='保存できません';console.warn('Local state load failed',e);}return freshState();}
+function readShareState(){try{const p=new URLSearchParams(location.search).get('s');if(!p)return null;let b=p.replace(/-/g,'+').replace(/_/g,'/');b+='='.repeat((4-b.length%4)%4);const bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes));}catch(e){return null;}}
+function cleanShareParam(){try{const u=new URL(location.href);u.searchParams.delete('s');history.replaceState({},'',u.pathname+u.search+u.hash);}catch(e){/* about:blank preview environments cannot rewrite their URL */}}
+function backupExists(){try{return !!localStorage.getItem(BACKUP);}catch(e){return false;}}
+function persist(){if(sourceMode!=='local')return;localState=clone(state);try{localStorage.setItem(STORAGE,JSON.stringify(state));saveStatus='✓ 保存済み';$('saveLabel').textContent=saveStatus;}catch(e){saveStatus='保存できません';$('saveLabel').textContent=saveStatus;toast('保存に失敗しました。ブラウザ容量を確認してください');}}
+function commit(mutator,message){
+  if(sourceMode!=='local')return;
+  undoStack.push(clone(state));if(undoStack.length>30)undoStack.shift();redoStack=[];
+  const previousAlbum=state.activeAlbumRelease,previousStage=state.journeyStageIndex,previousIncluded=new Set(state.includedIds||[]);
+  mutator();
+  if(state.journeyMode)advanceJourneyState(state);
+  const nextStepLoaded=!!state.journeyMode&&(previousAlbum!==state.activeAlbumRelease||previousStage!==state.journeyStageIndex||(state.includedIds||[]).some(id=>!previousIncluded.has(id)));
+  // Do not let a search or stale work filter hide the newly unlocked tracks.
+  if(nextStepLoaded){releaseFilter='all';$('releaseFilter').value='all';$('searchInput').value='';}
+  state=normalizeState(state);persist();renderAll();updateHistoryButtons();if(message)toast(message);
+}
+function undo(){if(!undoStack.length)return;redoStack.push(clone(state));state=undoStack.pop();persist();renderAll();updateHistoryButtons();toast('ひとつ前に戻しました');}
+function redo(){if(!redoStack.length)return;undoStack.push(clone(state));state=redoStack.pop();persist();renderAll();updateHistoryButtons();toast('変更をやり直しました');}
+function updateHistoryButtons(){$('undoBtn').disabled=sourceMode!=='local'||!undoStack.length;$('redoBtn').disabled=sourceMode!=='local'||!redoStack.length;}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2200);}
+function getVideoId(song){return state.youtubeOverrides[song.id]||song.videoId||null;}
+function getCover(song){const id=getVideoId(song);return validYoutubeId(id)?`https://i.ytimg.com/vi/${id}/hqdefault.jpg`:'';}
+function isRanked(song){return !!state.placements[song.id];}
+function activeTracks(){const ids=new Set(state.includedIds||STARTER_IDS);return TRACKS.filter(t=>ids.has(t.id));}
+function activeTrackCount(){return activeTracks().length;}
+function rankedCount(){return activeTracks().filter(t=>!!state.placements[t.id]).length;}
+function tierSongIds(tierId){const base=activeTracks().filter(t=>state.placements[t.id]===tierId).map(t=>t.id);const saved=state.tierOrders[tierId]||[];const order=new Map(saved.map((id,i)=>[id,i]));return base.sort((a,b)=>(order.has(a)?order.get(a):9999)-(order.has(b)?order.get(b):9999));}
+function songById(id){return TRACKS.find(t=>t.id===String(id));}
+function rankedTier(song){return state.tiers.find(t=>t.id===state.placements[song.id]);}
+function buildImage(song,cls=''){const url=getCover(song);return url?`<img class="${cls}" src="${escapeHtml(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('no-art');this.remove()">`:'';}
+function renderProgress(){const n=rankedCount(),total=activeTrackCount(),countText=state.journeyMode?`${n} / ${total}`:String(n);$('rankedCount').textContent=countText;$('boardCount').textContent=countText;$('progressBar').style.width=`${total?n/total*100:0}%`;$('boardTabCount').textContent=n;$('restoreBackupBtn').hidden=sourceMode!=='local'||!backupExists();$('saveLabel').textContent=sourceMode==='shared'?'共有ビュー（未保存）':saveStatus;}
+function renderBoard(){
+  $('boardTitle').disabled=sourceMode!=='local';if(document.activeElement!==$('boardTitle'))$('boardTitle').value=state.title;
+  const root=$('tierList');root.innerHTML='';
+  const makeSongCard=(id,status=null)=>{const song=songById(id);if(!song)return null;const item=document.createElement('div');item.className='ranked-track'+(status?' status-track':'');item.draggable=sourceMode==='local';item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label',(status?({unheard:'未試聴',later:'あとで聴く',skip:'今回はパス'})[status]+'：':'')+song.title+'。選択して移動');item.dataset.songId=id;item.dataset.songPreview=id;item.title=song.title+'（ドラッグで移動）';const chip=status?`<small class="status-chip">${({unheard:'未試聴',later:'あとで聴く',skip:'今回はパス'})[status]}</small>`:'';item.innerHTML=`${buildImage(song)}${chip}<span>${escapeHtml(song.title)}</span>${sourceMode==='local'?`<button class="remove-track" type="button" ${status?`data-restore-status="${id}"`:`data-remove-song="${id}"`} aria-label="${escapeHtml(song.title)}をMY TRACKSに戻す">↩</button>`:''}`;return item;};
+  state.tiers.forEach(tier=>{
+    const row=document.createElement('div');row.className='tier-row';
+    const label=document.createElement('div');label.className='tier-label';label.style.background=tier.color;
+    const name=document.createElement('input');name.type='text';name.value=tier.label;name.maxLength=12;name.disabled=sourceMode!=='local';name.dataset.tierName=tier.id;name.setAttribute('aria-label',tier.label+'ランク名');
+    const color=document.createElement('input');color.type='color';color.value=tier.color;color.disabled=sourceMode!=='local';color.dataset.tierColor=tier.id;color.setAttribute('aria-label',tier.label+'の色');label.append(name,color);
+    if(state.tiers.length>1&&sourceMode==='local'){const del=document.createElement('button');del.className='tier-remove';del.type='button';del.textContent='×';del.title=tier.label+'を削除';del.dataset.deleteTier=tier.id;label.append(del);}
+    const drop=document.createElement('div');drop.className='tier-drop';drop.dataset.dropTier=tier.id;drop.setAttribute('aria-label',tier.label+'ランク');const ids=tierSongIds(tier.id);
+    if(!ids.length){const placeholder=document.createElement('span');placeholder.className='tier-placeholder';placeholder.textContent='曲をここに追加';drop.append(placeholder);}
+    ids.forEach(id=>{const item=makeSongCard(id,null);if(item)drop.append(item);});row.append(label,drop);root.append(row);
+  });
+  const statusHeading=document.createElement('div');statusHeading.className='status-board-heading';statusHeading.innerHTML='<span>LISTENING STATUS ✦</span><small>ランキングとは別の状態。あとからS〜Dへ移動できます。</small>';root.append(statusHeading);
+  const statusRows=[
+    {key:'unheard',title:'未試聴',hint:'まだ聴いていない曲',color:'#ccecf7',ids:state.unheardIds||[]},
+    {key:'later',title:'あとで聴く',hint:'あとで聴いて評価する曲',color:'#e4d5f4',ids:state.deferredIds||[]},
+    {key:'skip',title:'今回はパス',hint:'今回のランキング対象外',color:'#e7e5eb',ids:state.skippedIds||[]}
+  ];
+  statusRows.forEach(status=>{
+    const row=document.createElement('div');row.className='tier-row status-tier-row';
+    const label=document.createElement('div');label.className='status-tier-label';label.style.background=status.color;label.innerHTML=`<strong>${status.title}</strong><small>${status.ids.length}</small>`;label.title=status.hint;
+    const drop=document.createElement('div');drop.className='tier-drop status-drop';drop.dataset.dropStatus=status.key;drop.setAttribute('aria-label',status.title+'。'+status.hint);
+    const songs=activeTracks().filter(song=>status.ids.includes(song.id));
+    if(!songs.length){const placeholder=document.createElement('span');placeholder.className='tier-placeholder';placeholder.textContent=status.hint+'（ここにドラッグ）';drop.append(placeholder);}
+    songs.forEach(song=>{const item=makeSongCard(song.id,status.key);if(item)drop.append(item);});
+    row.append(label,drop);root.append(row);
+  });
+  renderProgress();
+}
+function currentTier(song){return state.tiers.find(t=>t.id===state.placements[song.id]);}
+function filteredTracks(){let list=activeTracks().filter(song=>{if(isRanked(song)||isUnheard(song.id)||isDeferred(song.id)||isSkipped(song.id))return false;if(releaseFilter!=='all'&&song.release!==releaseFilter)return false;const q=$('searchInput').value.trim().toLocaleLowerCase();if(q&&!`${song.title} ${song.release} ${typeName(song.type)}`.toLocaleLowerCase().includes(q))return false;return true;});if($('sortSelect').value==='name')list.sort((a,b)=>a.title.localeCompare(b.title,'ja'));return list;}
+function updateReleaseFilter(unranked){const select=$('releaseFilter');const releases=[...new Set(unranked.map(t=>t.release))];if(releaseFilter!=='all'&&!releases.includes(releaseFilter))releaseFilter='all';const ordered=[...releases].sort((a,b)=>{const ai=MAIN_ALBUMS.findIndex(x=>x.release===a),bi=MAIN_ALBUMS.findIndex(x=>x.release===b);if(ai!==-1||bi!==-1){if(ai===-1)return 1;if(bi===-1)return -1;return ai-bi;}return TRACKS.findIndex(t=>t.release===a)-TRACKS.findIndex(t=>t.release===b);});const current=select.value;select.innerHTML='<option value="all">すべての作品</option>'+ordered.map(release=>{const n=unranked.filter(t=>t.release===release).length;return `<option value="${escapeHtml(release)}">${escapeHtml(release)}（${n}曲）</option>`;}).join('');select.value=releaseFilter;}
+function renderLibrary(){const active=activeTracks(),unranked=active.filter(song=>!isRanked(song)&&!isUnheard(song.id)&&!isDeferred(song.id)&&!isSkipped(song.id)),ranked=active.filter(song=>isRanked(song)).length;updateReleaseFilter(unranked);const list=filteredTracks();$('trackGrid').innerHTML='';list.forEach(song=>{const card=document.createElement('article');card.className='track-card'+(selectedId===song.id?' selected':'');card.draggable=sourceMode==='local';card.dataset.songId=song.id;card.dataset.songPreview=song.id;const img=buildImage(song);const video=getVideoId(song);card.innerHTML=`<button class="track-select" type="button" data-select="${song.id}" aria-label="${escapeHtml(song.title)}を選択" style="all:unset;display:flex;flex-direction:column;width:100%;cursor:pointer">${'<div class="track-art">'}${img}</div><span class="track-body"><span class="track-title">${escapeHtml(song.title)}</span><span class="track-release">${escapeHtml(song.release)}</span></span></button><div class="track-actions">${video?`<button class="mini-action" data-play="${song.id}" type="button" aria-label="${escapeHtml(song.title)}を試聴" title="試聴">♫</button>`:''}<a class="mini-action" href="${video?`https://www.youtube.com/watch?v=${video}`:`https://www.youtube.com/results?search_query=${encodeURIComponent('ILLIT '+song.title+' official')}`}" target="_blank" rel="noopener noreferrer" aria-label="YouTubeで${escapeHtml(song.title)}を開く">YT</a></div>`;card.querySelector('[data-select]').addEventListener('click',()=>selectSong(song.id));$('trackGrid').append(card);});$('libraryCounter').textContent=`${unranked.length}曲 未評価`;$('addedTrackCount').textContent=`${active.length} / ${TRACKS.length}`;$('unrankedTrackCount').textContent=unranked.length;$('rankedTrackCount').textContent=ranked;$('visibleCount').textContent=`${list.length}曲表示`;$('librarySummary').textContent=$('searchInput').value.trim()?`「${$('searchInput').value.trim()}」を未評価曲から検索中`:releaseFilter==='all'?'追加した作品の未評価曲':`${releaseFilter}の未評価曲`;const empty=$('emptyState');empty.hidden=list.length>0||(!state.journeyMode&&active.length===0);if(!list.length&&!empty.hidden){if(unranked.length===0){const journeyFinished=state.journeyMode&&allAlbumsResolved(state)&&(state.journeyStageIndex||0)>=getPostAlbumStages().length;const title=journeyFinished?'すべての楽曲を確認しました！ ✨':state.albumPickerOpen?'作品を選んで開拓しよう ✨':'次のステップの曲を準備しています！ ✨';const copy=journeyFinished?'ランキングを仕上げたり、保留中の曲を見直したりできます。':state.albumPickerOpen?'次に聴きたい作品を選んでください。':'次の作品のメイン曲、または次のカテゴリーの曲が表示されます。';empty.innerHTML=sourceMode==='local'?(state.journeyMode?`<strong>${title}</strong><span>${copy}</span>`:'<strong>まずは作品を選ぼう ✨</strong><span>上の作品カードから、気になる作品を開いてください。</span>'):'<strong>評価待ちの曲はありません！ ✨</strong><span>このランキングに含まれる曲はすべて評価済みです。</span>'; }else if(releaseFilter!=='all'&&!$('searchInput').value.trim()){empty.innerHTML=`<strong>${escapeHtml(releaseFilter)}の評価待ちはありません</strong><span>この作品の曲はすべてランク済みです。</span><button id="resetReleaseFilter" class="action" type="button">すべての作品を見る</button>`;}else{empty.innerHTML='<strong>曲が見つかりません</strong><span>検索条件を変えてみてください。</span>';}}$('libraryTabCount').textContent=unranked.length;renderProgress();}
+function renderSelected(){
+  const strip=$('selectedStrip');const song=songById(selectedId);strip.classList.toggle('show',!!song);if(!song)return;
+  const status=trackStatus(song.id);$('selectedTitle').textContent=song.title;$('selectedRelease').textContent=song.release+(currentTier(song)?' · 現在 '+currentTier(song).label+' ランク':status?` · ${{unheard:'未試聴',later:'あとで聴く',skip:'今回はパス'}[status]}`:' · 未評価');
+  const root=$('rankOptions');root.innerHTML='';
+  state.tiers.forEach(t=>{const b=document.createElement('button');b.className='rank-option'+(state.placements[song.id]===t.id?' current':'');b.type='button';b.textContent=t.label;b.style.background=t.color;b.disabled=sourceMode!=='local';b.dataset.assign=t.id;root.append(b);});
+  if(sourceMode==='local'){
+    const actions=[{key:'unheard',label:'未試聴'},{key:'later',label:'あとで聴く'},{key:'skip',label:'今回はパス'}];
+    actions.forEach(a=>{const b=document.createElement('button');b.className='strip-tool'+(status===a.key?' current-status':'');b.type='button';b.textContent=(status===a.key?'✓ ':'')+a.label;b.dataset.setStatus=a.key;root.append(b);});
+    if(status){const restore=document.createElement('button');restore.className='strip-tool';restore.type='button';restore.textContent='MY TRACKSに戻す';restore.dataset.restoreStatus=song.id;root.append(restore);}
+  }
+  if(isRanked(song)&&sourceMode==='local'){
+    const b=document.createElement('button');b.className='strip-tool';b.type='button';b.textContent='未評価に戻す';b.dataset.unrank=song.id;root.append(b);
+    const order=tierSongIds(state.placements[song.id]);const index=order.indexOf(song.id);const up=document.createElement('button');up.className='strip-tool';up.type='button';up.textContent='↑ 前へ';up.dataset.reorder='up';up.disabled=index<=0;root.append(up);
+    const down=document.createElement('button');down.className='strip-tool';down.type='button';down.textContent='↓ 次へ';down.dataset.reorder='down';down.disabled=index<0||index>=order.length-1;root.append(down);
+  }
+  const yt=document.createElement('a');yt.className='strip-tool';yt.textContent='YouTube ↗';yt.href=getVideoId(song)?`https://www.youtube.com/watch?v=${getVideoId(song)}`:`https://www.youtube.com/results?search_query=${encodeURIComponent('ILLIT '+song.title+' official')}`;yt.target='_blank';yt.rel='noopener noreferrer';root.append(yt);
+  if(sourceMode==='shared'){const note=document.createElement('span');note.className='strip-tool';note.textContent='閲覧専用';root.append(note);}else{const edit=document.createElement('button');edit.className='strip-tool';edit.type='button';edit.textContent='動画URLを編集';edit.dataset.editYoutube=song.id;root.append(edit);}
+}
+function renderJourney(){const root=$('journeyContent');if(!root)return;if(sourceMode==='shared'&&!state.journeyMode){root.innerHTML='<div class="journey-complete"><strong>共有されたランキング</strong><p>このランキングは閲覧専用です。</p></div>';return;}
+const totalJourneyResolved=TRACKS.filter(t=>resolvedIn(state,t.id)).length;
+const albumCard=(album)=>{const ids=albumTrackIds(album.release);const resolved=ids.filter(id=>resolvedIn(state,id)).length;const complete=resolved===ids.length;const started=resolved>0||ids.some(id=>state.includedIds.includes(id));const lead=songById(album.lead);const cover=lead?getCover(lead):'';const label=complete?'完了':started?'進行中':'未スタート';const btn=document.createElement('button');btn.type='button';btn.className='album-journey-card'+(complete?' complete':'')+(state.activeAlbumRelease===album.release?' current':'');btn.dataset.journeyAlbum=album.release;btn.disabled=sourceMode==='shared'||complete;btn.innerHTML=`<span class="album-journey-art${cover?'':' no-art'}">${cover?`<img src="${escapeHtml(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('no-art');this.innerHTML='<span>ILLIT ✦</span>'">`:'<span>ILLIT ✦</span>'}<span class="album-journey-status">${label}</span></span><span class="album-journey-copy"><strong>${escapeHtml(album.release)}</strong><small>メイン曲：${escapeHtml(lead?.title||'')}</small><span class="album-journey-progress"><i style="width:${ids.length?resolved/ids.length*100:0}%"></i></span><span class="album-journey-count">${resolved} / ${ids.length}曲確認済み</span></span>`;return btn;};
+if(state.albumPickerOpen||!state.journeyMode||(!state.activeAlbumRelease&&!allAlbumsResolved(state))){const started=!!state.journeyMode;root.innerHTML=`<div class="journey-intro"><div><div class="journey-kicker">YOUR ILLIT JOURNEY ✦</div><h3 class="journey-title">${started?'次はどの作品を開拓する？':'どの作品から始める？'}</h3><p class="journey-copy">好きな作品を選ぶだけ。まずはメイン曲から聴いてみよう。</p></div></div><div class="album-journey-grid" id="albumJourneyGrid"></div>`;const grid=$('albumJourneyGrid');MAIN_ALBUMS.forEach(a=>grid.append(albumCard(a)));return;}
+if(state.activeAlbumRelease){const album=MAIN_ALBUMS.find(a=>a.release===state.activeAlbumRelease);if(album){const ids=albumTrackIds(album.release);const done=ids.filter(id=>resolvedIn(state,id)).length;const leadDone=resolvedIn(state,album.lead);const nextCount=leadDone?ids.filter(id=>id!==album.lead&&!resolvedIn(state,id)).length:1;const lead=songById(album.lead),cover=lead?getCover(lead):'';root.innerHTML=`<div class="journey-intro"><div><div class="journey-kicker">NOW EXPLORING ✦</div><h3 class="journey-title">${escapeHtml(album.release)}</h3><p class="journey-copy">${leadDone?'メイン曲を確認しました。次はこの作品の収録曲を聴いてみよう。':'まずはメイン曲を聴いて、あなたのランクを決めよう。'}</p></div><div class="journey-progress"><strong>${done}/${ids.length}</strong><span>CHECKED</span></div></div><div class="active-album-card"><div class="active-album-art${cover?'':' no-art'}">${cover?`<img src="${escapeHtml(cover)}" alt="" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('no-art');this.innerHTML='<span>ILLIT ✦</span>'">`:'<span>ILLIT ✦</span>'}</div><div class="active-album-info"><span class="journey-step-pill">${leadDone?'ALBUM TRACKS':'MAIN TRACK'}</span><strong>${leadDone?'収録曲を開拓しよう':escapeHtml(lead?.title||'メイン曲')}</strong><small>${leadDone?`${nextCount}曲がMY TRACKSに表示されています。`:'この1曲を評価したら、同じ作品の曲が表示されます。'}</small><div class="active-album-meter"><i style="width:${ids.length?done/ids.length*100:0}%"></i></div></div></div><div class="journey-controls"><span class="journey-mode-note">S〜D・あとで聴く・今回はパス</span><button class="journey-mode-change" type="button" data-return-album-picker>別の作品を選ぶ</button></div>`;return;}}
+const stages=getPostAlbumStages();const idx=Math.min(state.journeyStageIndex||0,stages.length);const current=stages[idx];if(current){const done=current.ids.filter(id=>resolvedIn(state,id)).length;const label=current.phase==='special'?'NEXT · SINGLES & SPECIAL':current.phase==='versions'?'NEXT · VERSIONS':'NEXT · REMIX';root.innerHTML=`<div class="journey-intro"><div><div class="journey-kicker">MAIN RELEASES COMPLETE ✦</div><h3 class="journey-title">作品をひと通り開拓したね！</h3><p class="journey-copy">次はアルバム以外のシングルや提供曲を見てみよう。ここからも一つずつ進められます。</p></div></div><div class="post-album-stage"><span class="journey-step-pill">${label}</span><h4>${escapeHtml(current.title)}</h4><p>${escapeHtml(current.description)}</p><div class="journey-current-stats"><span class="journey-stat">${done} / ${current.ids.length}曲確認済み</span><span class="journey-stat">残り ${current.ids.length-done}曲</span></div></div>`;return;}
+root.innerHTML=`<div class="journey-complete"><strong>✦ GREAT JOB, GLLIT! ✦</strong><p>ILLITの楽曲をひと通り開拓しました。あとで聴く曲や、今回はパスした曲はいつでもMY TRACKSへ戻せます。</p><div class="journey-controls"><span class="journey-mode-note">${totalJourneyResolved} / ${TRACKS.length}曲確認済み</span><button class="journey-mode-change" type="button" data-return-album-picker>作品を見返す</button></div></div>`;}
+function renderAll(){renderBoard();renderLibrary();renderSelected();renderJourney();renderProgress();updateHistoryButtons();if($('tierSettings').classList.contains('show'))renderTierSettings();document.body.classList.toggle('shared-mode',sourceMode==='shared');document.body.classList.toggle('album-picker-view',sourceMode==='local'&&(state.albumPickerOpen||!state.journeyMode||(!state.activeAlbumRelease&&!allAlbumsResolved(state))));$('sharedBanner').classList.toggle('show',sourceMode==='shared');}
+function selectSong(id){const song=songById(id);if(!song)return;selectedId=selectedId===id?null:id;renderLibrary();renderSelected();if(previewEnabled)playPreview(id,true);if(selectedId&&window.matchMedia('(max-width:760px)').matches)$('selectedStrip').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function assignSong(id,tierId){if(sourceMode!=='local')return;const old=state.placements[id];commit(()=>{if(old){const arr=state.tierOrders[old]||tierSongIds(old);state.tierOrders[old]=arr.filter(x=>x!==id);}state.unheardIds=(state.unheardIds||[]).filter(x=>x!==id);state.deferredIds=(state.deferredIds||[]).filter(x=>x!==id);state.skippedIds=(state.skippedIds||[]).filter(x=>x!==id);state.placements[id]=tierId;const arr=(state.tierOrders[tierId]||tierSongIds(tierId)).filter(x=>x!==id);arr.push(id);state.tierOrders[tierId]=arr;},'ランキングに追加！ MY TRACKSから移動しました');selectedId=null;renderLibrary();renderSelected();}
+function unrank(id){if(sourceMode!=='local')return;const old=state.placements[id];if(!old)return;commit(()=>{delete state.placements[id];state.tierOrders[old]=(state.tierOrders[old]||tierSongIds(old)).filter(x=>x!==id);},'MY TRACKSに戻しました');if(selectedId===id)selectedId=null;renderLibrary();renderSelected();}
+function moveSong(id,tierId,beforeId=null){if(sourceMode!=='local')return;const old=state.placements[id];commit(()=>{if(old)state.tierOrders[old]=(state.tierOrders[old]||tierSongIds(old)).filter(x=>x!==id);state.unheardIds=(state.unheardIds||[]).filter(x=>x!==id);state.deferredIds=(state.deferredIds||[]).filter(x=>x!==id);state.skippedIds=(state.skippedIds||[]).filter(x=>x!==id);state.placements[id]=tierId;let arr=(state.tierOrders[tierId]||tierSongIds(tierId)).filter(x=>x!==id);let index=beforeId?arr.indexOf(beforeId):-1;if(index<0)arr.push(id);else arr.splice(index,0,id);state.tierOrders[tierId]=arr;},'ランキングに追加しました。MY TRACKSから移動しました');if(selectedId===id){selectedId=null;renderLibrary();renderSelected();}}
+function reorderSelected(direction){if(sourceMode!=='local'||!selectedId||!state.placements[selectedId])return;const tid=state.placements[selectedId];const arr=tierSongIds(tid);const i=arr.indexOf(selectedId);const j=direction==='up'?i-1:i+1;if(j<0||j>=arr.length)return;commit(()=>{[arr[i],arr[j]]=[arr[j],arr[i]];state.tierOrders[tid]=arr;},'曲順を変更しました');selectedId=selectedId;renderLibrary();renderSelected();} 
+function updateRankSetting(tierId,field,value){if(sourceMode!=='local')return;const tier=state.tiers.find(t=>t.id===tierId);if(!tier)return;if(field==='color'&&!/^#[0-9a-f]{6}$/i.test(value))return;if(field==='label')value=String(value).slice(0,12);const before=clone(state);tier[field]=value;undoStack.push(before);if(undoStack.length>30)undoStack.shift();redoStack=[];persist();renderBoard();renderSelected();updateHistoryButtons();}
+function addTier(){if(sourceMode!=='local'||state.tiers.length>=10)return toast('ランクは最大10個まで追加できます');const palette=['#e7dff0','#f1dfd1','#dce9ed','#e9dce4','#dfe9dc'];commit(()=>state.tiers.push({id:'tier-'+Date.now(),label:'NEW',color:palette[state.tiers.length%palette.length]}),'ランクを追加しました');}
+function deleteTier(id){if(sourceMode!=='local'||state.tiers.length<=1)return;const tier=state.tiers.find(t=>t.id===id);if(!tier)return;const n=tierSongIds(id).length;if(!confirm(`${tier.label}ランクを削除します。中の${n}曲は未評価に戻ります。よろしいですか？`))return;commit(()=>{tierSongIds(id).forEach(songId=>delete state.placements[songId]);delete state.tierOrders[id];state.tiers=state.tiers.filter(t=>t.id!==id);},'ランクを削除しました');}
+function toggleTierSettings(){const open=$('tierSettings').classList.toggle('show');$('tierSettingsBtn').setAttribute('aria-expanded',String(open));renderTierSettings();}
+function renderTierSettings(){const root=$('tierSettingsList');root.innerHTML='';state.tiers.forEach(t=>{const row=document.createElement('div');row.className='tier-setting';row.innerHTML=`<input type="text" maxlength="12" value="${escapeHtml(t.label)}" data-edit-label="${t.id}" aria-label="${escapeHtml(t.label)}のランク名"><input type="color" value="${t.color}" data-edit-color="${t.id}" aria-label="${escapeHtml(t.label)}の色"><span>${tierSongIds(t.id).length}曲</span><button type="button" class="small-button" data-delete-tier="${t.id}" ${state.tiers.length<=1?'disabled':''}>削除</button>`;root.append(row);});}
+function setMobileView(view){document.body.dataset.mobileView=view;$('libraryTab').classList.toggle('active',view==='library');$('boardTab').classList.toggle('active',view==='board');$('libraryTab').setAttribute('aria-pressed',String(view==='library'));$('boardTab').setAttribute('aria-pressed',String(view==='board'));if(view==='board')window.scrollTo({top:0,behavior:'smooth'});}
+function encodeShare(){const bytes=new TextEncoder().encode(JSON.stringify(state));let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+async function shareLink(){const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('s',encodeShare());try{await navigator.clipboard.writeText(url.href);toast('共有リンクをコピーしました');}catch(e){prompt('共有リンクをコピーしてください',url.href);}}
+function cloneShared(){if(sourceMode!=='shared')return;if(!confirm('共有されたランキングを自分用にコピーします。今のランキングはバックアップに保存されます。よろしいですか？'))return;try{localStorage.setItem(BACKUP,JSON.stringify(localState));}catch(e){}state=normalizeState(state,true);sourceMode='local';undoStack=[];redoStack=[];cleanShareParam();persist();renderAll();toast('ランキングをコピーしました');}
+function returnLocal(){sourceMode='local';state=loadLocalState();undoStack=[];redoStack=[];selectedId=null;cleanShareParam();renderAll();toast('自分のランキングに戻りました');}
+function restoreBackup(){try{const raw=localStorage.getItem(BACKUP);if(!raw)return false;state=normalizeState(JSON.parse(raw));localStorage.removeItem(BACKUP);return true;}catch(e){return false;}}
+function restorePreviousRanking(){if(sourceMode!=='local')return;let raw=null;try{raw=localStorage.getItem(BACKUP);}catch(e){}if(!raw)return toast('復元できるバックアップがありません');if(!confirm('コピー前のランキングに戻しますか？現在のランキングは上書きされます。'))return;try{state=normalizeState(JSON.parse(raw));localStorage.removeItem(BACKUP);undoStack=[];redoStack=[];persist();renderAll();toast('バックアップを復元しました');}catch(e){toast('バックアップを読み込めませんでした');}}
+function resetRanking(){if(sourceMode!=='local')return;if(!confirm('ランキングを初期状態に戻しますか？この操作は元に戻せます。'))return;commit(()=>{state=freshState();selectedId=null;},'初期状態に戻しました');}
+function clearAll(){if(sourceMode!=='local'||!rankedCount())return;if(!confirm('評価済みの曲をすべて未評価に戻しますか？'))return;commit(()=>{state.placements={};state.tierOrders={};},'すべて未評価に戻しました');selectedId=null;renderLibrary();renderSelected();}
+function editYoutube(id){if(sourceMode!=='local')return;const song=songById(id);if(!song)return;const current=state.youtubeOverrides[id]||song.videoId||'';const input=prompt(`${song.title}\nYouTube URLまたは11文字の動画ID`,current);if(input===null)return;let vid=input.trim();if(!validYoutubeId(vid)){try{const u=new URL(vid);vid=u.searchParams.get('v')||u.pathname.match(/(?:youtu\.be\/|\/(?:embed|shorts|live)\/)([A-Za-z0-9_-]{11})/)?.[1]||'';}catch(e){vid='';}}if(!validYoutubeId(vid)){toast('YouTube動画IDを読み取れません');return;}commit(()=>state.youtubeOverrides[id]=vid,'YouTubeリンクを更新しました');}
+
+// YouTube IFrame API. Hover preview is enabled by default; audio playback may still require a first user gesture due to browser autoplay policy.
+function previewStatus(s){$('previewStatus').textContent=s;}
+function setPreview(on){previewEnabled=on;try{localStorage.setItem(PREVIEW_PREF,on?'1':'0');}catch(e){}$('previewToggle').setAttribute('aria-pressed',String(on));$('previewToggle').textContent=on?'♫ 試聴 ON':'♫ 試聴 OFF';$('previewToggle').classList.toggle('primary',on);$('previewDock').hidden=!on;if(!on){clearTimeout(hoverTimer);if(previewPlayer&&previewReady)previewPlayer.pauseVideo();currentPreviewId=null;return;}previewStatus('YouTubeプレーヤーを準備しています…');loadYT();}
+function loadYT(){if(previewLoading||previewReady||previewFailed)return;previewLoading=true;const create=()=>{if(previewPlayer||!window.YT?.Player)return;previewPlayer=new YT.Player('ytPreviewPlayer',{width:'220',height:'200',videoId:TRACKS[0].videoId,playerVars:{autoplay:0,controls:1,playsinline:1,rel:0,enablejsapi:1,...(location.origin!=='null'?{origin:location.origin}:{})},events:{onReady:()=>{previewReady=true;previewPlayer.setVolume(65);previewStatus('準備完了。曲にホバー／タップして試聴');},onError:e=>previewStatus(({2:'動画IDが無効です',5:'埋め込み再生に対応していません',100:'動画が削除または非公開です',101:'埋め込みが制限されています',150:'埋め込みが制限されています',153:'参照元情報を取得できません'}[e.data]||`YouTubeエラー ${e.data}`)),onAutoplayBlocked:()=>previewStatus('自動再生が制限されました。プレーヤー内で再生してください。')}});};if(window.YT?.Player){create();return;}const old=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{try{if(typeof old==='function')old();}catch(e){}create();};if(!document.querySelector('script[data-yt-api]')){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.async=true;s.dataset.ytApi='1';s.onerror=()=>{previewFailed=true;previewStatus('YouTube APIを読み込めませんでした');};document.head.append(s);}}
+function playPreview(id,userGesture=false){if(!previewEnabled)return;const song=songById(id);if(!song)return;const vid=getVideoId(song);if(!vid){previewStatus('動画リンクがありません');return;}if(!previewReady||!previewPlayer){previewStatus('プレーヤー準備中です');return;}if(currentPreviewId===vid&&previewPlayer.getPlayerState?.()===YT.PlayerState.PLAYING)return;currentPreviewId=vid;try{if(userGesture)previewPlayer.unMute();previewPlayer.loadVideoById({videoId:vid,startSeconds:0});previewStatus('再生中：'+song.title);}catch(e){previewStatus('再生できません。YTリンクから開いてください。');}}
+function stopPreview(){clearTimeout(hoverTimer);if(previewEnabled&&previewPlayer&&previewReady){previewPlayer.pauseVideo();previewStatus('ホバーまたはタップで試聴');}currentPreviewId=null;}
+
+async function exportPNG(){const btn=$('exportBtn');btn.disabled=true;btn.textContent='画像を作成中…';try{const statusRows=[{label:'未試聴',color:'#ccecf7',ids:state.unheardIds||[]},{label:'あとで聴く',color:'#e4d5f4',ids:state.deferredIds||[]},{label:'今回はパス',color:'#e7e5eb',ids:state.skippedIds||[]}].map(x=>({tier:{label:x.label,color:x.color},songs:activeTracks().filter(song=>x.ids.includes(song.id))})).filter(x=>x.songs.length);const rows=[...state.tiers.map(t=>({tier:t,songs:tierSongIds(t.id).map(songById).filter(Boolean)})),...statusRows];const exportImages=new Map();await Promise.all(rows.flatMap(r=>r.songs.map(async song=>exportImages.set(song.id,await loadExportImage(getCover(song))))));const W=1500,pad=65,labelW=100,gap=12,cols=3,cardW=(W-pad*2-labelW-30-gap*(cols-1))/cols,cardH=82;const rowH=rows.map(r=>Math.max(112,24+Math.ceil(r.songs.length/cols)*(cardH+gap)));const H=220+rowH.reduce((a,b)=>a+b,0)+70;const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const c=canvas.getContext('2d');c.fillStyle='#fff8fc';c.fillRect(0,0,W,H);const grad=c.createLinearGradient(0,0,W,220);grad.addColorStop(0,'#f8dce8');grad.addColorStop(.55,'#e7dcff');grad.addColorStop(1,'#d9f0fa');c.fillStyle=grad;c.fillRect(0,0,W,205);c.fillStyle='#765a86';c.font='900 16px Arial';c.fillText('ILLIT TIER STUDIO',pad,53);c.fillStyle='#382747';c.font='900 48px Arial';drawWrap(c,state.title||'MY ILLIT RANKING',pad,116,W-pad*2,55);c.fillStyle='#685a70';c.font='bold 16px Arial';c.fillText(`${rankedCount()} / ${activeTrackCount()} TRACKS RANKED · ${activeTrackCount()} / ${TRACKS.length} ADDED`,pad,164);let y=215;for(let ri=0;ri<rows.length;ri++){const {tier,songs}=rows[ri],h=rowH[ri];rounded(c,pad,y,labelW,h-10,16,tier.color);c.fillStyle='#4c414e';c.font=tier.label.length>3?'900 17px Arial':'900 32px Arial';c.textAlign='center';c.fillText(tier.label,pad+labelW/2,y+h/2+8);c.textAlign='left';rounded(c,pad+labelW+13,y,W-pad*2-labelW-13,h-10,16,'#fff');for(let i=0;i<songs.length;i++){const song=songs[i],col=i%cols,r=Math.floor(i/cols),x=pad+labelW+24+col*(cardW+gap),yy=y+10+r*(cardH+gap);rounded(c,x,yy,cardW,cardH,10,'#f2edf3');const cover=exportImages.get(song.id);if(cover){c.save();rounded(c,x,yy,68,cardH,10,'#eee4ec');c.clip();c.drawImage(cover,x,yy,68,cardH);c.restore();}c.fillStyle='#4b404d';c.font='bold 16px Arial';drawWrap(c,song.title,x+(cover?82:12),yy+33,cardW-(cover?94:22),19);c.fillStyle='#827783';c.font='12px Arial';drawWrap(c,song.release,x+(cover?82:12),yy+58,cardW-(cover?94:22),14);}if(!songs.length){c.fillStyle='#a89eaa';c.font='14px Arial';c.fillText('ここに曲を追加',pad+labelW+30,y+54);}y+=h;}c.fillStyle='#827783';c.font='12px Arial';c.fillText(`Created with ILLIT TIER STUDIO · ${new Date().toLocaleDateString('ja-JP')}`,pad,H-25);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw new Error('PNG export failed');const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='my-illit-ranking.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('画像を保存しました');}catch(e){console.error(e);toast('画像を作成できませんでした');}finally{btn.disabled=false;btn.textContent='画像を保存 ↗';}}
+const exportImageCache=new Map();function loadExportImage(url){if(!url)return Promise.resolve(null);if(exportImageCache.has(url))return exportImageCache.get(url);const promise=new Promise(resolve=>{const img=new Image();const timer=setTimeout(()=>resolve(null),1800);img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';img.onload=()=>{clearTimeout(timer);resolve(img);};img.onerror=()=>{clearTimeout(timer);resolve(null);};img.src=url;});exportImageCache.set(url,promise);return promise;}
+function rounded(c,x,y,w,h,r,color){c.save();c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fillStyle=color;c.fill();c.restore();}
+function drawWrap(c,text,x,y,max,line){let s='',lines=[];for(const ch of String(text)){if(c.measureText(s+ch).width>max&&s){lines.push(s);s=ch;}else s+=ch;}if(s)lines.push(s);lines.slice(0,2).forEach((v,i)=>c.fillText(v,x,y+i*line));}
+
+// Progressive library: works are visible directly below MY TRACKS. No separate "add" button is needed.
+function groupByRelease(items){const groups=[];const map=new Map();items.forEach(song=>{if(!map.has(song.release)){const g={release:song.release,songs:[]};map.set(song.release,g);groups.push(g);}map.get(song.release).songs.push(song);});return groups;}
+function getAddGroups(tab){if(tab==='albums')return MAIN_ALBUMS.map(a=>({release:a.release,lead:a.lead,songs:TRACKS.filter(t=>t.release===a.release),kind:'album'}));if(tab==='special')return groupByRelease(TRACKS.filter(t=>!MAIN_RELEASES.has(t.release)&&!['remix','version'].includes(t.type))).map(g=>({...g,kind:'special'}));return groupByRelease(TRACKS.filter(t=>!MAIN_RELEASES.has(t.release)&&['remix','version'].includes(t.type))).map(g=>({...g,kind:'version'}));}
+function groupHero(group){return (group.lead&&songById(group.lead))||group.songs.find(t=>t.type==='original')||group.songs[0]||null;}
+function renderDiscover(){const grid=$('discoverGrid');if(!grid)return;const groups=getAddGroups(addTab);const ids={albums:'discoverAlbumsCount',special:'discoverSpecialCount',versions:'discoverVersionsCount'};Object.entries(ids).forEach(([tab,id])=>{const count=getAddGroups(tab).reduce((n,g)=>n+g.songs.filter(song=>!state.includedIds.includes(song.id)).length,0);$(id).textContent=count;});document.querySelectorAll('[data-discover-tab]').forEach(btn=>{const active=btn.dataset.discoverTab===addTab;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));});grid.innerHTML='';if(!groups.length){grid.innerHTML='<div class="discover-empty">このカテゴリーの作品はありません。</div>';return;}groups.forEach((group,index)=>{const already=group.songs.filter(song=>state.includedIds.includes(song.id)).length;const available=group.songs.length-already;const hero=groupHero(group);const cover=hero?getCover(hero):'';const tile=document.createElement('button');tile.type='button';tile.className='collection-tile';tile.dataset.openGroup=String(index);tile.dataset.openTab=addTab;tile.setAttribute('aria-label',group.release+'の収録曲を見る');tile.disabled=sourceMode==='shared';tile.innerHTML=`<span class="collection-cover">${cover?`<img src="${escapeHtml(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('no-cover');this.remove()">`:`<span class="collection-cover-fallback">ILLIT ✦</span>`}<span class="collection-count">${group.songs.length} TRACK${group.songs.length===1?'':'S'}</span></span><span class="collection-copy"><strong class="collection-title">${escapeHtml(group.release)}</strong><span class="collection-meta"><span>${already}/${group.songs.length}曲追加済み</span><span>${available?`残り${available}曲`:'COMPLETE'}</span></span><span class="collection-progress"><span style="width:${group.songs.length?already/group.songs.length*100:0}%"></span></span><span class="collection-open"><span>${available?'収録曲を選ぶ':'内容を見る'}</span><span>↗</span></span></span>`;grid.append(tile);});}
+function renderAddGroups(){const root=$('addTrackGroups');root.innerHTML='';const group=getAddGroups(addTab)[addCurrentGroupIndex];if(!group){root.innerHTML='<div class="add-empty">作品情報を読み込めませんでした。</div>';return;}const hero=groupHero(group),cover=hero?getCover(hero):'';const added=group.songs.filter(song=>state.includedIds.includes(song.id)).length;const available=group.songs.filter(song=>!state.includedIds.includes(song.id));const leadAvailable=group.lead&&!state.includedIds.includes(group.lead);root.innerHTML=`<button class="add-detail-back" type="button" data-add-back>← 作品一覧に戻る</button><section class="add-detail-top"><div class="add-detail-art${cover?'':' no-cover'}">${cover?`<img src="${escapeHtml(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('no-cover');this.remove()">`:''}</div><div class="add-detail-copy"><h3>${escapeHtml(group.release)}</h3><p>${group.songs.length}曲 · ${added}曲追加済み。追加したい曲を選んでください。</p><div class="add-detail-actions">${leadAvailable?'<button type="button" data-add-main>✦ メイン曲を選ぶ</button>':(group.lead?'<span class="lead-status">✦ メイン曲は追加済み</span>':'')}<button type="button" class="primary" data-select-all ${available.length?'':'disabled'}>未追加の曲をまとめて選ぶ</button></div></div></section><div class="add-song-section-label">TRACK LIST · MY TRACKSに追加する曲</div><div class="add-song-list" id="addSongList"></div>`;const list=$('addSongList');group.songs.forEach(song=>{const isAdded=state.includedIds.includes(song.id),pending=pendingAddIds.has(song.id),row=document.createElement('label');row.className='add-song-row';if(isAdded)row.classList.add('already-added');const copy=document.createElement('span');copy.className='add-song-copy';const tag=song.id===group.lead?'メイン曲':song.type==='remix'?'Remix・加工':song.type==='version'?'別バージョン':song.type==='other'?'Special':'収録曲';copy.innerHTML=`<strong>${escapeHtml(song.title)}</strong><small>${escapeHtml(tag)}</small>`;row.append(copy);if(isAdded){const badge=document.createElement('span');badge.className='add-song-badge';badge.textContent='追加済み';row.append(badge);}else{const cb=document.createElement('input');cb.type='checkbox';cb.checked=pending;cb.dataset.addSong=song.id;cb.setAttribute('aria-label',song.title+'を追加');row.prepend(cb);}list.append(row);});}
+function updateAddCount(){const n=pendingAddIds.size;$('addSelectedCount').innerHTML=`<strong>${n}</strong>曲選択中`;$('confirmAddTracks').textContent=n?`${n}曲を追加する`:'選択した曲を追加';$('confirmAddTracks').disabled=n===0;}
+function openGroupForAdd(tab,index){if(sourceMode!=='local')return;addTab=tab;addCurrentGroupIndex=index;renderAddGroups();updateAddCount();$('addTracksDialog').showModal();}
+function addSelectedTracks(){if(sourceMode!=='local')return;const ids=[...pendingAddIds].filter(id=>!state.includedIds.includes(id));if(!ids.length)return;releaseFilter='all';$('releaseFilter').value='all';$('searchInput').value='';commit(()=>{const set=new Set([...state.includedIds,...ids]);state.includedIds=TRACKS.filter(t=>set.has(t.id)).map(t=>t.id);},`${ids.length}曲をMY TRACKSに追加しました`);$('addTracksDialog').close();pendingAddIds.clear();setMobileView('library');}
+// Events
+// Journey setup and deferred / skipped tracks.
+$('journeyContent').addEventListener('click',e=>{const pick=e.target.closest('[data-journey-album]');if(pick&&!pick.disabled){selectJourneyAlbum(pick.dataset.journeyAlbum);return;}const back=e.target.closest('[data-return-album-picker]');if(back){returnToAlbumPicker();return;}});
+$('rankOptions').addEventListener('click',e=>{const set=e.target.closest('[data-set-status]');if(set&&selectedId){markTrackStatus(selectedId,set.dataset.setStatus);return;}const later=e.target.closest('[data-defer-song]');if(later){markTrackStatus(later.dataset.deferSong,'later');return;}const skip=e.target.closest('[data-skip-song]');if(skip){markTrackStatus(skip.dataset.skipSong,'skip');return;}const restore=e.target.closest('[data-restore-status]');if(restore){restoreTrackStatus(restore.dataset.restoreStatus);return;}});
+
+$('closeAddTracks').addEventListener('click',()=>$('addTracksDialog').close());$('cancelAddTracks').addEventListener('click',()=>$('addTracksDialog').close());$('confirmAddTracks').addEventListener('click',addSelectedTracks);$('addTracksDialog').addEventListener('click',e=>{if(e.target===$('addTracksDialog'))$('addTracksDialog').close();});$('discoverGrid').addEventListener('click',e=>{const tile=e.target.closest('[data-open-group]');if(tile)openGroupForAdd(tile.dataset.openTab,Number(tile.dataset.openGroup));});document.querySelectorAll('[data-discover-tab]').forEach(btn=>btn.addEventListener('click',()=>{addTab=btn.dataset.discoverTab;renderDiscover();}));$('addTrackGroups').addEventListener('change',e=>{const cb=e.target.closest('[data-add-song]');if(!cb)return;cb.checked?pendingAddIds.add(cb.dataset.addSong):pendingAddIds.delete(cb.dataset.addSong);updateAddCount();});$('addTrackGroups').addEventListener('click',e=>{const back=e.target.closest('[data-add-back]');if(back){$('addTracksDialog').close();return;}const group=getAddGroups(addTab)[addCurrentGroupIndex];if(!group)return;const main=e.target.closest('[data-add-main]');if(main&&group.lead&&!state.includedIds.includes(group.lead)){pendingAddIds.add(group.lead);renderAddGroups();updateAddCount();return;}const all=e.target.closest('[data-select-all]');if(all){group.songs.forEach(song=>{if(!state.includedIds.includes(song.id))pendingAddIds.add(song.id);});renderAddGroups();updateAddCount();}});
+$('searchInput').addEventListener('input',renderLibrary);$('sortSelect').addEventListener('change',renderLibrary);$('releaseFilter').addEventListener('change',e=>{releaseFilter=e.target.value;renderLibrary();});$('emptyState').addEventListener('click',e=>{if(e.target.closest('#resetReleaseFilter')){releaseFilter='all';$('releaseFilter').value='all';renderLibrary();}});
+$('rankOptions').addEventListener('click',e=>{const b=e.target.closest('[data-assign]');if(b&&selectedId)assignSong(selectedId,b.dataset.assign);const u=e.target.closest('[data-unrank]');if(u)unrank(u.dataset.unrank);const r=e.target.closest('[data-reorder]');if(r)reorderSelected(r.dataset.reorder);const y=e.target.closest('[data-edit-youtube]');if(y)editYoutube(y.dataset.editYoutube);});$('clearSelection').addEventListener('click',()=>{selectedId=null;renderLibrary();renderSelected();});
+$('tierList').addEventListener('click',e=>{const restore=e.target.closest('[data-restore-status]');if(restore){restoreTrackStatus(restore.dataset.restoreStatus);return;}const r=e.target.closest('[data-remove-song]');if(r){unrank(r.dataset.removeSong);return;}const d=e.target.closest('[data-delete-tier]');if(d)deleteTier(d.dataset.deleteTier);});
+$('tierList').addEventListener('input',e=>{const el=e.target.closest('[data-tier-name]');if(el){const t=state.tiers.find(x=>x.id===el.dataset.tierName);if(t){t.label=el.value||'NEW';persist();renderSelected();}}});$('tierList').addEventListener('change',e=>{const el=e.target.closest('[data-tier-color]');if(el){updateRankSetting(el.dataset.tierColor,'color',el.value);renderTierSettings();}});
+$('tierSettingsBtn').addEventListener('click',()=>toggleTierSettings());$('tierSettingsList').addEventListener('change',e=>{const name=e.target.closest('[data-edit-label]'),color=e.target.closest('[data-edit-color]');if(name)updateRankSetting(name.dataset.editLabel,'label',name.value||'NEW');if(color)updateRankSetting(color.dataset.editColor,'color',color.value);});$('tierSettingsList').addEventListener('click',e=>{const d=e.target.closest('[data-delete-tier]');if(d)deleteTier(d.dataset.deleteTier);});$('addTierBtn').addEventListener('click',addTier);
+$('tierList').addEventListener('click',e=>{const restore=e.target.closest('[data-restore-status]');if(restore)return;const remove=e.target.closest('[data-remove-song]');if(remove)return;const card=e.target.closest('.ranked-track[data-song-id]');if(card){selectedId=card.dataset.songId;if(window.matchMedia('(max-width:760px)').matches)setMobileView('library');renderLibrary();renderSelected();if(previewEnabled)playPreview(selectedId,true);if(window.matchMedia('(max-width:760px)').matches)$('selectedStrip').scrollIntoView({behavior:'smooth',block:'nearest'});}});
+$('tierList').addEventListener('keydown',e=>{const card=e.target.closest('.ranked-track[data-song-id]');if(!card||e.target.closest('[data-remove-song]')||e.target.closest('[data-restore-status]'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}});
+$('trackGrid').addEventListener('click',e=>{const play=e.target.closest('[data-play]');if(play){if(!previewEnabled){toast('先に「試聴 ON」を押してください');return;}playPreview(play.dataset.play,true);}});
+$('boardTitle').addEventListener('change',e=>{if(sourceMode!=='local')return;const val=e.target.value.slice(0,42);if(val===state.title)return;commit(()=>state.title=val,'タイトルを更新しました');});
+$('undoBtn').addEventListener('click',undo);$('redoBtn').addEventListener('click',redo);document.addEventListener('keydown',e=>{const tag=e.target?.tagName?.toLowerCase();if(tag==='input'||tag==='textarea'||e.target?.isContentEditable)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();}});
+$('shareBtn').addEventListener('click',shareLink);$('exportBtn').addEventListener('click',exportPNG);$('resetBtn').addEventListener('click',resetRanking);$('clearRanksBtn').addEventListener('click',clearAll);$('restoreBackupBtn').addEventListener('click',restorePreviousRanking);$('jumpLibraryBtn').addEventListener('click',()=>setMobileView('library'));
+$('libraryTab').addEventListener('click',()=>setMobileView('library'));$('boardTab').addEventListener('click',()=>setMobileView('board'));
+$('cloneSharedBtn').addEventListener('click',cloneShared);$('backLocalBtn').addEventListener('click',returnLocal);
+$('previewToggle').addEventListener('click',()=>setPreview(!previewEnabled));$('previewClose').addEventListener('click',()=>setPreview(false));
+$('trackGrid').addEventListener('pointerover',e=>{if(e.pointerType==='touch'||!previewEnabled)return;const card=e.target.closest('[data-song-preview]');if(!card||card.contains(e.relatedTarget))return;clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>playPreview(card.dataset.songPreview,false),180);});$('trackGrid').addEventListener('pointerout',e=>{if(e.pointerType==='touch'||!previewEnabled)return;const card=e.target.closest('[data-song-preview]');if(!card||card.contains(e.relatedTarget))return;stopPreview();});$('tierList').addEventListener('pointerover',e=>{if(!previewEnabled)return;const card=e.target.closest('[data-song-preview]');if(!card||card.contains(e.relatedTarget))return;clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>playPreview(card.dataset.songPreview,false),180);});$('tierList').addEventListener('pointerout',e=>{if(!previewEnabled)return;const card=e.target.closest('[data-song-preview]');if(!card||card.contains(e.relatedTarget))return;stopPreview();});
+let dragged=null,dragSource=null;
+$('trackGrid').addEventListener('dragstart',e=>{const card=e.target.closest('[data-song-id]');if(!card||sourceMode!=='local')return;dragged=card.dataset.songId;dragSource='library';e.dataTransfer.setData('text/plain',dragged);e.dataTransfer.effectAllowed='move';card.classList.add('dragging');});
+$('tierList').addEventListener('dragstart',e=>{const card=e.target.closest('[data-song-id]');if(!card||sourceMode!=='local')return;dragged=card.dataset.songId;dragSource='board';e.dataTransfer.setData('text/plain',dragged);e.dataTransfer.effectAllowed='move';});
+function clearDragStyles(){document.querySelectorAll('.dragging,.drag-over').forEach(el=>el.classList.remove('dragging','drag-over'));dragged=null;dragSource=null;}
+document.addEventListener('dragend',clearDragStyles);
+$('tierList').addEventListener('dragover',e=>{const zone=e.target.closest('[data-drop-tier],[data-drop-status]');if(!zone||sourceMode!=='local')return;e.preventDefault();zone.classList.add('drag-over');});
+$('tierList').addEventListener('dragleave',e=>{const zone=e.target.closest('[data-drop-tier],[data-drop-status]');if(zone&&!zone.contains(e.relatedTarget))zone.classList.remove('drag-over');});
+$('tierList').addEventListener('drop',e=>{const zone=e.target.closest('[data-drop-tier],[data-drop-status]');if(!zone||sourceMode!=='local')return;e.preventDefault();const id=e.dataTransfer.getData('text/plain')||dragged;if(!id)return;if(zone.dataset.dropTier){const target=e.target.closest('[data-song-id]');moveSong(id,zone.dataset.dropTier,target&&target.dataset.songId!==id?target.dataset.songId:null);}else{markTrackStatus(id,zone.dataset.dropStatus);}zone.classList.remove('drag-over');clearDragStyles();});
+$('trackGrid').addEventListener('dragover',e=>{if(sourceMode==='local'&&dragSource==='board'){e.preventDefault();$('trackGrid').classList.add('drag-over');}});
+$('trackGrid').addEventListener('dragleave',e=>{if(!$('trackGrid').contains(e.relatedTarget))$('trackGrid').classList.remove('drag-over');});
+$('trackGrid').addEventListener('drop',e=>{if(sourceMode!=='local'||dragSource!=='board')return;e.preventDefault();const id=e.dataTransfer.getData('text/plain')||dragged;if(!id)return;if(state.placements[id])unrank(id);else restoreTrackStatus(id);$('trackGrid').classList.remove('drag-over');clearDragStyles();});
+if(sourceMode==='shared'){if(!sharedInitial){sourceMode='local';state=clone(localState);cleanShareParam();toast('共有データを読み取れませんでした');}else toast('共有されたランキングを表示しています');}
+renderAll();
+// ホバー試聴は初期状態でON。ユーザーがOFFにした場合のみ、その選択を次回起動時にも尊重する。
+setPreview(previewEnabled);
+})();
+</script>
+</body></html>
