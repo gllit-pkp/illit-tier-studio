@@ -828,6 +828,24 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
 .completion-output-button.primary{border-color:#684b80;background:linear-gradient(135deg,#76518d,#594272);color:#fff;box-shadow:0 3px 0 #e7dced}
 @media(max-width:380px){.completion-output-panel{padding:12px}.completion-output-buttons{flex-direction:column}.completion-output-button{width:100%;flex-basis:auto}}
 
+
+/* v4.29.0 — final readability and completion-state polish. */
+:root{--muted:#66576f;--soft:#786982}
+.track-release,.board-title-help,.board-meta span,.board-toolbar-note,.library-summary,
+.completion-stat span,.completion-output-copy span,.journey-mode-note,.album-journey-copy small,
+.active-album-info small,.footer,.catalog-audit-body p,.catalog-audit-body small{font-size:10px!important;color:#6e6077!important}
+.album-journey-status{font-size:9px!important}
+.completion-stat span{font-size:9px!important}
+.board-title-help{line-height:1.55}
+.small-button,.text-button,.journey-mode-change,.completion-actions button,.completion-output-button,
+.filter,.sort-select{font-size:10px}
+.catalog-audit-body a{color:#705184;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:760px){
+  .track-release,.library-summary,.board-title-help,.completion-stat span,.completion-output-copy span,
+  .album-journey-copy small,.active-album-info small,.footer{font-size:10px!important}
+  .small-button,.text-button,.journey-mode-change,.completion-actions button,.completion-output-button{font-size:10px}
+}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -862,13 +880,13 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
     <div class="shared-actions"><button id="cloneSharedBtn" class="action primary" type="button">自分のランキングにコピー</button><button id="backLocalBtn" class="action" type="button">自分のランキングへ戻る</button></div>
   </section>
   <nav class="mobile-tabs" aria-label="画面切り替え">
-    <button id="libraryTab" class="mobile-tab active" type="button" aria-pressed="true">曲を選ぶ <span id="libraryTabCount" class="mobile-tab-count" hidden>7</span></button>
+    <button id="libraryTab" class="mobile-tab active" type="button" aria-pressed="true" aria-label="曲を選ぶ"><span id="libraryTabLabel">曲を選ぶ</span> <span id="libraryTabCount" class="mobile-tab-count" hidden>7</span></button>
     <button id="boardTab" class="mobile-tab" type="button" aria-pressed="false">ランキング <span id="boardTabCount" class="mobile-tab-count" hidden>0</span></button>
   </nav>
   <main class="layout">
     <section class="panel library" aria-label="楽曲一覧">
       <div class="library-head">
-        <div class="section-top"><div><h2 class="section-title">曲を選ぶ</h2></div><div class="library-head-actions" hidden><span id="libraryCounter" class="counter">作品未選択</span></div></div>
+        <div class="section-top"><div><h2 id="librarySectionTitle" class="section-title">曲を選ぶ</h2></div><div class="library-head-actions" hidden><span id="libraryCounter" class="counter">作品未選択</span></div></div>
         <p class="library-intro" hidden>作品を選ぶと、収録曲が表示されます。</p>
       </div>
       <section id="journeySection" class="discover-section journey-section" aria-label="作品選択と進捗">
@@ -928,10 +946,10 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
             <details class="catalog-audit">
               <summary>カタログを確認</summary>
               <div class="catalog-audit-body">
-                <p>楽曲の分類・重複・動画ID・作品設定を確認できます。</p>
-                <button id="catalogAuditBtn" class="small-button" type="button">検査する</button>
+                <p><strong>楽曲カタログ最終更新：2026年12月20日（75曲）</strong><br>収録基準：ILLIT名義、またはILLITメンバーの参加が公式にクレジットされたボーカル音源。公式の別言語版・別バージョン・OST・コラボ・Remix・Sped Up／Slowed・Holiday Ver.を含みます。Instrumentalのみの音源、ライブ／ステージ音源、動画だけの別編集、同一音源の重複、非公式音源は対象外です。</p>
+                <button id="catalogAuditBtn" class="small-button" type="button">カタログを検査する</button>
                 <output id="catalogAuditResult" aria-live="polite">未検査</output>
-                <small>公式ジャケット画像は各公式ディスコグラフィーから参照しています。表示できない場合は動画サムネイルに切り替わります。</small>
+                <small>最新反映：2026年12月18日配信「Pop (Holiday Ver.)」。参照：<a href="https://beliftlab.com/artist/discography/ILLIT?lang=en" target="_blank" rel="noopener noreferrer">BELIFT LAB公式ディスコグラフィー</a> · <a href="https://weverse.io/illit/notice/41946?hl=ja" target="_blank" rel="noopener noreferrer">Pop (Holiday Ver.)配信案内</a>。公式ジャケット画像が表示できない場合は動画サムネイルに切り替わります。</small>
               </div>
             </details>
           </div>
@@ -1073,7 +1091,7 @@ function getPostAlbumStages(){return[{key:OPTIONAL_WORK_KEY,phase:'optional',tit
 function isCoreWork(release){return CORE_WORKS.some(work=>work.release===release);}
 function normalStats(draft=state){const ids=normalTrackIds();const ranked=ids.filter(id=>!!draft.placements?.[id]).length;const unranked=ids.filter(id=>(draft.unrankedIds||[]).includes(id)).length;const unheard=ids.filter(id=>(draft.unheardIds||[]).includes(id)).length;const later=ids.filter(id=>(draft.deferredIds||[]).includes(id)).length;const skipped=ids.filter(id=>(draft.skippedIds||[]).includes(id)).length;const resolved=ids.filter(id=>resolvedIn(draft,id)).length;const statusResolved=unranked+unheard+later+skipped;return{total:ids.length,ranked,unranked,unheard,later,skipped,statusResolved,resolved,remaining:ids.length-resolved,full:resolved===ids.length};}
 function optionalStats(draft=state){const ids=OPTIONAL_TRACK_IDS;return{total:ids.length,ranked:ids.filter(id=>!!draft.placements?.[id]).length,unranked:ids.filter(id=>(draft.unrankedIds||[]).includes(id)).length,resolved:ids.filter(id=>resolvedIn(draft,id)).length,remaining:ids.filter(id=>!resolvedIn(draft,id)).length};}
-function remixStats(draft=state){const ids=REMIX_TRACK_IDS;return{total:ids.length,resolved:ids.filter(id=>resolvedIn(draft,id)).length,remaining:ids.filter(id=>!resolvedIn(draft,id)).length};}
+function remixStats(draft=state){const ids=REMIX_TRACK_IDS;return{total:ids.length,ranked:ids.filter(id=>!!draft.placements?.[id]).length,resolved:ids.filter(id=>resolvedIn(draft,id)).length,remaining:ids.filter(id=>!resolvedIn(draft,id)).length};}
 function isAdditionalTrack(id){return ADDITIONAL_TRACK_IDS.includes(String(id));}
 function resolvedIn(draft,id){return !!draft.placements?.[id]||(draft.unrankedIds||[]).includes(id)||(draft.unheardIds||[]).includes(id)||(draft.deferredIds||[]).includes(id)||(draft.skippedIds||[]).includes(id);}
 function normalizeState(raw,preserveLegacyStarter=false){
@@ -1539,6 +1557,10 @@ function renderSelected(){
 function renderJourney(){
   const root=$('journeyContent');
   if(!root)return;
+  const paneTitle=sourceMode==='shared'?(state.normalCompletion?'完成したランキング':'共有ランキング'):state.activeExtraRelease?'追加曲を選ぶ':state.normalCompletion?'ランキング完成':'曲を選ぶ';
+  $('librarySectionTitle').textContent=paneTitle;
+  $('libraryTabLabel').textContent=paneTitle;
+  $('libraryTab').setAttribute('aria-label',paneTitle);
   if(sourceMode==='shared'&&!state.journeyMode){root.innerHTML='<div class="journey-complete"><strong>共有ランキング</strong><p>このランキングは閲覧専用です。</p></div>';return;}
   const stats=normalStats();
   const coreProgress=sourceMode==='local'&&state.journeyMode&&!state.normalCompletion?'<div class="normal-finish-bar normal-finish-bar-compact"><button class="normal-finish-button" type="button" data-finish-normal>ランキングを完成</button></div>':'';
@@ -1583,7 +1605,7 @@ function renderJourney(){
     const full=stats.full,finalized=state.rankingFinalized===true;
     const displayStats=finalized&&full?(()=>{const active=activeTracks();return{ranked:active.filter(song=>isRanked(song)).length,unranked:active.filter(song=>isUnranked(song.id)).length,unheard:active.filter(song=>isUnheard(song.id)).length,later:active.filter(song=>isDeferred(song.id)).length,skipped:active.filter(song=>isSkipped(song.id)).length,remaining:active.filter(song=>!resolvedIn(state,song.id)).length};})():stats;
     const heading=finalized?'ランキングを完成しました':full?'通常曲の評価が完了しました':'ランキングを完成しました';
-    const description=finalized?'現在の内容でランキングを完成しました。追加曲は後からいつでも編集できます。':full?'通常曲をすべて設定しました。追加曲は必要な場合だけ選べます。':`現在の内容でランキングを完成しました。${stats.remaining?`未対応の${stats.remaining}曲は後から追加できます。`:''}`;
+    const description=finalized?(stats.remaining?`未対応の${stats.remaining}曲は今回のランキングに含まれません。後から「未対応の曲を評価する」から再開できます。`:'現在の内容でランキングを完成しました。追加曲は後からいつでも編集できます。'):full?'通常曲をすべて設定しました。追加曲は必要な場合だけ選べます。':`現在の内容でランキングを完成できます。未対応の${stats.remaining}曲は完成後のランキングに含まれません。後から評価できます。`;
     const followUp=full?`<button type="button" class="completion-optional-link" data-journey-poststage>${finalized?'追加曲を編集する':'追加曲を選ぶ'}</button>`:`<button type="button" data-resume-normal>未対応の曲を評価する</button>`;
     root.innerHTML=`<div class="journey-complete"><strong>${heading}</strong><p>${description}</p><div class="completion-stats"><div class="completion-stat"><strong>${displayStats.ranked}</strong><span>ランク済み</span></div><div class="completion-stat"><strong>${displayStats.unranked}</strong><span>ランク外</span></div><div class="completion-stat"><strong>${displayStats.unheard}</strong><span>未試聴</span></div><div class="completion-stat"><strong>${displayStats.later}</strong><span>あとで聴く</span></div><div class="completion-stat"><strong>${displayStats.skipped}</strong><span>今回はパス</span></div><div class="completion-stat"><strong>${displayStats.remaining}</strong><span>未対応</span></div></div><section class="completion-output-panel" aria-label="ランキングの出力"><div class="completion-output-copy"><strong>完成したランキングを出力できます</strong><span>画像として保存したり、共有リンクで友達に見せたりできます。</span></div><div class="completion-output-buttons"><button type="button" class="completion-output-button primary" data-ranking-output="export">画像として保存</button><button type="button" class="completion-output-button" data-ranking-output="share">共有リンクをコピー</button></div></section><div class="completion-actions"><button type="button" class="primary" data-view-board>ランキングを見る</button>${followUp}</div></div>`;
     return;
@@ -1645,7 +1667,7 @@ function openRankingTitleDialog(action){
   input.value=state.title||'My ILLIT Ranking';
   input.disabled=isShared;
   $('rankingTitleDialogHeading').textContent=isShared?'このランキング名で出力します':'ランキング名を設定';
-  $('rankingTitleDialogCopy').textContent=isShared?'共有されたランキングのタイトルは変更できません。この名前で出力します。':'画像や共有リンクに表示するランキング名です。ここで設定した名前は次回も保存されます。';
+  $('rankingTitleDialogCopy').textContent=isShared?'共有されたランキングのタイトルは変更できません。この名前で出力します。':action==='share'?'共有リンクに表示するランキング名です。リンクにはランキング内容が含まれ、リンクを知っている人は閲覧できます。設定した名前は次回も保存されます。':'画像に表示するランキング名です。ここで設定した名前は次回も保存されます。';
   $('confirmRankingTitle').textContent=action==='share'?'この名前で共有':'この名前で画像を保存';
   if(typeof dialog.showModal==='function'){
     dialog.showModal();
@@ -1807,12 +1829,8 @@ async function exportPNG(){
   const btn=$('exportBtn');btn.disabled=true;btn.textContent='画像を作成中…';
   try{
     const format='auto';
-    const statusRows=[
-      {label:'未試聴',color:'#ccecf7',ids:state.unheardIds||[]},
-      {label:'あとで聴く',color:'#e4d5f4',ids:state.deferredIds||[]},
-      {label:'今回はパス',color:'#e7e5eb',ids:state.skippedIds||[]}
-    ].map(x=>({tier:{label:x.label,color:x.color},songs:activeTracks().filter(song=>x.ids.includes(song.id))})).filter(x=>x.songs.length);
-    const rows=[...state.tiers.map(t=>({tier:t,songs:tierSongIds(t.id).map(songById).filter(Boolean)})).filter(r=>r.songs.length),...statusRows];
+    // PNG is the actual ranking result: include ranked tiers only, never rank-out or workflow statuses.
+    const rows=state.tiers.map(t=>({tier:t,songs:tierSongIds(t.id).map(songById).filter(Boolean)})).filter(r=>r.songs.length);
     const exportImages=new Map();
     await Promise.all(rows.flatMap(row=>row.songs.map(async song=>exportImages.set(song.id,await loadSongThumbnail(song)))));
     const totalSongs=rows.reduce((sum,row)=>sum+row.songs.length,0);
@@ -1828,7 +1846,7 @@ async function exportPNG(){
     const grad=c.createLinearGradient(0,0,W,headerH);grad.addColorStop(0,'#f8dce8');grad.addColorStop(.55,'#e7dcff');grad.addColorStop(1,'#d9f0fa');c.fillStyle=grad;c.fillRect(0,0,W,headerH-8);
     c.fillStyle='#765a86';c.font=`900 ${format==='landscape'?14:16}px Arial`;c.fillText('ILLIT TIER STUDIO',pad,32);
     c.fillStyle='#382747';c.font=`900 ${format==='landscape'?34:40}px Arial`;drawWrap(c,state.title||'My ILLIT Ranking',pad,78,W-pad*2,42);
-    c.fillStyle='#685a70';c.font=`bold ${format==='landscape'?12:14}px Arial`;c.fillText(`ランク済み ${rankedCount()}曲  ·  通常曲 ${normalStats().resolved}/${normalStats().total}  ·  追加曲 ${optionalStats().resolved}/${optionalStats().total}`,pad,headerH-24);
+    c.fillStyle='#685a70';c.font=`bold ${format==='landscape'?12:14}px Arial`;c.fillText(`ランク済み ${totalSongs}曲  ·  通常曲 ${normalStats().ranked}曲  ·  追加曲 ${optionalStats().ranked+remixStats().ranked}曲`,pad,headerH-24);
     let y=headerH;
     for(let ri=0;ri<rows.length;ri++){
       const {tier,songs}=rows[ri],lineCount=Math.max(1,Math.ceil(songs.length/cols)),sectionH=lineCount*cardH+Math.max(0,lineCount-1)*gap+19;
