@@ -607,7 +607,7 @@ body.touch-drag-active,body.mouse-drag-active{user-select:none;-webkit-user-sele
 .preview-toggle[aria-pressed="true"] { background:#efe8f4; color:var(--plum); }
 .preview-controls { display:flex; align-items:center; gap:5px; }
 .board-actions { align-items:center; }
-.data-management { position:relative; }
+.data-management { position:relative; margin-left:auto; } /* v4.30.0: anchor the data menu at the board bottom-right. */
 .data-management > summary { display:inline-flex; align-items:center; min-height:32px; padding:6px 10px; border:1px solid var(--line); border-radius:9px; background:#fff; color:#7a6a81; font:800 10px var(--font-ui); cursor:pointer; list-style:none; }
 .data-management > summary::-webkit-details-marker { display:none; }
 .data-management > summary::after { content:'⌄'; margin-left:7px; }
