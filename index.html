@@ -6,6 +6,24 @@
 <meta name="theme-color" content="#fff1f8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="ILLITの楽曲を選んで、好きなランクに振り分けるファンメイドのティアリスト。">
+
+<!-- OGP: XなどでURLを共有したときに表示されるリンクカード -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ILLIT TIER STUDIO">
+<meta property="og:title" content="ILLIT TIER STUDIO｜ILLIT SONG TIER LIST">
+<meta property="og:description" content="好きなILLITの楽曲を、あなたのセンスでランク付け。あなただけのILLITソングランキングを作ろう。">
+<meta property="og:url" content="https://gllit-pkp.github.io/illit-tier-studio/">
+<meta property="og:image" content="https://gllit-pkp.github.io/illit-tier-studio/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+
+<!-- X (Twitter) -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ILLIT TIER STUDIO｜ILLIT SONG TIER LIST">
+<meta name="twitter:description" content="好きなILLITの楽曲を、あなたのセンスでランク付け。あなただけのILLITソングランキングを作ろう。">
+<meta name="twitter:image" content="https://gllit-pkp.github.io/illit-tier-studio/ogp.png">
+
 <title>ILLIT SONG TIER LIST</title>
 <style>
 :root{
@@ -846,6 +864,45 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
   .small-button,.text-button,.journey-mode-change,.completion-actions button,.completion-output-button{font-size:10px}
 }
 
+
+/* ===== First-visit guide ===== */
+.welcome-guide-dialog{
+  width:min(520px,calc(100% - 28px));max-width:520px;max-height:min(90vh,820px);
+  margin:auto;padding:0;overflow:auto;border:1px solid #e7d8ef;border-radius:25px;
+  background:linear-gradient(145deg,#fffafd 0%,#fbf7ff 58%,#f4fbff 100%);
+  color:#503d60;box-shadow:0 28px 90px rgba(47,32,58,.30)
+}
+.welcome-guide-dialog::backdrop{background:rgba(43,31,53,.48);backdrop-filter:blur(4px)}
+.welcome-guide-inner{padding:clamp(18px,4vw,27px)}
+.welcome-guide-top{display:flex;align-items:center;gap:10px;margin-bottom:17px}
+.welcome-guide-mark{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border-radius:12px;background:linear-gradient(135deg,#f1d9e8,#ded8f2);color:#694e7a;font:900 19px var(--font-display)}
+.welcome-guide-eyebrow{color:#967da5;font:900 8px var(--font-ui);letter-spacing:.16em}
+.welcome-guide-close{display:grid;place-items:center;width:32px;height:32px;margin-left:auto;border:1px solid #eaddec;border-radius:10px;background:rgba(255,255,255,.8);color:#806a8c;font-size:19px;line-height:1}
+.welcome-guide-close:hover{background:#f5edf8}
+.welcome-guide-chip{display:inline-flex;align-items:center;padding:5px 10px;border-radius:30px;background:#f0e7f7;color:#805f98;font:900 9px var(--font-jp)}
+.welcome-guide-title{margin:11px 0 6px;color:#4b355d;font:900 clamp(21px,5vw,25px)/1.3 var(--font-jp);letter-spacing:-.03em}
+.welcome-guide-lead{margin:0;color:#82718c;font:600 11px/1.75 var(--font-jp)}
+.welcome-guide-steps{display:grid;gap:9px;margin:18px 0 16px}
+.welcome-guide-step{display:grid;grid-template-columns:38px minmax(0,1fr);gap:11px;align-items:start;padding:12px;border:1px solid #ebdfef;border-radius:15px;background:rgba(255,255,255,.82)}
+.welcome-guide-number{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#f7e6f0,#eee8fb);color:#8c68a4;font:800 13px var(--font-display)}
+.welcome-guide-step strong{display:block;margin:1px 0 4px;color:#59436a;font:900 12px var(--font-jp)}
+.welcome-guide-step p{margin:0;color:#887791;font:600 10px/1.65 var(--font-jp)}
+.welcome-guide-step b{color:#684b7d;font-weight:900}
+.welcome-guide-bottom{display:grid;gap:11px;padding-top:14px;border-top:1px solid #eee3f0}
+.welcome-guide-note{display:flex;align-items:center;gap:7px;color:#8b7b92;font:700 9px/1.55 var(--font-jp)}
+.welcome-guide-note::before{content:'✓';display:grid;place-items:center;width:17px;height:17px;flex:0 0 17px;border-radius:50%;background:#e8f3ed;color:#5f9474;font-weight:900}
+.welcome-guide-start{width:100%;min-height:44px;font-size:11px}
+.journey-help-button{flex:0 0 auto;min-height:34px;padding:7px 11px;border:1px solid #e3d4eb;border-radius:11px;background:rgba(255,255,255,.88);color:#775b8a;font:850 9px var(--font-jp);white-space:nowrap}
+.journey-help-button:hover{border-color:#cbb4d9;background:#fff}
+@media(max-width:480px){
+  .welcome-guide-dialog{width:calc(100% - 22px);max-height:88vh;border-radius:21px}
+  .welcome-guide-inner{padding:17px}
+  .welcome-guide-step{grid-template-columns:32px minmax(0,1fr);gap:9px;padding:10px}
+  .welcome-guide-number{width:30px;height:30px;border-radius:10px}
+  .welcome-guide-step p{font-size:9px}
+  .journey-help-button{min-height:36px;padding:7px 9px}
+}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -988,6 +1045,37 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
             </div>
           </div>
         </section>
+
+<dialog id="welcomeGuideDialog" class="welcome-guide-dialog" aria-labelledby="welcomeGuideTitle">
+  <div class="welcome-guide-inner">
+    <div class="welcome-guide-top">
+      <span class="welcome-guide-mark" aria-hidden="true">I</span>
+      <span class="welcome-guide-eyebrow">ILLIT TIER STUDIO · QUICK GUIDE</span>
+      <button id="welcomeGuideClose" class="welcome-guide-close" type="button" aria-label="閉じる">×</button>
+    </div>
+    <span class="welcome-guide-chip">はじめての方へ</span>
+    <h2 id="welcomeGuideTitle" class="welcome-guide-title">まずは、この3ステップ！</h2>
+    <p class="welcome-guide-lead">好きなILLITの曲を選んで、自分だけのランキングを作ろう。</p>
+    <div class="welcome-guide-steps">
+      <section class="welcome-guide-step">
+        <span class="welcome-guide-number">01</span>
+        <div><strong>作品を選ぶ</strong><p>最初にアルバムやシングルのカードをタップ。収録曲が表示されるよ。まずは好きな作品からでOK！</p></div>
+      </section>
+      <section class="welcome-guide-step">
+        <span class="welcome-guide-number">02</span>
+        <div><strong>曲をタップしてランク付け</strong><p>曲のカードをタップすると評価ボタンが出てくるよ。<b>S〜D</b>からランクを選ぼう。迷った曲は<b>「あとで聴く」</b>や<b>「今回はパス」</b>でも大丈夫。</p></div>
+      </section>
+      <section class="welcome-guide-step">
+        <span class="welcome-guide-number">03</span>
+        <div><strong>完成したらシェア！</strong><p>評価が終わったら<b>「ランキングを完成」</b>。その後、<b>「共有・保存」</b>から画像保存や共有リンクを作れるよ。</p></div>
+      </section>
+    </div>
+    <div class="welcome-guide-bottom">
+      <span class="welcome-guide-note">進み具合は自動保存。ランクはあとから何度でも変更できるよ。</span>
+      <button id="welcomeGuideStart" class="normal-finish-button welcome-guide-start" type="button">ランキングを作ってみる →</button>
+    </div>
+  </div>
+</dialog>
 
 <dialog id="completeRankingDialog" class="finish-dialog" aria-labelledby="finishDialogTitle"><div class="finish-dialog-inner"><span class="journey-step-pill">完成確認</span><h2 id="finishDialogTitle">この内容で完成しますか？</h2><p id="finishDialogCopy">未対応の曲はランキングに含まれません。後から追加できます。</p><div id="finishDialogStats" class="finish-dialog-stats"></div><div class="finish-dialog-actions"><button id="cancelFinishDialog" type="button" class="journey-mode-change">戻る</button><button id="confirmFinishDialog" type="button" class="normal-finish-button">完成する</button></div></div></dialog>
 
@@ -1554,6 +1642,11 @@ function renderSelected(){
   const yt=document.createElement('a');yt.className='strip-tool';yt.textContent='YouTube ↗';yt.href=getVideoId(song)?`https://www.youtube.com/watch?v=${getVideoId(song)}`:`https://www.youtube.com/results?search_query=${encodeURIComponent('ILLIT '+song.title+' official')}`;yt.target='_blank';yt.rel='noopener noreferrer';root.append(yt);
   if(sourceMode==='shared'){const note=document.createElement('span');note.className='strip-tool';note.textContent='閲覧専用';root.append(note);}else{const edit=document.createElement('button');edit.className='strip-tool';edit.type='button';edit.textContent='動画リンクを編集';edit.dataset.editYoutube=song.id;root.append(edit);}
 }
+const WELCOME_GUIDE_SEEN='illitTierStudioWelcomeGuideSeenV1';
+function markWelcomeGuideSeen(){try{localStorage.setItem(WELCOME_GUIDE_SEEN,'1');}catch(e){}}
+function openWelcomeGuide(){const dialog=$('welcomeGuideDialog');if(!dialog||dialog.open)return;if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
+function closeWelcomeGuide(){const dialog=$('welcomeGuideDialog');markWelcomeGuideSeen();if(!dialog)return;if(dialog.open&&typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');}
+
 function renderJourney(){
   const root=$('journeyContent');
   if(!root)return;
@@ -1612,7 +1705,7 @@ function renderJourney(){
   }
   const showAlbumPicker=state.albumPickerOpen||!state.journeyMode||(!state.activeAlbumRelease&&!state.activeExtraRelease);
   if(showAlbumPicker){
-    root.innerHTML=`${coreProgress}<div class="journey-intro"><div><h3 class="journey-title">アルバムを選ぶ</h3><p class="journey-copy">選んだアルバムの曲をすべて表示します。</p></div></div><div class="album-journey-grid" id="albumJourneyGrid"></div>`;
+    root.innerHTML=`${coreProgress}<div class="journey-intro"><div><span class="journey-step-pill">STEP 1</span><h3 class="journey-title">まずは作品を選ぼう</h3><p class="journey-copy">アルバムやシングルをタップすると、収録曲が表示されます。</p></div><button class="journey-help-button" type="button" data-open-guide>使い方を見る</button></div><div class="album-journey-grid" id="albumJourneyGrid"></div>`;
     const grid=$('albumJourneyGrid');
     CORE_WORKS.forEach(work=>grid.append(albumCard(work)));
     return;
@@ -1877,7 +1970,7 @@ function drawWrap(c,text,x,y,max,line){let s='',lines=[];for(const ch of String(
 // Progressive library: works are visible directly below 曲一覧. No separate "add" button is needed.
 // Events
 // Journey setup and deferred / skipped tracks.
-$('journeyContent').addEventListener('click',e=>{const output=e.target.closest('[data-ranking-output]');if(output){openRankingTitleDialog(output.dataset.rankingOutput);return;}const select=e.target.closest('[data-select]');if(select){selectSong(select.dataset.select);return;}const play=e.target.closest('[data-play]');if(play){playPreview(play.dataset.play);return;}const restoreTrack=e.target.closest('[data-restore-track]');if(restoreTrack){restoreTrackStatus(restoreTrack.dataset.restoreTrack);return;}const pick=e.target.closest('[data-journey-album]');if(pick&&!pick.disabled){selectJourneyAlbum(pick.dataset.journeyAlbum);return;}const post=e.target.closest('[data-journey-poststage]');if(post){selectOptionalWork();return;}const addExtra=e.target.closest('[data-add-extra-track]');if(addExtra){addAndSelectAdditionalTrack(addExtra.dataset.addExtraTrack);return;}const removeExtra=e.target.closest('[data-remove-extra-track]');if(removeExtra){removeAdditionalTrack(removeExtra.dataset.removeExtraTrack);return;}const finish=e.target.closest('[data-finish-normal]');if(finish){openFinishDialog();return;}const resume=e.target.closest('[data-resume-normal]');if(resume){resumeNormalJourney();return;}const board=e.target.closest('[data-view-board]');if(board){setMobileView('board');$('tierList').scrollIntoView({behavior:'smooth',block:'start'});return;}const back=e.target.closest('[data-return-album-picker]');if(back){returnToAlbumPicker();return;}});
+$('journeyContent').addEventListener('click',e=>{const guide=e.target.closest('[data-open-guide]');if(guide){openWelcomeGuide();return;}const output=e.target.closest('[data-ranking-output]');if(output){openRankingTitleDialog(output.dataset.rankingOutput);return;}const select=e.target.closest('[data-select]');if(select){selectSong(select.dataset.select);return;}const play=e.target.closest('[data-play]');if(play){playPreview(play.dataset.play);return;}const restoreTrack=e.target.closest('[data-restore-track]');if(restoreTrack){restoreTrackStatus(restoreTrack.dataset.restoreTrack);return;}const pick=e.target.closest('[data-journey-album]');if(pick&&!pick.disabled){selectJourneyAlbum(pick.dataset.journeyAlbum);return;}const post=e.target.closest('[data-journey-poststage]');if(post){selectOptionalWork();return;}const addExtra=e.target.closest('[data-add-extra-track]');if(addExtra){addAndSelectAdditionalTrack(addExtra.dataset.addExtraTrack);return;}const removeExtra=e.target.closest('[data-remove-extra-track]');if(removeExtra){removeAdditionalTrack(removeExtra.dataset.removeExtraTrack);return;}const finish=e.target.closest('[data-finish-normal]');if(finish){openFinishDialog();return;}const resume=e.target.closest('[data-resume-normal]');if(resume){resumeNormalJourney();return;}const board=e.target.closest('[data-view-board]');if(board){setMobileView('board');$('tierList').scrollIntoView({behavior:'smooth',block:'start'});return;}const back=e.target.closest('[data-return-album-picker]');if(back){returnToAlbumPicker();return;}});
 $('cancelFinishDialog').addEventListener('click',()=>{const d=$('completeRankingDialog');if(d.open)d.close();});$('confirmFinishDialog').addEventListener('click',confirmNormalCompletion);$('completeRankingDialog').addEventListener('click',e=>{if(e.target===$('completeRankingDialog'))$('completeRankingDialog').close();});
 
 $('rankOptions').addEventListener('click',e=>{const restoreUnranked=e.target.closest('[data-restore-unranked]');if(restoreUnranked){restoreUnrankedTrack(restoreUnranked.dataset.restoreUnranked);return;}const set=e.target.closest('[data-set-status]');if(set&&selectedId){markTrackStatus(selectedId,set.dataset.setStatus);return;}const later=e.target.closest('[data-defer-song]');if(later){markTrackStatus(later.dataset.deferSong,'later');return;}const skip=e.target.closest('[data-skip-song]');if(skip){markTrackStatus(skip.dataset.skipSong,'skip');return;}const restore=e.target.closest('[data-restore-status]');if(restore){restoreTrackStatus(restore.dataset.restoreStatus);return;}});
@@ -1895,6 +1988,13 @@ $('shareBtn').addEventListener('click',()=>{openRankingTitleDialog('share');$('s
 $('libraryTab').addEventListener('click',()=>setMobileView('library'));$('boardTab').addEventListener('click',()=>setMobileView('board'));
 $('cloneSharedBtn').addEventListener('click',cloneShared);$('backLocalBtn').addEventListener('click',returnLocal);
 $('previewToggle').addEventListener('click',()=>setPreview(!previewEnabled));$('previewClose').addEventListener('click',closePreviewDock);$('previewCollapse').addEventListener('click',()=>setPreviewCollapsed(!previewCollapsed));$('previewRetry').addEventListener('click',retryPreviewLoad);$('previewPlayNow').addEventListener('click',playCurrentPreview);setPreviewCollapsed(previewCollapsed,false);
+const welcomeGuideDialog=$('welcomeGuideDialog');
+$('welcomeGuideStart').addEventListener('click',closeWelcomeGuide);
+$('welcomeGuideClose').addEventListener('click',closeWelcomeGuide);
+welcomeGuideDialog.addEventListener('close',markWelcomeGuideSeen);
+welcomeGuideDialog.addEventListener('cancel',markWelcomeGuideSeen);
+welcomeGuideDialog.addEventListener('click',e=>{if(e.target===welcomeGuideDialog)closeWelcomeGuide();});
+
 // Dragging uses a real floating artwork preview that tracks the pointer.
 // Desktop / pen uses Pointer Events; touch keeps the long-press interaction below.
 let dragged=null,dragSource=null,dragBeforeId=null,activeDropZone=null,dragPreviewNode=null;
@@ -2081,6 +2181,8 @@ renderAll();
 const initialCatalogAudit=auditCatalog();if(!initialCatalogAudit.ok)console.warn('ILLIT catalog audit warnings:',initialCatalogAudit.issues);
 // クリック／タップ試聴は初期状態でON。ホバーでは再生せず、視覚的な案内のみ表示する。
 setPreview(previewEnabled);
+let hasSeenWelcomeGuide=false;try{hasSeenWelcomeGuide=localStorage.getItem(WELCOME_GUIDE_SEEN)==='1';}catch(e){}
+if(sourceMode!=='shared'&&!hasSeenWelcomeGuide)window.setTimeout(openWelcomeGuide,180);
 })();
 </script>
 </body></html>
