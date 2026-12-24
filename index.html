@@ -850,7 +850,7 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
 .completion-output-button.primary{border-color:#684b80;background:linear-gradient(135deg,#76518d,#594272);color:#fff;box-shadow:0 3px 0 #e7dced}
 @media(max-width:380px){.completion-output-panel{padding:12px}.completion-output-buttons{flex-direction:column}.completion-output-button{width:100%;flex-basis:auto}}
 
-/* v4.31.0 — X share handoff with native image sharing and desktop fallback. */
+/* v4.31.1 — clear desktop X flow: download image first, then open X composer. */
 .x-post-dialog-inner{display:grid;gap:11px;max-width:620px}
 .x-post-preview-wrap{display:grid;place-items:center;max-height:42vh;overflow:auto;padding:8px;border:1px solid #eaddec;border-radius:13px;background:#f8f3fa}
 .x-post-preview{display:block;width:auto;max-width:100%;max-height:40vh;object-fit:contain;border-radius:8px}
@@ -858,6 +858,7 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
 .x-post-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .x-post-actions button{min-height:42px;padding:9px 12px;border:1px solid #d9c9e3;border-radius:11px;background:#fff;color:#705583;font:850 10px var(--font-jp);cursor:pointer}
 .x-post-actions .primary{border-color:#684b80;background:linear-gradient(135deg,#76518d,#594272);color:#fff;box-shadow:0 3px 0 #e7dced}
+.x-post-actions button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.25);box-shadow:none}
 .x-post-actions button[hidden]{display:none!important}
 @media(max-width:480px){.x-post-actions{grid-template-columns:1fr}.x-post-dialog-inner{padding:14px}}
 
@@ -1096,7 +1097,7 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
 
 <dialog id="backupHistoryDialog" class="finish-dialog" aria-labelledby="backupHistoryTitle"><div class="finish-dialog-inner backup-history-inner"><span class="journey-step-pill">バックアップ</span><h2 id="backupHistoryTitle">バックアップ履歴</h2><p>過去5回分のデータを復元できます。復元前のデータも履歴に残ります。</p><div id="backupHistoryList" class="backup-history-list"></div><div class="finish-dialog-actions"><button id="closeBackupHistory" type="button" class="journey-mode-change">閉じる</button></div></div></dialog>
 <dialog id="rankingTitleDialog" class="finish-dialog" aria-labelledby="rankingTitleDialogHeading"><div class="finish-dialog-inner ranking-title-dialog-inner"><span class="journey-step-pill">タイトル設定</span><h2 id="rankingTitleDialogHeading">ランキング名を設定</h2><p id="rankingTitleDialogCopy">画像や共有リンクに表示するランキング名です。ここで設定した名前は次回も保存されます。</p><label class="ranking-title-label" for="rankingTitleInput">ランキング名</label><input id="rankingTitleInput" class="ranking-title-input" type="text" maxlength="42" autocomplete="off" placeholder="My ILLIT Ranking"><small class="ranking-title-note">空欄の場合は「My ILLIT Ranking」になります。</small><div class="finish-dialog-actions"><button id="cancelRankingTitle" type="button" class="journey-mode-change">キャンセル</button><button id="confirmRankingTitle" type="button" class="normal-finish-button">この名前で続ける</button></div></div></dialog>
-<dialog id="xPostDialog" class="finish-dialog" aria-labelledby="xPostDialogTitle"><div class="finish-dialog-inner x-post-dialog-inner"><span class="journey-step-pill">X SHARE</span><h2 id="xPostDialogTitle">ランキングをXでシェア</h2><p class="x-post-help">ランキング画像を準備したよ。サイトURLとハッシュタグを付けてXを開くね。コメントはX側で自由に入力してね。</p><div class="x-post-preview-wrap"><img id="xPostPreview" class="x-post-preview" alt="Xに投稿するランキング画像"></div><p id="xPostHelp" class="x-post-help">対応端末では画像付き共有からXを選べます。PCでは画像をコピーしてXの投稿画面で貼り付けてね。</p><div class="x-post-actions"><button id="nativeShareXBtn" class="primary" type="button" hidden>画像付きで共有する</button><button id="openXComposerBtn" class="primary" type="button">画像をコピーしてXを開く</button></div><div class="finish-dialog-actions"><button id="closeXPostDialog" type="button" class="journey-mode-change">閉じる</button></div></div></dialog>
+<dialog id="xPostDialog" class="finish-dialog" aria-labelledby="xPostDialogTitle"><div class="finish-dialog-inner x-post-dialog-inner"><span class="journey-step-pill">X SHARE</span><h2 id="xPostDialogTitle">ランキングをXでシェア</h2><p class="x-post-help">ランキング画像を用意したよ。投稿コメントはXを開いてから自由に入力してね。</p><div class="x-post-preview-wrap"><img id="xPostPreview" class="x-post-preview" alt="Xに投稿するランキング画像"></div><p id="xPostHelp" class="x-post-help">PCでは、①画像をダウンロード → ②Xを開く → 投稿画面で画像を添付、の順に進めてね。サイトURLとハッシュタグは投稿欄に入ります。</p><div class="x-post-actions"><button id="nativeShareXBtn" class="primary" type="button" hidden>画像付きで共有する</button><button id="downloadXImageBtn" type="button">① 画像をダウンロード</button><button id="openXComposerBtn" class="primary" type="button" disabled>② Xを開く</button></div><div class="finish-dialog-actions"><button id="closeXPostDialog" type="button" class="journey-mode-change">閉じる</button></div></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
@@ -1155,7 +1156,7 @@ const CORE_WORKS=[...MAIN_ALBUMS,CORE_SINGLE_WORK];
 
 // Initialize persisted state only after every catalog constant is ready. This avoids a TDZ error on returning visits.
 let sourceMode=new URLSearchParams(location.search).has('s')?'shared':'local';let sharedInitial=sourceMode==='shared'?readShareState():null;
-let saveStatus='自動保存';let localState=loadLocalState();let state=sharedInitial?normalizeState(sharedInitial,true):clone(localState);let selectedId=null,releaseFilter='all',libraryView='pending',toastTimer=null;let pendingRankingOutputAction=null,pendingXPostBlob=null,pendingXPostObjectUrl=null;
+let saveStatus='自動保存';let localState=loadLocalState();let state=sharedInitial?normalizeState(sharedInitial,true):clone(localState);let selectedId=null,releaseFilter='all',libraryView='pending',toastTimer=null;let pendingRankingOutputAction=null,pendingXPostBlob=null,pendingXPostObjectUrl=null,xImageDownloaded=false;
 const PREVIEW_PREF='illitTierStudioPreviewEnabled',PREVIEW_COLLAPSE_PREF='illitTierStudioPreviewCollapsed';let previewEnabled=(()=>{try{return localStorage.getItem(PREVIEW_PREF)!=='0';}catch(e){return true;}})();let previewCollapsed=(()=>{try{const saved=localStorage.getItem(PREVIEW_COLLAPSE_PREF);return saved===null?true:saved==='1';}catch(e){return true;}})();let undoStack=[],redoStack=[];let previewLoading=false,previewFailed=false,currentPreviewId=null;
 function auditCatalog(){
   const issues=[],idCounts=new Map(),videoCounts=new Map();
@@ -1990,9 +1991,14 @@ function openXPostDialog(blob){
   $('xPostPreview').src=pendingXPostObjectUrl;
   const file=new File([blob],`${(state.title||'ILLIT-Ranking').replace(/[\\/:*?\"<>|]/g,'-')}.png`,{type:'image/png'});
   let nativeReady=false;
-  try{nativeReady=typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]});}catch(e){nativeReady=false;}
+  const mobileShareTarget=!!navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  try{nativeReady=mobileShareTarget&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]});}catch(e){nativeReady=false;}
   $('nativeShareXBtn').hidden=!nativeReady;
-  $('xPostHelp').textContent=nativeReady?'スマホなどの対応端末では「画像付きで共有する」から共有先にXを選べます。PCでは「画像をコピーしてXを開く」を使ってね。':'このブラウザでは画像付き共有に対応していません。画像をクリップボードへコピーしてXを開きます。コピーできない場合は画像をダウンロードします。';
+  xImageDownloaded=false;
+  $('openXComposerBtn').disabled=true;
+  $('downloadXImageBtn').hidden=false;
+  $('openXComposerBtn').hidden=false;
+  $('xPostHelp').textContent=nativeReady?'スマホなどの対応端末では「画像付きで共有する」から共有先にXを選べます。PCでは、①画像をダウンロード → ②Xを開く → 投稿画面で保存した画像を手動で添付、の順に進めてね。投稿文はX側で自由に入力できます。':'PCでは、①画像をダウンロード → ②Xを開く → 投稿画面で保存した画像を手動で添付、の順に進めてね。投稿文はX側で自由に入力できます。'
   const dialog=$('xPostDialog');
   if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
 }
@@ -2013,26 +2019,26 @@ async function shareXPostFile(){
     toast('共有メニューを閉じたら、X側で投稿内容を確認してね');
   }catch(e){if(e?.name==='AbortError'){toast('共有をキャンセルしました');return;}console.error(e);toast('画像付き共有を開始できませんでした。もう一方の方法を使ってね');}
 }
-async function openXComposerWithImage(){
+function downloadXPostImage(){
   if(!pendingXPostBlob)return;
+  const safeTitle=(state.title||'ILLIT-Ranking').replace(/[\\/:*?\"<>|]/g,'-');
+  const url=URL.createObjectURL(pendingXPostBlob),a=document.createElement('a');
+  a.href=url;a.download=`${safeTitle}.png`;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  xImageDownloaded=true;
+  $('openXComposerBtn').disabled=false;
+  toast('画像をダウンロードしました。次に「Xを開く」を押してね');
+}
+function openXComposerWithImage(){
+  if(!pendingXPostBlob)return;
+  if(!xImageDownloaded){toast('先にランキング画像をダウンロードしてね');return;}
   const popup=window.open(buildXIntentUrl(),'_blank');
   if(!popup){toast('ポップアップがブロックされました。ブラウザでポップアップを許可してね');return;}
   try{popup.opener=null;}catch(e){}
-  let copied=false;
-  try{
-    if(navigator.clipboard?.write&&typeof ClipboardItem!=='undefined'){
-      await navigator.clipboard.write([new ClipboardItem({'image/png':pendingXPostBlob})]);
-      copied=true;
-    }
-  }catch(e){console.warn('Image clipboard write failed; download fallback will be used.',e);}
-  if(!copied){
-    const url=URL.createObjectURL(pendingXPostBlob),a=document.createElement('a');
-    a.href=url;a.download='my-illit-ranking.png';document.body.append(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),3000);
-  }
   closeXPostDialog();
-  toast(copied?'画像をコピーしたよ。Xの投稿画面で Ctrl+V してね':'画像を保存したよ。Xの投稿画面で画像を添付してね');
+  toast('Xを開きました。ダウンロードした画像を投稿画面で添付してね');
 }
+
 async function loadSongThumbnail(song){const thumbnail=getCover(song);return thumbnail?loadExportImage(thumbnail):null;}
 const exportImageCache=new Map();function loadExportImage(url){if(!url)return Promise.resolve(null);if(exportImageCache.has(url))return exportImageCache.get(url);const promise=new Promise(resolve=>{const img=new Image();const timer=setTimeout(()=>resolve(null),1800);img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';img.onload=()=>{clearTimeout(timer);resolve(img);};img.onerror=()=>{clearTimeout(timer);resolve(null);};img.src=url;});exportImageCache.set(url,promise);return promise;}
 function rounded(c,x,y,w,h,r,color){c.save();c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fillStyle=color;c.fill();c.restore();}
@@ -2054,7 +2060,7 @@ $('tierList').addEventListener('keydown',e=>{const card=e.target.closest('.ranke
 $('trackGrid').addEventListener('click',e=>{const select=e.target.closest('[data-select]');if(select){selectSong(select.dataset.select);return;}const restoreUnranked=e.target.closest('[data-restore-unranked]');if(restoreUnranked){restoreUnrankedTrack(restoreUnranked.dataset.restoreUnranked);return;}const restore=e.target.closest('[data-restore-track]');if(restore){restoreTrackStatus(restore.dataset.restoreTrack);return;}const play=e.target.closest('[data-play]');if(play){playPreview(play.dataset.play);}});
 // Ranking title is set immediately before image export or share-link creation.
 $('undoBtn').addEventListener('click',undo);$('redoBtn').addEventListener('click',redo);document.addEventListener('keydown',e=>{const tag=e.target?.tagName?.toLowerCase();if(tag==='input'||tag==='textarea'||e.target?.isContentEditable)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();}});
-$('shareBtn').addEventListener('click',()=>{openRankingTitleDialog('share');$('shareSaveMenu').open=false;});$('exportBtn').addEventListener('click',()=>{openRankingTitleDialog('export');$('shareSaveMenu').open=false;});$('xPostBtn').addEventListener('click',()=>{openRankingTitleDialog('x');$('shareSaveMenu').open=false;});$('nativeShareXBtn').addEventListener('click',shareXPostFile);$('openXComposerBtn').addEventListener('click',openXComposerWithImage);$('closeXPostDialog').addEventListener('click',closeXPostDialog);$('xPostDialog').addEventListener('cancel',()=>{closeXPostDialog();});$('xPostDialog').addEventListener('click',e=>{if(e.target===$('xPostDialog'))closeXPostDialog();});$('cancelRankingTitle').addEventListener('click',()=>{pendingRankingOutputAction=null;$('rankingTitleDialog').close();});$('confirmRankingTitle').addEventListener('click',()=>finishRankingTitleDialog($('rankingTitleInput').value));$('rankingTitleDialog').addEventListener('cancel',()=>{pendingRankingOutputAction=null;});$('rankingTitleDialog').addEventListener('click',e=>{if(e.target===$('rankingTitleDialog')){pendingRankingOutputAction=null;$('rankingTitleDialog').close();}});document.addEventListener('click',e=>{if(!$('shareSaveMenu').contains(e.target))$('shareSaveMenu').open=false;});$('exportDataBtn').addEventListener('click',exportJSON);$('importDataBtn').addEventListener('click',()=>$('importDataInput').click());$('importDataInput').addEventListener('change',e=>importJSONFile(e.target.files?.[0]));$('resetBtn').addEventListener('click',resetRanking);$('clearRanksBtn').addEventListener('click',clearAll);$('restoreBackupBtn').addEventListener('click',openBackupHistoryDialog);$('closeBackupHistory').addEventListener('click',()=>$('backupHistoryDialog').close());$('backupHistoryList').addEventListener('click',e=>{const button=e.target.closest('[data-restore-history-index]');if(button)restoreBackupHistory(Number(button.dataset.restoreHistoryIndex));});$('catalogAuditBtn').addEventListener('click',()=>{const report=auditCatalog(),output=$('catalogAuditResult');output.className=report.ok?'audit-ok':'audit-warn';const lines=[`${report.ok?'✓ 整合性に問題はありません':'⚠ 確認が必要です'}`,`合計 ${report.counts.total}曲 / 通常 ${report.counts.normal}曲 / 追加 ${report.counts.optional}曲 / Remix ${report.counts.remix}曲`,...report.issues.map((x,i)=>`${i+1}. ${x}`)];output.textContent=lines.join('\n');});$('jumpLibraryBtn').addEventListener('click',()=>{setMobileView('library');$('libraryTab').focus();});
+$('shareBtn').addEventListener('click',()=>{openRankingTitleDialog('share');$('shareSaveMenu').open=false;});$('exportBtn').addEventListener('click',()=>{openRankingTitleDialog('export');$('shareSaveMenu').open=false;});$('xPostBtn').addEventListener('click',()=>{openRankingTitleDialog('x');$('shareSaveMenu').open=false;});$('nativeShareXBtn').addEventListener('click',shareXPostFile);$('downloadXImageBtn').addEventListener('click',downloadXPostImage);$('openXComposerBtn').addEventListener('click',openXComposerWithImage);$('closeXPostDialog').addEventListener('click',closeXPostDialog);$('xPostDialog').addEventListener('cancel',()=>{closeXPostDialog();});$('xPostDialog').addEventListener('click',e=>{if(e.target===$('xPostDialog'))closeXPostDialog();});$('cancelRankingTitle').addEventListener('click',()=>{pendingRankingOutputAction=null;$('rankingTitleDialog').close();});$('confirmRankingTitle').addEventListener('click',()=>finishRankingTitleDialog($('rankingTitleInput').value));$('rankingTitleDialog').addEventListener('cancel',()=>{pendingRankingOutputAction=null;});$('rankingTitleDialog').addEventListener('click',e=>{if(e.target===$('rankingTitleDialog')){pendingRankingOutputAction=null;$('rankingTitleDialog').close();}});document.addEventListener('click',e=>{if(!$('shareSaveMenu').contains(e.target))$('shareSaveMenu').open=false;});$('exportDataBtn').addEventListener('click',exportJSON);$('importDataBtn').addEventListener('click',()=>$('importDataInput').click());$('importDataInput').addEventListener('change',e=>importJSONFile(e.target.files?.[0]));$('resetBtn').addEventListener('click',resetRanking);$('clearRanksBtn').addEventListener('click',clearAll);$('restoreBackupBtn').addEventListener('click',openBackupHistoryDialog);$('closeBackupHistory').addEventListener('click',()=>$('backupHistoryDialog').close());$('backupHistoryList').addEventListener('click',e=>{const button=e.target.closest('[data-restore-history-index]');if(button)restoreBackupHistory(Number(button.dataset.restoreHistoryIndex));});$('catalogAuditBtn').addEventListener('click',()=>{const report=auditCatalog(),output=$('catalogAuditResult');output.className=report.ok?'audit-ok':'audit-warn';const lines=[`${report.ok?'✓ 整合性に問題はありません':'⚠ 確認が必要です'}`,`合計 ${report.counts.total}曲 / 通常 ${report.counts.normal}曲 / 追加 ${report.counts.optional}曲 / Remix ${report.counts.remix}曲`,...report.issues.map((x,i)=>`${i+1}. ${x}`)];output.textContent=lines.join('\n');});$('jumpLibraryBtn').addEventListener('click',()=>{setMobileView('library');$('libraryTab').focus();});
 $('libraryTab').addEventListener('click',()=>setMobileView('library'));$('boardTab').addEventListener('click',()=>setMobileView('board'));
 $('cloneSharedBtn').addEventListener('click',cloneShared);$('backLocalBtn').addEventListener('click',returnLocal);
 $('previewToggle').addEventListener('click',()=>setPreview(!previewEnabled));$('previewClose').addEventListener('click',closePreviewDock);$('previewCollapse').addEventListener('click',()=>setPreviewCollapsed(!previewCollapsed));$('previewRetry').addEventListener('click',retryPreviewLoad);$('previewPlayNow').addEventListener('click',playCurrentPreview);setPreviewCollapsed(previewCollapsed,false);
