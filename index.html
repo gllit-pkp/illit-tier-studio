@@ -6,24 +6,6 @@
 <meta name="theme-color" content="#fff1f8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="ILLITの楽曲を選んで、好きなランクに振り分けるファンメイドのティアリスト。">
-
-<!-- OGP: XなどでURLを共有したときに表示されるリンクカード -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="ILLIT TIER STUDIO">
-<meta property="og:title" content="ILLIT TIER STUDIO｜ILLIT SONG TIER LIST">
-<meta property="og:description" content="好きなILLITの楽曲を、あなたのセンスでランク付け。あなただけのILLITソングランキングを作ろう。">
-<meta property="og:url" content="https://gllit-pkp.github.io/illit-tier-studio/">
-<meta property="og:image" content="https://gllit-pkp.github.io/illit-tier-studio/ogp.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="ja_JP">
-
-<!-- X (Twitter) -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ILLIT TIER STUDIO｜ILLIT SONG TIER LIST">
-<meta name="twitter:description" content="好きなILLITの楽曲を、あなたのセンスでランク付け。あなただけのILLITソングランキングを作ろう。">
-<meta name="twitter:image" content="https://gllit-pkp.github.io/illit-tier-studio/ogp.png">
-
 <title>ILLIT SONG TIER LIST</title>
 <style>
 :root{
@@ -846,6 +828,17 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
 .completion-output-button.primary{border-color:#684b80;background:linear-gradient(135deg,#76518d,#594272);color:#fff;box-shadow:0 3px 0 #e7dced}
 @media(max-width:380px){.completion-output-panel{padding:12px}.completion-output-buttons{flex-direction:column}.completion-output-button{width:100%;flex-basis:auto}}
 
+/* v4.31.0 — X share handoff with native image sharing and desktop fallback. */
+.x-post-dialog-inner{display:grid;gap:11px;max-width:620px}
+.x-post-preview-wrap{display:grid;place-items:center;max-height:42vh;overflow:auto;padding:8px;border:1px solid #eaddec;border-radius:13px;background:#f8f3fa}
+.x-post-preview{display:block;width:auto;max-width:100%;max-height:40vh;object-fit:contain;border-radius:8px}
+.x-post-help{margin:0;color:#786982;font:650 10px/1.7 var(--font-jp)}
+.x-post-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.x-post-actions button{min-height:42px;padding:9px 12px;border:1px solid #d9c9e3;border-radius:11px;background:#fff;color:#705583;font:850 10px var(--font-jp);cursor:pointer}
+.x-post-actions .primary{border-color:#684b80;background:linear-gradient(135deg,#76518d,#594272);color:#fff;box-shadow:0 3px 0 #e7dced}
+.x-post-actions button[hidden]{display:none!important}
+@media(max-width:480px){.x-post-actions{grid-template-columns:1fr}.x-post-dialog-inner{padding:14px}}
+
 
 /* v4.29.0 — final readability and completion-state polish. */
 :root{--muted:#66576f;--soft:#786982}
@@ -864,49 +857,19 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
   .small-button,.text-button,.journey-mode-change,.completion-actions button,.completion-output-button{font-size:10px}
 }
 
-
-/* ===== First-visit guide ===== */
-.welcome-guide-dialog{
-  width:min(520px,calc(100% - 28px));max-width:520px;max-height:min(90vh,820px);
-  margin:auto;padding:0;overflow:auto;border:1px solid #e7d8ef;border-radius:25px;
-  background:linear-gradient(145deg,#fffafd 0%,#fbf7ff 58%,#f4fbff 100%);
-  color:#503d60;box-shadow:0 28px 90px rgba(47,32,58,.30)
-}
-.welcome-guide-dialog::backdrop{background:rgba(43,31,53,.48);backdrop-filter:blur(4px)}
-.welcome-guide-inner{padding:clamp(18px,4vw,27px)}
-.welcome-guide-top{display:flex;align-items:center;gap:10px;margin-bottom:17px}
-.welcome-guide-mark{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border-radius:12px;background:linear-gradient(135deg,#f1d9e8,#ded8f2);color:#694e7a;font:900 19px var(--font-display)}
-.welcome-guide-eyebrow{color:#967da5;font:900 8px var(--font-ui);letter-spacing:.16em}
-.welcome-guide-close{display:grid;place-items:center;width:32px;height:32px;margin-left:auto;border:1px solid #eaddec;border-radius:10px;background:rgba(255,255,255,.8);color:#806a8c;font-size:19px;line-height:1}
-.welcome-guide-close:hover{background:#f5edf8}
-.welcome-guide-chip{display:inline-flex;align-items:center;padding:5px 10px;border-radius:30px;background:#f0e7f7;color:#805f98;font:900 9px var(--font-jp)}
-.welcome-guide-title{margin:11px 0 6px;color:#4b355d;font:900 clamp(21px,5vw,25px)/1.3 var(--font-jp);letter-spacing:-.03em}
-.welcome-guide-lead{margin:0;color:#82718c;font:600 11px/1.75 var(--font-jp)}
-.welcome-guide-steps{display:grid;gap:9px;margin:18px 0 16px}
-.welcome-guide-step{display:grid;grid-template-columns:38px minmax(0,1fr);gap:11px;align-items:start;padding:12px;border:1px solid #ebdfef;border-radius:15px;background:rgba(255,255,255,.82)}
-.welcome-guide-number{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#f7e6f0,#eee8fb);color:#8c68a4;font:800 13px var(--font-display)}
-.welcome-guide-step strong{display:block;margin:1px 0 4px;color:#59436a;font:900 12px var(--font-jp)}
-.welcome-guide-step p{margin:0;color:#887791;font:600 10px/1.65 var(--font-jp)}
-.welcome-guide-step b{color:#684b7d;font-weight:900}
-.welcome-guide-bottom{display:grid;gap:11px;padding-top:14px;border-top:1px solid #eee3f0}
-.welcome-guide-note{display:flex;align-items:center;gap:7px;color:#8b7b92;font:700 9px/1.55 var(--font-jp)}
-.welcome-guide-note::before{content:'✓';display:grid;place-items:center;width:17px;height:17px;flex:0 0 17px;border-radius:50%;background:#e8f3ed;color:#5f9474;font-weight:900}
-.welcome-guide-start{width:100%;min-height:44px;font-size:11px}
-.journey-help-button{flex:0 0 auto;min-height:34px;padding:7px 11px;border:1px solid #e3d4eb;border-radius:11px;background:rgba(255,255,255,.88);color:#775b8a;font:850 9px var(--font-jp);white-space:nowrap}
-.journey-help-button:hover{border-color:#cbb4d9;background:#fff}
-@media(max-width:480px){
-  .welcome-guide-dialog{width:calc(100% - 22px);max-height:88vh;border-radius:21px}
-  .welcome-guide-inner{padding:17px}
-  .welcome-guide-step{grid-template-columns:32px minmax(0,1fr);gap:9px;padding:10px}
-  .welcome-guide-number{width:30px;height:30px;border-radius:10px}
-  .welcome-guide-step p{font-size:9px}
-  .journey-help-button{min-height:36px;padding:7px 9px}
-}
-
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;600;700;800;900&family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style id="x-post-custom-message-style">
+.x-post-message-wrap{display:grid;gap:6px;text-align:left}
+.x-post-message-label{color:var(--ink);font:800 11px var(--font-jp)}
+.x-post-message{width:100%;min-height:82px;resize:vertical;padding:10px 11px;border:1px solid #d9c9e3;border-radius:11px;background:#fff;color:var(--ink);font:600 12px/1.65 var(--font-jp);outline:none}
+.x-post-message:focus{border-color:#987caf;box-shadow:0 0 0 3px rgba(152,124,175,.13)}
+.x-post-fixed-text{padding:9px 10px;border:1px solid #eee5f1;border-radius:10px;background:#faf7fb;color:#76677c;font:600 10px/1.7 var(--font-jp);white-space:pre-line;overflow-wrap:anywhere}
+.x-post-fixed-label{display:block;margin-bottom:3px;color:#9a8ba0;font-size:9px}
+</style>
 </head>
 <body data-mobile-view="library">
 <div class="app">
@@ -922,6 +885,7 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
       <details id="shareSaveMenu" class="share-save-menu">
         <summary class="action primary">共有・保存</summary>
         <div class="share-save-options">
+          <button id="xPostBtn" class="share-save-option" type="button">Xに投稿する</button>
           <button id="exportBtn" class="share-save-option" type="button">画像を保存</button>
           <button id="shareBtn" class="share-save-option" type="button">共有リンクをコピー</button>
         </div>
@@ -1046,41 +1010,12 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
           </div>
         </section>
 
-<dialog id="welcomeGuideDialog" class="welcome-guide-dialog" aria-labelledby="welcomeGuideTitle">
-  <div class="welcome-guide-inner">
-    <div class="welcome-guide-top">
-      <span class="welcome-guide-mark" aria-hidden="true">I</span>
-      <span class="welcome-guide-eyebrow">ILLIT TIER STUDIO · QUICK GUIDE</span>
-      <button id="welcomeGuideClose" class="welcome-guide-close" type="button" aria-label="閉じる">×</button>
-    </div>
-    <span class="welcome-guide-chip">はじめての方へ</span>
-    <h2 id="welcomeGuideTitle" class="welcome-guide-title">まずは、この3ステップ！</h2>
-    <p class="welcome-guide-lead">好きなILLITの曲を選んで、自分だけのランキングを作ろう。</p>
-    <div class="welcome-guide-steps">
-      <section class="welcome-guide-step">
-        <span class="welcome-guide-number">01</span>
-        <div><strong>作品を選ぶ</strong><p>最初にアルバムやシングルのカードをタップ。収録曲が表示されるよ。まずは好きな作品からでOK！</p></div>
-      </section>
-      <section class="welcome-guide-step">
-        <span class="welcome-guide-number">02</span>
-        <div><strong>曲をタップしてランク付け</strong><p>曲のカードをタップすると評価ボタンが出てくるよ。<b>S〜D</b>からランクを選ぼう。迷った曲は<b>「あとで聴く」</b>や<b>「今回はパス」</b>でも大丈夫。</p></div>
-      </section>
-      <section class="welcome-guide-step">
-        <span class="welcome-guide-number">03</span>
-        <div><strong>完成したらシェア！</strong><p>評価が終わったら<b>「ランキングを完成」</b>。その後、<b>「共有・保存」</b>から画像保存や共有リンクを作れるよ。</p></div>
-      </section>
-    </div>
-    <div class="welcome-guide-bottom">
-      <span class="welcome-guide-note">進み具合は自動保存。ランクはあとから何度でも変更できるよ。</span>
-      <button id="welcomeGuideStart" class="normal-finish-button welcome-guide-start" type="button">ランキングを作ってみる →</button>
-    </div>
-  </div>
-</dialog>
-
 <dialog id="completeRankingDialog" class="finish-dialog" aria-labelledby="finishDialogTitle"><div class="finish-dialog-inner"><span class="journey-step-pill">完成確認</span><h2 id="finishDialogTitle">この内容で完成しますか？</h2><p id="finishDialogCopy">未対応の曲はランキングに含まれません。後から追加できます。</p><div id="finishDialogStats" class="finish-dialog-stats"></div><div class="finish-dialog-actions"><button id="cancelFinishDialog" type="button" class="journey-mode-change">戻る</button><button id="confirmFinishDialog" type="button" class="normal-finish-button">完成する</button></div></div></dialog>
 
 <dialog id="backupHistoryDialog" class="finish-dialog" aria-labelledby="backupHistoryTitle"><div class="finish-dialog-inner backup-history-inner"><span class="journey-step-pill">バックアップ</span><h2 id="backupHistoryTitle">バックアップ履歴</h2><p>過去5回分のデータを復元できます。復元前のデータも履歴に残ります。</p><div id="backupHistoryList" class="backup-history-list"></div><div class="finish-dialog-actions"><button id="closeBackupHistory" type="button" class="journey-mode-change">閉じる</button></div></div></dialog>
 <dialog id="rankingTitleDialog" class="finish-dialog" aria-labelledby="rankingTitleDialogHeading"><div class="finish-dialog-inner ranking-title-dialog-inner"><span class="journey-step-pill">タイトル設定</span><h2 id="rankingTitleDialogHeading">ランキング名を設定</h2><p id="rankingTitleDialogCopy">画像や共有リンクに表示するランキング名です。ここで設定した名前は次回も保存されます。</p><label class="ranking-title-label" for="rankingTitleInput">ランキング名</label><input id="rankingTitleInput" class="ranking-title-input" type="text" maxlength="42" autocomplete="off" placeholder="My ILLIT Ranking"><small class="ranking-title-note">空欄の場合は「My ILLIT Ranking」になります。</small><div class="finish-dialog-actions"><button id="cancelRankingTitle" type="button" class="journey-mode-change">キャンセル</button><button id="confirmRankingTitle" type="button" class="normal-finish-button">この名前で続ける</button></div></div></dialog>
+<dialog id="xPostDialog" class="finish-dialog" aria-labelledby="xPostDialogTitle"><div class="finish-dialog-inner x-post-dialog-inner"><span class="journey-step-pill">X SHARE</span><h2 id="xPostDialogTitle">ランキングをXでシェア</h2><p class="x-post-help">投稿する文章は自由に入力できます。サイトURLとハッシュタグは自動で追加します。</p><div class="x-post-preview-wrap"><img id="xPostPreview" class="x-post-preview" alt="Xに投稿するランキング画像"></div><div class="x-post-message-wrap"><label class="x-post-message-label" for="xPostMessage">投稿文（自由入力）</label><textarea id="xPostMessage" class="x-post-message" rows="3" placeholder="好きなコメントを入力してください。空欄のままでも投稿できます。"></textarea><div class="x-post-fixed-text"><span class="x-post-fixed-label">自動で追加されます</span>https://gllit-pkp.github.io/illit-tier-studio/
+#ILLIT_Tier_Maker #ILLIT</div></div><p id="xPostHelp" class="x-post-help">対応端末では画像付き共有を利用できます。PCでは画像をコピーしてXの投稿画面を開きます。</p><div class="x-post-actions"><button id="nativeShareXBtn" class="primary" type="button" hidden>画像付きで共有する</button><button id="openXComposerBtn" class="primary" type="button">画像をコピーしてXを開く</button></div><div class="finish-dialog-actions"><button id="closeXPostDialog" type="button" class="journey-mode-change">閉じる</button></div></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
@@ -1139,7 +1074,7 @@ const CORE_WORKS=[...MAIN_ALBUMS,CORE_SINGLE_WORK];
 
 // Initialize persisted state only after every catalog constant is ready. This avoids a TDZ error on returning visits.
 let sourceMode=new URLSearchParams(location.search).has('s')?'shared':'local';let sharedInitial=sourceMode==='shared'?readShareState():null;
-let saveStatus='自動保存';let localState=loadLocalState();let state=sharedInitial?normalizeState(sharedInitial,true):clone(localState);let selectedId=null,releaseFilter='all',libraryView='pending',toastTimer=null;let pendingRankingOutputAction=null;
+let saveStatus='自動保存';let localState=loadLocalState();let state=sharedInitial?normalizeState(sharedInitial,true):clone(localState);let selectedId=null,releaseFilter='all',libraryView='pending',toastTimer=null;let pendingRankingOutputAction=null,pendingXPostBlob=null,pendingXPostObjectUrl=null;
 const PREVIEW_PREF='illitTierStudioPreviewEnabled',PREVIEW_COLLAPSE_PREF='illitTierStudioPreviewCollapsed';let previewEnabled=(()=>{try{return localStorage.getItem(PREVIEW_PREF)!=='0';}catch(e){return true;}})();let previewCollapsed=(()=>{try{const saved=localStorage.getItem(PREVIEW_COLLAPSE_PREF);return saved===null?true:saved==='1';}catch(e){return true;}})();let undoStack=[],redoStack=[];let previewLoading=false,previewFailed=false,currentPreviewId=null;
 function auditCatalog(){
   const issues=[],idCounts=new Map(),videoCounts=new Map();
@@ -1642,11 +1577,6 @@ function renderSelected(){
   const yt=document.createElement('a');yt.className='strip-tool';yt.textContent='YouTube ↗';yt.href=getVideoId(song)?`https://www.youtube.com/watch?v=${getVideoId(song)}`:`https://www.youtube.com/results?search_query=${encodeURIComponent('ILLIT '+song.title+' official')}`;yt.target='_blank';yt.rel='noopener noreferrer';root.append(yt);
   if(sourceMode==='shared'){const note=document.createElement('span');note.className='strip-tool';note.textContent='閲覧専用';root.append(note);}else{const edit=document.createElement('button');edit.className='strip-tool';edit.type='button';edit.textContent='動画リンクを編集';edit.dataset.editYoutube=song.id;root.append(edit);}
 }
-const WELCOME_GUIDE_SEEN='illitTierStudioWelcomeGuideSeenV1';
-function markWelcomeGuideSeen(){try{localStorage.setItem(WELCOME_GUIDE_SEEN,'1');}catch(e){}}
-function openWelcomeGuide(){const dialog=$('welcomeGuideDialog');if(!dialog||dialog.open)return;if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
-function closeWelcomeGuide(){const dialog=$('welcomeGuideDialog');markWelcomeGuideSeen();if(!dialog)return;if(dialog.open&&typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');}
-
 function renderJourney(){
   const root=$('journeyContent');
   if(!root)return;
@@ -1700,12 +1630,12 @@ function renderJourney(){
     const heading=finalized?'ランキングを完成しました':full?'通常曲の評価が完了しました':'ランキングを完成しました';
     const description=finalized?(stats.remaining?`未対応の${stats.remaining}曲は今回のランキングに含まれません。後から「未対応の曲を評価する」から再開できます。`:'現在の内容でランキングを完成しました。追加曲は後からいつでも編集できます。'):full?'通常曲をすべて設定しました。追加曲は必要な場合だけ選べます。':`現在の内容でランキングを完成できます。未対応の${stats.remaining}曲は完成後のランキングに含まれません。後から評価できます。`;
     const followUp=full?`<button type="button" class="completion-optional-link" data-journey-poststage>${finalized?'追加曲を編集する':'追加曲を選ぶ'}</button>`:`<button type="button" data-resume-normal>未対応の曲を評価する</button>`;
-    root.innerHTML=`<div class="journey-complete"><strong>${heading}</strong><p>${description}</p><div class="completion-stats"><div class="completion-stat"><strong>${displayStats.ranked}</strong><span>ランク済み</span></div><div class="completion-stat"><strong>${displayStats.unranked}</strong><span>ランク外</span></div><div class="completion-stat"><strong>${displayStats.unheard}</strong><span>未試聴</span></div><div class="completion-stat"><strong>${displayStats.later}</strong><span>あとで聴く</span></div><div class="completion-stat"><strong>${displayStats.skipped}</strong><span>今回はパス</span></div><div class="completion-stat"><strong>${displayStats.remaining}</strong><span>未対応</span></div></div><section class="completion-output-panel" aria-label="ランキングの出力"><div class="completion-output-copy"><strong>完成したランキングを出力できます</strong><span>画像として保存したり、共有リンクで友達に見せたりできます。</span></div><div class="completion-output-buttons"><button type="button" class="completion-output-button primary" data-ranking-output="export">画像として保存</button><button type="button" class="completion-output-button" data-ranking-output="share">共有リンクをコピー</button></div></section><div class="completion-actions"><button type="button" class="primary" data-view-board>ランキングを見る</button>${followUp}</div></div>`;
+    root.innerHTML=`<div class="journey-complete"><strong>${heading}</strong><p>${description}</p><div class="completion-stats"><div class="completion-stat"><strong>${displayStats.ranked}</strong><span>ランク済み</span></div><div class="completion-stat"><strong>${displayStats.unranked}</strong><span>ランク外</span></div><div class="completion-stat"><strong>${displayStats.unheard}</strong><span>未試聴</span></div><div class="completion-stat"><strong>${displayStats.later}</strong><span>あとで聴く</span></div><div class="completion-stat"><strong>${displayStats.skipped}</strong><span>今回はパス</span></div><div class="completion-stat"><strong>${displayStats.remaining}</strong><span>未対応</span></div></div><section class="completion-output-panel" aria-label="ランキングの出力"><div class="completion-output-copy"><strong>完成したランキングを出力できます</strong><span>画像として保存したり、共有リンクで友達に見せたりできます。</span></div><div class="completion-output-buttons"><button type="button" class="completion-output-button primary" data-ranking-output="x">Xでシェア</button><button type="button" class="completion-output-button" data-ranking-output="export">画像として保存</button><button type="button" class="completion-output-button" data-ranking-output="share">共有リンクをコピー</button></div></section><div class="completion-actions"><button type="button" class="primary" data-view-board>ランキングを見る</button>${followUp}</div></div>`;
     return;
   }
   const showAlbumPicker=state.albumPickerOpen||!state.journeyMode||(!state.activeAlbumRelease&&!state.activeExtraRelease);
   if(showAlbumPicker){
-    root.innerHTML=`${coreProgress}<div class="journey-intro"><div><span class="journey-step-pill">STEP 1</span><h3 class="journey-title">まずは作品を選ぼう</h3><p class="journey-copy">アルバムやシングルをタップすると、収録曲が表示されます。</p></div><button class="journey-help-button" type="button" data-open-guide>使い方を見る</button></div><div class="album-journey-grid" id="albumJourneyGrid"></div>`;
+    root.innerHTML=`${coreProgress}<div class="journey-intro"><div><h3 class="journey-title">アルバムを選ぶ</h3><p class="journey-copy">選んだアルバムの曲をすべて表示します。</p></div></div><div class="album-journey-grid" id="albumJourneyGrid"></div>`;
     const grid=$('albumJourneyGrid');
     CORE_WORKS.forEach(work=>grid.append(albumCard(work)));
     return;
@@ -1753,15 +1683,15 @@ function setMobileView(view){document.body.dataset.mobileView=view;$('libraryTab
 function encodeShare(){const bytes=new TextEncoder().encode(JSON.stringify(state));if(bytes.length>36000)throw new Error('共有データが大きすぎます');let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 async function shareLink(){try{const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('s',encodeShare());if(url.href.length>50000)throw new Error('共有リンクが長すぎます');try{await navigator.clipboard.writeText(url.href);toast('共有リンクをコピーしました');}catch(e){prompt('共有リンクをコピーしてください',url.href);}}catch(e){toast('共有リンクを作成できませんでした。データ量を確認してください');}}
 function openRankingTitleDialog(action){
-  if(!['share','export'].includes(action))return;
+  if(!['share','export','x'].includes(action))return;
   pendingRankingOutputAction=action;
   const dialog=$('rankingTitleDialog'),input=$('rankingTitleInput');
   const isShared=sourceMode==='shared';
   input.value=state.title||'My ILLIT Ranking';
   input.disabled=isShared;
-  $('rankingTitleDialogHeading').textContent=isShared?'このランキング名で出力します':'ランキング名を設定';
-  $('rankingTitleDialogCopy').textContent=isShared?'共有されたランキングのタイトルは変更できません。この名前で出力します。':action==='share'?'共有リンクに表示するランキング名です。リンクにはランキング内容が含まれ、リンクを知っている人は閲覧できます。設定した名前は次回も保存されます。':'画像に表示するランキング名です。ここで設定した名前は次回も保存されます。';
-  $('confirmRankingTitle').textContent=action==='share'?'この名前で共有':'この名前で画像を保存';
+  $('rankingTitleDialogHeading').textContent=action==='x'?'X投稿の準備':isShared?'このランキング名で出力します':'ランキング名を設定';
+  $('rankingTitleDialogCopy').textContent=action==='x'?'ランキング画像に表示する名前です。投稿文は画像作成後に自由に入力できます。':isShared?'共有されたランキングのタイトルは変更できません。この名前で出力します。':action==='share'?'共有リンクに表示するランキング名です。リンクにはランキング内容が含まれ、リンクを知っている人は閲覧できます。設定した名前は次回も保存されます。':'画像に表示するランキング名です。ここで設定した名前は次回も保存されます。';
+  $('confirmRankingTitle').textContent=action==='share'?'この名前で共有':action==='x'?'X投稿用の画像を作成':'この名前で画像を保存';
   if(typeof dialog.showModal==='function'){
     dialog.showModal();
     if(!isShared){input.focus();input.select();}
@@ -1782,6 +1712,7 @@ function finishRankingTitleDialog(value){
   if(sourceMode==='local'&&title!==state.title){commit(()=>{state.title=title;});}
   if(action==='share')shareLink();
   else if(action==='export')exportPNG();
+  else if(action==='x')exportPNG('x');
 }
 function exportJSON(){if(sourceMode!=='local')return;const payload={format:'illit-tier-studio-backup',version:2,exportedAt:new Date().toISOString(),catalogCount:TRACKS.length,normalTrackCount:normalTrackIds().length,optionalTrackCount:OPTIONAL_TRACK_IDS.length,remixTrackCount:REMIX_TRACK_IDS.length,state};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`illit-tier-studio-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('JSONバックアップを書き出しました');}
 async function importJSONFile(file){if(sourceMode!=='local'||!file)return;if(file.size>1_000_000){toast('ファイルが大きすぎます（1MB以下にしてください）');return;}try{const parsed=JSON.parse(await file.text());if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error('invalid');const raw=parsed.format==='illit-tier-studio-backup'?parsed.state:(parsed.state&&typeof parsed.state==='object'?parsed.state:parsed);if(!raw||typeof raw!=='object'||(!Array.isArray(raw.tiers)&&!raw.placements&&!raw.includedIds))throw new Error('invalid');const imported=normalizeState(raw,true);try{localStorage.setItem(BACKUP,JSON.stringify(state));}catch(e){}commit(()=>{state=imported;selectedId=null;},'バックアップを読み込みました。直前のデータは復元用に保存しました');}catch(e){console.warn('JSON import rejected',e);toast('JSONを読み込めませんでした。バックアップファイルを確認してください');}finally{$('importDataInput').value='';}}
@@ -1918,8 +1849,8 @@ function closePreviewDock(){
 }
 function retryPreviewLoad(){playCurrentPreview();}
 
-async function exportPNG(){
-  const btn=$('exportBtn');btn.disabled=true;btn.textContent='画像を作成中…';
+async function exportPNG(mode='download'){
+  const btn=$('exportBtn');if(btn){btn.disabled=true;btn.textContent=mode==='x'?'投稿画像を作成中…':'画像を作成中…';}
   try{
     const format='auto';
     // PNG is the actual ranking result: include ranked tiers only, never rank-out or workflow statuses.
@@ -1959,9 +1890,63 @@ async function exportPNG(){
     if(!rows.length){c.fillStyle='#7d6c82';c.font='bold 20px Arial';c.fillText('まだランキングに曲がありません',pad,headerH+40);}
     c.fillStyle='#827783';c.font='10px Arial';c.fillText(`ILLIT TIER STUDIO · ${new Date().toLocaleDateString('ja-JP')}`,pad,H-14);
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw new Error('PNG export failed');
+    if(mode==='x'){openXPostDialog(blob);return;}
     const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=`my-illit-ranking.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('画像を保存しました');
-  }catch(e){console.error(e);toast('画像を作成できませんでした');}
-  finally{btn.disabled=false;btn.textContent='画像を保存';}
+  }catch(e){console.error(e);toast(mode==='x'?'X投稿用の画像を作成できませんでした':'画像を作成できませんでした');}
+  finally{if(btn){btn.disabled=false;btn.textContent='画像を保存';}}
+}
+function buildXPostText(){const message=String($('xPostMessage')?.value||'').trim();const parts=[];if(message)parts.push(message);parts.push('https://gllit-pkp.github.io/illit-tier-studio/');parts.push('#ILLIT_Tier_Maker #ILLIT');return parts.join('\n\n');}
+function buildXIntentUrl(){const intent=new URL('https://x.com/intent/post');intent.searchParams.set('text',buildXPostText());return intent.href;}
+function openXPostDialog(blob){
+  if(pendingXPostObjectUrl)URL.revokeObjectURL(pendingXPostObjectUrl);
+  pendingXPostBlob=blob;
+  pendingXPostObjectUrl=URL.createObjectURL(blob);
+  $('xPostPreview').src=pendingXPostObjectUrl;
+  $('xPostMessage').value='';
+  const file=new File([blob],`${(state.title||'ILLIT-Ranking').replace(/[\\/:*?\"<>|]/g,'-')}.png`,{type:'image/png'});
+  let nativeReady=false;
+  try{nativeReady=typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]});}catch(e){nativeReady=false;}
+  $('nativeShareXBtn').hidden=!nativeReady;
+  $('xPostHelp').textContent=nativeReady?'スマホなどの対応端末では「画像付きで共有する」から共有先にXを選べます。PCでは「画像をコピーしてXを開く」を使ってね。':'このブラウザでは画像付き共有に対応していません。画像をクリップボードへコピーしてXを開きます。コピーできない場合は画像をダウンロードします。';
+  const dialog=$('xPostDialog');
+  if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
+}
+function closeXPostDialog(){
+  const dialog=$('xPostDialog');
+  if(dialog?.open&&typeof dialog.close==='function')dialog.close();else dialog?.removeAttribute('open');
+  if(pendingXPostObjectUrl){URL.revokeObjectURL(pendingXPostObjectUrl);pendingXPostObjectUrl=null;}
+  $('xPostPreview').removeAttribute('src');
+  pendingXPostBlob=null;
+}
+async function shareXPostFile(){
+  if(!pendingXPostBlob||typeof navigator.share!=='function')return;
+  const safeTitle=(state.title||'ILLIT Ranking').replace(/[\\/:*?\"<>|]/g,'-');
+  const file=new File([pendingXPostBlob],`${safeTitle}.png`,{type:'image/png'});
+  try{
+    await navigator.share({files:[file],title:state.title||'ILLIT TIER STUDIO',text:buildXPostText()});
+    closeXPostDialog();
+    toast('共有メニューを閉じたら、X側で投稿内容を確認してね');
+  }catch(e){if(e?.name==='AbortError'){toast('共有をキャンセルしました');return;}console.error(e);toast('画像付き共有を開始できませんでした。もう一方の方法を使ってね');}
+}
+async function openXComposerWithImage(){
+  if(!pendingXPostBlob)return;
+  const popup=window.open(buildXIntentUrl(),'_blank');
+  if(!popup){toast('ポップアップがブロックされました。ブラウザでポップアップを許可してね');return;}
+  try{popup.opener=null;}catch(e){}
+  let copied=false;
+  try{
+    if(navigator.clipboard?.write&&typeof ClipboardItem!=='undefined'){
+      await navigator.clipboard.write([new ClipboardItem({'image/png':pendingXPostBlob})]);
+      copied=true;
+    }
+  }catch(e){console.warn('Image clipboard write failed; download fallback will be used.',e);}
+  if(!copied){
+    const url=URL.createObjectURL(pendingXPostBlob),a=document.createElement('a');
+    a.href=url;a.download='my-illit-ranking.png';document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+  }
+  closeXPostDialog();
+  toast(copied?'画像をコピーしたよ。Xの投稿画面で Ctrl+V してね':'画像を保存したよ。Xの投稿画面で画像を添付してね');
 }
 async function loadSongThumbnail(song){const thumbnail=getCover(song);return thumbnail?loadExportImage(thumbnail):null;}
 const exportImageCache=new Map();function loadExportImage(url){if(!url)return Promise.resolve(null);if(exportImageCache.has(url))return exportImageCache.get(url);const promise=new Promise(resolve=>{const img=new Image();const timer=setTimeout(()=>resolve(null),1800);img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';img.onload=()=>{clearTimeout(timer);resolve(img);};img.onerror=()=>{clearTimeout(timer);resolve(null);};img.src=url;});exportImageCache.set(url,promise);return promise;}
@@ -1970,7 +1955,7 @@ function drawWrap(c,text,x,y,max,line){let s='',lines=[];for(const ch of String(
 // Progressive library: works are visible directly below 曲一覧. No separate "add" button is needed.
 // Events
 // Journey setup and deferred / skipped tracks.
-$('journeyContent').addEventListener('click',e=>{const guide=e.target.closest('[data-open-guide]');if(guide){openWelcomeGuide();return;}const output=e.target.closest('[data-ranking-output]');if(output){openRankingTitleDialog(output.dataset.rankingOutput);return;}const select=e.target.closest('[data-select]');if(select){selectSong(select.dataset.select);return;}const play=e.target.closest('[data-play]');if(play){playPreview(play.dataset.play);return;}const restoreTrack=e.target.closest('[data-restore-track]');if(restoreTrack){restoreTrackStatus(restoreTrack.dataset.restoreTrack);return;}const pick=e.target.closest('[data-journey-album]');if(pick&&!pick.disabled){selectJourneyAlbum(pick.dataset.journeyAlbum);return;}const post=e.target.closest('[data-journey-poststage]');if(post){selectOptionalWork();return;}const addExtra=e.target.closest('[data-add-extra-track]');if(addExtra){addAndSelectAdditionalTrack(addExtra.dataset.addExtraTrack);return;}const removeExtra=e.target.closest('[data-remove-extra-track]');if(removeExtra){removeAdditionalTrack(removeExtra.dataset.removeExtraTrack);return;}const finish=e.target.closest('[data-finish-normal]');if(finish){openFinishDialog();return;}const resume=e.target.closest('[data-resume-normal]');if(resume){resumeNormalJourney();return;}const board=e.target.closest('[data-view-board]');if(board){setMobileView('board');$('tierList').scrollIntoView({behavior:'smooth',block:'start'});return;}const back=e.target.closest('[data-return-album-picker]');if(back){returnToAlbumPicker();return;}});
+$('journeyContent').addEventListener('click',e=>{const output=e.target.closest('[data-ranking-output]');if(output){openRankingTitleDialog(output.dataset.rankingOutput);return;}const select=e.target.closest('[data-select]');if(select){selectSong(select.dataset.select);return;}const play=e.target.closest('[data-play]');if(play){playPreview(play.dataset.play);return;}const restoreTrack=e.target.closest('[data-restore-track]');if(restoreTrack){restoreTrackStatus(restoreTrack.dataset.restoreTrack);return;}const pick=e.target.closest('[data-journey-album]');if(pick&&!pick.disabled){selectJourneyAlbum(pick.dataset.journeyAlbum);return;}const post=e.target.closest('[data-journey-poststage]');if(post){selectOptionalWork();return;}const addExtra=e.target.closest('[data-add-extra-track]');if(addExtra){addAndSelectAdditionalTrack(addExtra.dataset.addExtraTrack);return;}const removeExtra=e.target.closest('[data-remove-extra-track]');if(removeExtra){removeAdditionalTrack(removeExtra.dataset.removeExtraTrack);return;}const finish=e.target.closest('[data-finish-normal]');if(finish){openFinishDialog();return;}const resume=e.target.closest('[data-resume-normal]');if(resume){resumeNormalJourney();return;}const board=e.target.closest('[data-view-board]');if(board){setMobileView('board');$('tierList').scrollIntoView({behavior:'smooth',block:'start'});return;}const back=e.target.closest('[data-return-album-picker]');if(back){returnToAlbumPicker();return;}});
 $('cancelFinishDialog').addEventListener('click',()=>{const d=$('completeRankingDialog');if(d.open)d.close();});$('confirmFinishDialog').addEventListener('click',confirmNormalCompletion);$('completeRankingDialog').addEventListener('click',e=>{if(e.target===$('completeRankingDialog'))$('completeRankingDialog').close();});
 
 $('rankOptions').addEventListener('click',e=>{const restoreUnranked=e.target.closest('[data-restore-unranked]');if(restoreUnranked){restoreUnrankedTrack(restoreUnranked.dataset.restoreUnranked);return;}const set=e.target.closest('[data-set-status]');if(set&&selectedId){markTrackStatus(selectedId,set.dataset.setStatus);return;}const later=e.target.closest('[data-defer-song]');if(later){markTrackStatus(later.dataset.deferSong,'later');return;}const skip=e.target.closest('[data-skip-song]');if(skip){markTrackStatus(skip.dataset.skipSong,'skip');return;}const restore=e.target.closest('[data-restore-status]');if(restore){restoreTrackStatus(restore.dataset.restoreStatus);return;}});
@@ -1984,17 +1969,10 @@ $('tierList').addEventListener('keydown',e=>{const card=e.target.closest('.ranke
 $('trackGrid').addEventListener('click',e=>{const select=e.target.closest('[data-select]');if(select){selectSong(select.dataset.select);return;}const restoreUnranked=e.target.closest('[data-restore-unranked]');if(restoreUnranked){restoreUnrankedTrack(restoreUnranked.dataset.restoreUnranked);return;}const restore=e.target.closest('[data-restore-track]');if(restore){restoreTrackStatus(restore.dataset.restoreTrack);return;}const play=e.target.closest('[data-play]');if(play){playPreview(play.dataset.play);}});
 // Ranking title is set immediately before image export or share-link creation.
 $('undoBtn').addEventListener('click',undo);$('redoBtn').addEventListener('click',redo);document.addEventListener('keydown',e=>{const tag=e.target?.tagName?.toLowerCase();if(tag==='input'||tag==='textarea'||e.target?.isContentEditable)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();}});
-$('shareBtn').addEventListener('click',()=>{openRankingTitleDialog('share');$('shareSaveMenu').open=false;});$('exportBtn').addEventListener('click',()=>{openRankingTitleDialog('export');$('shareSaveMenu').open=false;});$('cancelRankingTitle').addEventListener('click',()=>{pendingRankingOutputAction=null;$('rankingTitleDialog').close();});$('confirmRankingTitle').addEventListener('click',()=>finishRankingTitleDialog($('rankingTitleInput').value));$('rankingTitleDialog').addEventListener('cancel',()=>{pendingRankingOutputAction=null;});$('rankingTitleDialog').addEventListener('click',e=>{if(e.target===$('rankingTitleDialog')){pendingRankingOutputAction=null;$('rankingTitleDialog').close();}});document.addEventListener('click',e=>{if(!$('shareSaveMenu').contains(e.target))$('shareSaveMenu').open=false;});$('exportDataBtn').addEventListener('click',exportJSON);$('importDataBtn').addEventListener('click',()=>$('importDataInput').click());$('importDataInput').addEventListener('change',e=>importJSONFile(e.target.files?.[0]));$('resetBtn').addEventListener('click',resetRanking);$('clearRanksBtn').addEventListener('click',clearAll);$('restoreBackupBtn').addEventListener('click',openBackupHistoryDialog);$('closeBackupHistory').addEventListener('click',()=>$('backupHistoryDialog').close());$('backupHistoryList').addEventListener('click',e=>{const button=e.target.closest('[data-restore-history-index]');if(button)restoreBackupHistory(Number(button.dataset.restoreHistoryIndex));});$('catalogAuditBtn').addEventListener('click',()=>{const report=auditCatalog(),output=$('catalogAuditResult');output.className=report.ok?'audit-ok':'audit-warn';const lines=[`${report.ok?'✓ 整合性に問題はありません':'⚠ 確認が必要です'}`,`合計 ${report.counts.total}曲 / 通常 ${report.counts.normal}曲 / 追加 ${report.counts.optional}曲 / Remix ${report.counts.remix}曲`,...report.issues.map((x,i)=>`${i+1}. ${x}`)];output.textContent=lines.join('\n');});$('jumpLibraryBtn').addEventListener('click',()=>{setMobileView('library');$('libraryTab').focus();});
+$('shareBtn').addEventListener('click',()=>{openRankingTitleDialog('share');$('shareSaveMenu').open=false;});$('exportBtn').addEventListener('click',()=>{openRankingTitleDialog('export');$('shareSaveMenu').open=false;});$('xPostBtn').addEventListener('click',()=>{openRankingTitleDialog('x');$('shareSaveMenu').open=false;});$('nativeShareXBtn').addEventListener('click',shareXPostFile);$('openXComposerBtn').addEventListener('click',openXComposerWithImage);$('closeXPostDialog').addEventListener('click',closeXPostDialog);$('xPostDialog').addEventListener('cancel',()=>{closeXPostDialog();});$('xPostDialog').addEventListener('click',e=>{if(e.target===$('xPostDialog'))closeXPostDialog();});$('cancelRankingTitle').addEventListener('click',()=>{pendingRankingOutputAction=null;$('rankingTitleDialog').close();});$('confirmRankingTitle').addEventListener('click',()=>finishRankingTitleDialog($('rankingTitleInput').value));$('rankingTitleDialog').addEventListener('cancel',()=>{pendingRankingOutputAction=null;});$('rankingTitleDialog').addEventListener('click',e=>{if(e.target===$('rankingTitleDialog')){pendingRankingOutputAction=null;$('rankingTitleDialog').close();}});document.addEventListener('click',e=>{if(!$('shareSaveMenu').contains(e.target))$('shareSaveMenu').open=false;});$('exportDataBtn').addEventListener('click',exportJSON);$('importDataBtn').addEventListener('click',()=>$('importDataInput').click());$('importDataInput').addEventListener('change',e=>importJSONFile(e.target.files?.[0]));$('resetBtn').addEventListener('click',resetRanking);$('clearRanksBtn').addEventListener('click',clearAll);$('restoreBackupBtn').addEventListener('click',openBackupHistoryDialog);$('closeBackupHistory').addEventListener('click',()=>$('backupHistoryDialog').close());$('backupHistoryList').addEventListener('click',e=>{const button=e.target.closest('[data-restore-history-index]');if(button)restoreBackupHistory(Number(button.dataset.restoreHistoryIndex));});$('catalogAuditBtn').addEventListener('click',()=>{const report=auditCatalog(),output=$('catalogAuditResult');output.className=report.ok?'audit-ok':'audit-warn';const lines=[`${report.ok?'✓ 整合性に問題はありません':'⚠ 確認が必要です'}`,`合計 ${report.counts.total}曲 / 通常 ${report.counts.normal}曲 / 追加 ${report.counts.optional}曲 / Remix ${report.counts.remix}曲`,...report.issues.map((x,i)=>`${i+1}. ${x}`)];output.textContent=lines.join('\n');});$('jumpLibraryBtn').addEventListener('click',()=>{setMobileView('library');$('libraryTab').focus();});
 $('libraryTab').addEventListener('click',()=>setMobileView('library'));$('boardTab').addEventListener('click',()=>setMobileView('board'));
 $('cloneSharedBtn').addEventListener('click',cloneShared);$('backLocalBtn').addEventListener('click',returnLocal);
 $('previewToggle').addEventListener('click',()=>setPreview(!previewEnabled));$('previewClose').addEventListener('click',closePreviewDock);$('previewCollapse').addEventListener('click',()=>setPreviewCollapsed(!previewCollapsed));$('previewRetry').addEventListener('click',retryPreviewLoad);$('previewPlayNow').addEventListener('click',playCurrentPreview);setPreviewCollapsed(previewCollapsed,false);
-const welcomeGuideDialog=$('welcomeGuideDialog');
-$('welcomeGuideStart').addEventListener('click',closeWelcomeGuide);
-$('welcomeGuideClose').addEventListener('click',closeWelcomeGuide);
-welcomeGuideDialog.addEventListener('close',markWelcomeGuideSeen);
-welcomeGuideDialog.addEventListener('cancel',markWelcomeGuideSeen);
-welcomeGuideDialog.addEventListener('click',e=>{if(e.target===welcomeGuideDialog)closeWelcomeGuide();});
-
 // Dragging uses a real floating artwork preview that tracks the pointer.
 // Desktop / pen uses Pointer Events; touch keeps the long-press interaction below.
 let dragged=null,dragSource=null,dragBeforeId=null,activeDropZone=null,dragPreviewNode=null;
@@ -2181,8 +2159,6 @@ renderAll();
 const initialCatalogAudit=auditCatalog();if(!initialCatalogAudit.ok)console.warn('ILLIT catalog audit warnings:',initialCatalogAudit.issues);
 // クリック／タップ試聴は初期状態でON。ホバーでは再生せず、視覚的な案内のみ表示する。
 setPreview(previewEnabled);
-let hasSeenWelcomeGuide=false;try{hasSeenWelcomeGuide=localStorage.getItem(WELCOME_GUIDE_SEEN)==='1';}catch(e){}
-if(sourceMode!=='shared'&&!hasSeenWelcomeGuide)window.setTimeout(openWelcomeGuide,180);
 })();
 </script>
 </body></html>
