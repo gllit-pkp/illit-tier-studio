@@ -943,6 +943,25 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
 .extra-picker .extra-category-access-heading span{font-size:9px;}
 @media(max-width:600px){.extra-category-switch-grid{grid-template-columns:1fr}.extra-category-switch{min-height:61px;padding:10px 11px}.extra-category-switch-copy strong{font-size:10px}.extra-category-switch-copy small{font-size:8px;}}
 
+
+/* v4.31.0 beta polish: keep the mobile preview in document flow, below the song controls. */
+@media(max-width:760px){
+  .selected-strip.show{position:static!important;top:auto!important;z-index:auto!important;}
+  #previewDock.is-inline-mobile:not([hidden]){
+    position:static!important;inset:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+    display:block;width:100%!important;max-width:none!important;min-width:0!important;
+    margin:12px 0 0!important;transform:none!important;z-index:auto!important;
+    box-sizing:border-box;
+  }
+  #previewDock.is-inline-mobile .preview-body{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;}
+  #previewDock.is-inline-mobile #ytPreviewPlayer{
+    display:block;width:100%!important;max-width:100%!important;min-width:0!important;min-height:0!important;
+    height:auto!important;aspect-ratio:16/9;overflow:hidden;
+  }
+  #previewDock.is-inline-mobile #ytPreviewPlayer iframe{display:block;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;border:0;}
+  #previewDock.is-inline-mobile .preview-primary-controls{display:flex;flex-wrap:wrap;gap:6px;}
+}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1185,6 +1204,26 @@ const CORE_WORKS=[...MAIN_ALBUMS,CORE_SINGLE_WORK];
 let sourceMode=new URLSearchParams(location.search).has('s')?'shared':'local';let sharedInitial=sourceMode==='shared'?readShareState():null;
 let saveStatus='自動保存';let localState=loadLocalState();let state=sharedInitial?normalizeState(sharedInitial,true):clone(localState);let selectedId=null,releaseFilter='all',libraryView='pending',toastTimer=null;let pendingRankingOutputAction=null,pendingXPostBlob=null,pendingXPostObjectUrl=null,xImageDownloaded=false;
 const PREVIEW_PREF='illitTierStudioPreviewEnabled',PREVIEW_COLLAPSE_PREF='illitTierStudioPreviewCollapsed';let previewEnabled=(()=>{try{return localStorage.getItem(PREVIEW_PREF)!=='0';}catch(e){return true;}})();let previewCollapsed=(()=>{try{const saved=localStorage.getItem(PREVIEW_COLLAPSE_PREF);return saved===null?true:saved==='1';}catch(e){return true;}})();let undoStack=[],redoStack=[];let previewLoading=false,previewFailed=false,currentPreviewId=null;
+const previewDockHome=$('previewDock').parentNode;
+const previewDockHomeNext=$('previewDock').nextSibling;
+function positionPreviewDock(){
+  const dock=$('previewDock');
+  if(window.matchMedia('(max-width:760px)').matches){
+    const strip=$('selectedStrip');
+    const options=$('rankOptions');
+    if(strip&&options&&dock.parentNode!==strip)strip.insertBefore(dock,options.nextSibling);
+    dock.classList.add('is-inline-mobile');
+  }else{
+    dock.classList.remove('is-inline-mobile');
+    if(dock.parentNode!==previewDockHome){
+      if(previewDockHomeNext&&previewDockHomeNext.parentNode===previewDockHome)previewDockHome.insertBefore(dock,previewDockHomeNext);
+      else previewDockHome.append(dock);
+    }
+  }
+}
+window.addEventListener('resize',positionPreviewDock,{passive:true});
+window.addEventListener('orientationchange',positionPreviewDock,{passive:true});
+
 function auditCatalog(){
   const issues=[],idCounts=new Map(),videoCounts=new Map();
   TRACKS.forEach(track=>{
@@ -1518,7 +1557,7 @@ function renderBoard(){
     const label=document.createElement('div');label.className='tier-label';label.style.background=tier.color;
     const tierEditEnabled=sourceMode==='local'&&$('tierSettings').classList.contains('show');
     const name=document.createElement('input');name.type='text';name.value=tier.label;name.maxLength=12;name.disabled=!tierEditEnabled;name.dataset.tierName=tier.id;name.title=tierEditEnabled?'ランク名を編集':'「ランクを編集する」をONにすると変更できます';name.setAttribute('aria-label',tier.label+'ランク名');
-    const color=document.createElement('input');color.type='color';color.value=tier.color;color.disabled=!tierEditEnabled;color.dataset.tierColor=tier.id;color.title=tierEditEnabled?'ランク色を編集':'「ランクを編集する」をONにすると変更できます';color.setAttribute('aria-label',tier.label+'の色');label.append(name,color);
+    const color=document.createElement('input');color.type='color';color.value=tier.color;color.disabled=!tierEditEnabled;color.dataset.tierColor=tier.id;color.title=tierEditEnabled?'ランク色を編集':'「ランクを編集する」をONにすると変更できます';color.setAttribute('aria-label',tier.label+'の色');label.append(name);if(tierEditEnabled)label.append(color);
     if(state.tiers.length>1&&sourceMode==='local'){const del=document.createElement('button');del.className='tier-remove';del.type='button';del.textContent='×';del.disabled=!tierEditEnabled;del.hidden=!tierEditEnabled;del.title=tierEditEnabled?tier.label+'を削除':'「ランクを編集する」をONにすると削除できます';del.dataset.deleteTier=tier.id;label.append(del);}
     const drop=document.createElement('div');drop.className='tier-drop';drop.dataset.dropTier=tier.id;drop.setAttribute('aria-label',tier.label+'ランク');const ids=tierSongIds(tier.id);
     if(!ids.length){const placeholder=document.createElement('span');placeholder.className='tier-placeholder';placeholder.textContent='ここにドラッグ';drop.append(placeholder);}
@@ -1959,6 +1998,7 @@ function playPreview(id){
   const song=songById(id);if(!song)return;
   if(!previewEnabled)setPreview(true);
   $('previewDock').hidden=false;
+  positionPreviewDock();
   setPreviewCollapsed(false);
   mountPreviewFrame(song);
 }
@@ -1967,6 +2007,7 @@ function playCurrentPreview(){
   const song=songById(currentPreviewSongId);if(!song)return;
   if(!previewEnabled)setPreview(true);
   $('previewDock').hidden=false;
+  positionPreviewDock();
   setPreviewCollapsed(false);
   mountPreviewFrame(song);
 }
@@ -2010,7 +2051,7 @@ async function exportPNG(mode='download'){
         if(cover){c.save();rounded(c,x+4,yy+4,imageSize,cardH-8,6,'#eee4ec');c.clip();c.drawImage(cover,x+4,yy+4,imageSize,cardH-8);c.restore();}
         const textX=x+(cover?imageSize+11:10),textW=cardW-(cover?imageSize+18:18);
         c.fillStyle='#4b404d';c.font=`bold ${cardH<38?9:cardH<46?10:12}px Arial`;drawWrap(c,song.title,textX,yy+Math.min(cardH*.48,22),textW,cardH<38?10:12);
-        if(cardH>=43){c.fillStyle='#827783';c.font='8px Arial';drawWrap(c,song.release,textX,yy+cardH-8,textW,9);}
+        if(cardH>=43){c.save();c.beginPath();c.rect(textX,yy+cardH-17,Math.max(1,textW),11);c.clip();c.fillStyle='#827783';c.font='8px Arial';drawEllipsis(c,song.release,textX,yy+cardH-8,textW);c.restore();}
       }
       y+=sectionH+sectionGap;
     }
@@ -2080,9 +2121,51 @@ function openXComposerWithImage(){
 }
 
 async function loadSongThumbnail(song){const thumbnail=getCover(song);return thumbnail?loadExportImage(thumbnail):null;}
-const exportImageCache=new Map();function loadExportImage(url){if(!url)return Promise.resolve(null);if(exportImageCache.has(url))return exportImageCache.get(url);const promise=new Promise(resolve=>{const img=new Image();const timer=setTimeout(()=>resolve(null),1800);img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';img.onload=()=>{clearTimeout(timer);resolve(img);};img.onerror=()=>{clearTimeout(timer);resolve(null);};img.src=url;});exportImageCache.set(url,promise);return promise;}
+const exportImageCache=new Map();
+const EXPORT_IMAGE_TIMEOUT_MS=5000;
+const EXPORT_IMAGE_RETRY_DELAY_MS=300;
+function loadExportImageAttempt(url){
+  return new Promise(resolve=>{
+    let img;
+    try{img=new Image();}catch(e){resolve(null);return;}
+    let settled=false;
+    const finish=result=>{
+      if(settled)return;
+      settled=true;
+      clearTimeout(timer);
+      img.onload=null;
+      img.onerror=null;
+      resolve(result);
+    };
+    const timer=setTimeout(()=>finish(null),EXPORT_IMAGE_TIMEOUT_MS);
+    img.crossOrigin='anonymous';
+    img.referrerPolicy='no-referrer';
+    img.onload=()=>finish(img.naturalWidth>0?img:null);
+    img.onerror=()=>finish(null);
+    try{img.src=url;}catch(e){finish(null);}
+  });
+}
+function loadExportImage(url){
+  if(!url)return Promise.resolve(null);
+  if(exportImageCache.has(url))return exportImageCache.get(url);
+  const promise=(async()=>{
+    for(let attempt=0;attempt<2;attempt++){
+      const image=await loadExportImageAttempt(url);
+      if(image)return image;
+      if(attempt===0)await new Promise(resolve=>setTimeout(resolve,EXPORT_IMAGE_RETRY_DELAY_MS));
+    }
+    return null;
+  })().catch(()=>null);
+  exportImageCache.set(url,promise);
+  promise.then(image=>{
+    if(image)exportImageCache.set(url,Promise.resolve(image));
+    else exportImageCache.delete(url);
+  },()=>{exportImageCache.delete(url);});
+  return promise;
+}
 function rounded(c,x,y,w,h,r,color){c.save();c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fillStyle=color;c.fill();c.restore();}
 function drawWrap(c,text,x,y,max,line){let s='',lines=[];for(const ch of String(text)){if(c.measureText(s+ch).width>max&&s){lines.push(s);s=ch;}else s+=ch;}if(s)lines.push(s);lines.slice(0,2).forEach((v,i)=>c.fillText(v,x,y+i*line));}
+function drawEllipsis(c,text,x,y,maxWidth){const original=Array.from(String(text??''));if(!original.length)return;let visible=original.slice();const ellipsis='…';while(visible.length&&c.measureText(visible.join('')+ellipsis).width>maxWidth)visible.pop();const result=visible.length<original.length?visible.join('')+ellipsis:original.join('');c.fillText(result,x,y);}
 // Progressive library: works are visible directly below 曲一覧. No separate "add" button is needed.
 // Events
 // Journey setup and deferred / skipped tracks.
@@ -2100,7 +2183,7 @@ $('tierList').addEventListener('keydown',e=>{const card=e.target.closest('.ranke
 $('trackGrid').addEventListener('click',e=>{const select=e.target.closest('[data-select]');if(select){selectSong(select.dataset.select);return;}const restoreUnranked=e.target.closest('[data-restore-unranked]');if(restoreUnranked){restoreUnrankedTrack(restoreUnranked.dataset.restoreUnranked);return;}const restore=e.target.closest('[data-restore-track]');if(restore){restoreTrackStatus(restore.dataset.restoreTrack);return;}const play=e.target.closest('[data-play]');if(play){playPreview(play.dataset.play);}});
 // Ranking title is set immediately before image export or share-link creation.
 $('undoBtn').addEventListener('click',undo);$('redoBtn').addEventListener('click',redo);document.addEventListener('keydown',e=>{const tag=e.target?.tagName?.toLowerCase();if(tag==='input'||tag==='textarea'||e.target?.isContentEditable)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();}});
-$('shareBtn').addEventListener('click',()=>{openRankingTitleDialog('share');$('shareSaveMenu').open=false;});$('exportBtn').addEventListener('click',()=>{openRankingTitleDialog('export');$('shareSaveMenu').open=false;});$('xPostBtn').addEventListener('click',()=>{openRankingTitleDialog('x');$('shareSaveMenu').open=false;});$('nativeShareXBtn').addEventListener('click',shareXPostFile);$('downloadXImageBtn').addEventListener('click',downloadXPostImage);$('openXComposerBtn').addEventListener('click',openXComposerWithImage);$('closeXPostDialog').addEventListener('click',closeXPostDialog);$('xPostDialog').addEventListener('cancel',()=>{closeXPostDialog();});$('xPostDialog').addEventListener('click',e=>{if(e.target===$('xPostDialog'))closeXPostDialog();});$('cancelRankingTitle').addEventListener('click',()=>{pendingRankingOutputAction=null;$('rankingTitleDialog').close();});$('confirmRankingTitle').addEventListener('click',()=>finishRankingTitleDialog($('rankingTitleInput').value));$('rankingTitleDialog').addEventListener('cancel',()=>{pendingRankingOutputAction=null;});$('rankingTitleDialog').addEventListener('click',e=>{if(e.target===$('rankingTitleDialog')){pendingRankingOutputAction=null;$('rankingTitleDialog').close();}});document.addEventListener('click',e=>{if(!$('shareSaveMenu').contains(e.target))$('shareSaveMenu').open=false;});$('exportDataBtn').addEventListener('click',exportJSON);$('importDataBtn').addEventListener('click',()=>$('importDataInput').click());$('importDataInput').addEventListener('change',e=>importJSONFile(e.target.files?.[0]));$('resetBtn').addEventListener('click',resetRanking);$('clearRanksBtn').addEventListener('click',clearAll);$('restoreBackupBtn').addEventListener('click',openBackupHistoryDialog);$('closeBackupHistory').addEventListener('click',()=>$('backupHistoryDialog').close());$('backupHistoryList').addEventListener('click',e=>{const button=e.target.closest('[data-restore-history-index]');if(button)restoreBackupHistory(Number(button.dataset.restoreHistoryIndex));});$('catalogAuditBtn').addEventListener('click',()=>{const report=auditCatalog(),output=$('catalogAuditResult');output.className=report.ok?'audit-ok':'audit-warn';const lines=[`${report.ok?'✓ 整合性に問題はありません':'⚠ 確認が必要です'}`,`合計 ${report.counts.total}曲 / 通常 ${report.counts.normal}曲 / 追加 ${report.counts.optional}曲 / Remix ${report.counts.remix}曲`,...report.issues.map((x,i)=>`${i+1}. ${x}`)];output.textContent=lines.join('\n');});$('jumpLibraryBtn').addEventListener('click',()=>{setMobileView('library');$('libraryTab').focus();});
+$('shareBtn').addEventListener('click',()=>{openRankingTitleDialog('share');$('shareSaveMenu').open=false;});$('exportBtn').addEventListener('click',()=>{openRankingTitleDialog('export');$('shareSaveMenu').open=false;});$('xPostBtn').addEventListener('click',()=>{openRankingTitleDialog('x');$('shareSaveMenu').open=false;});$('nativeShareXBtn').addEventListener('click',shareXPostFile);$('downloadXImageBtn').addEventListener('click',downloadXPostImage);$('openXComposerBtn').addEventListener('click',openXComposerWithImage);$('closeXPostDialog').addEventListener('click',closeXPostDialog);$('xPostDialog').addEventListener('cancel',()=>{closeXPostDialog();});$('xPostDialog').addEventListener('click',e=>{if(e.target===$('xPostDialog'))closeXPostDialog();});$('cancelRankingTitle').addEventListener('click',()=>{pendingRankingOutputAction=null;$('rankingTitleDialog').close();});$('confirmRankingTitle').addEventListener('click',()=>finishRankingTitleDialog($('rankingTitleInput').value));$('rankingTitleInput').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.keyCode===229)return;e.preventDefault();finishRankingTitleDialog($('rankingTitleInput').value);});$('rankingTitleDialog').addEventListener('cancel',()=>{pendingRankingOutputAction=null;});$('rankingTitleDialog').addEventListener('click',e=>{if(e.target===$('rankingTitleDialog')){pendingRankingOutputAction=null;$('rankingTitleDialog').close();}});document.addEventListener('click',e=>{if(!$('shareSaveMenu').contains(e.target))$('shareSaveMenu').open=false;});$('exportDataBtn').addEventListener('click',exportJSON);$('importDataBtn').addEventListener('click',()=>$('importDataInput').click());$('importDataInput').addEventListener('change',e=>importJSONFile(e.target.files?.[0]));$('resetBtn').addEventListener('click',resetRanking);$('clearRanksBtn').addEventListener('click',clearAll);$('restoreBackupBtn').addEventListener('click',openBackupHistoryDialog);$('closeBackupHistory').addEventListener('click',()=>$('backupHistoryDialog').close());$('backupHistoryList').addEventListener('click',e=>{const button=e.target.closest('[data-restore-history-index]');if(button)restoreBackupHistory(Number(button.dataset.restoreHistoryIndex));});$('catalogAuditBtn').addEventListener('click',()=>{const report=auditCatalog(),output=$('catalogAuditResult');output.className=report.ok?'audit-ok':'audit-warn';const lines=[`${report.ok?'✓ 整合性に問題はありません':'⚠ 確認が必要です'}`,`合計 ${report.counts.total}曲 / 通常 ${report.counts.normal}曲 / 追加 ${report.counts.optional}曲 / Remix ${report.counts.remix}曲`,...report.issues.map((x,i)=>`${i+1}. ${x}`)];output.textContent=lines.join('\n');});$('jumpLibraryBtn').addEventListener('click',()=>{setMobileView('library');$('libraryTab').focus();});
 $('libraryTab').addEventListener('click',()=>setMobileView('library'));$('boardTab').addEventListener('click',()=>setMobileView('board'));
 $('cloneSharedBtn').addEventListener('click',cloneShared);$('backLocalBtn').addEventListener('click',returnLocal);
 $('previewToggle').addEventListener('click',()=>setPreview(!previewEnabled));$('previewClose').addEventListener('click',closePreviewDock);$('previewCollapse').addEventListener('click',()=>setPreviewCollapsed(!previewCollapsed));$('previewRetry').addEventListener('click',retryPreviewLoad);$('previewPlayNow').addEventListener('click',playCurrentPreview);setPreviewCollapsed(previewCollapsed,false);
@@ -2294,6 +2377,7 @@ document.addEventListener('touchcancel',e=>finishTouchDrag(e,true),{passive:fals
 document.addEventListener('click',e=>{const card=e.target.closest('[data-song-id]');if(card&&((Date.now()<touchClickGuardUntil&&card.dataset.songId===touchClickGuardId)||(Date.now()<mouseClickGuardUntil&&card.dataset.songId===mouseClickGuardId))){e.preventDefault();e.stopImmediatePropagation();}},true);
 if(sourceMode==='shared'){if(!sharedInitial){sourceMode='local';state=clone(localState);cleanShareParam();toast('共有データを読み取れませんでした');}else toast('共有ランキングを表示中');}
 renderAll();
+positionPreviewDock();
 const initialCatalogAudit=auditCatalog();if(!initialCatalogAudit.ok)console.warn('ILLIT catalog audit warnings:',initialCatalogAudit.issues);
 // クリック／タップ試聴は初期状態でON。ホバーでは再生せず、視覚的な案内のみ表示する。
 setPreview(previewEnabled);
