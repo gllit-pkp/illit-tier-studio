@@ -13,8 +13,8 @@
 <meta property="og:title" content="ILLIT TIER STUDIO｜ILLIT SONG TIER LIST">
 <meta property="og:description" content="好きなILLITの楽曲を、あなたのセンスでランク付け。あなただけのILLITソングランキングを作ろう。">
 <meta property="og:url" content="https://gllit-pkp.github.io/illit-tier-studio/">
-<meta property="og:image" content="https://gllit-pkp.github.io/illit-tier-studio/ogp.png?v=4">
-<meta property="og:image:secure_url" content="https://gllit-pkp.github.io/illit-tier-studio/ogp.png?v=4">
+<meta property="og:image" content="https://gllit-pkp.github.io/illit-tier-studio/ogp.png?v=5">
+<meta property="og:image:secure_url" content="https://gllit-pkp.github.io/illit-tier-studio/ogp.png?v=5">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ILLIT TIER STUDIO｜ILLIT SONG TIER LIST">
 <meta name="twitter:description" content="好きなILLITの楽曲を、あなたのセンスでランク付け。あなただけのILLITソングランキングを作ろう。">
-<meta name="twitter:image" content="https://gllit-pkp.github.io/illit-tier-studio/ogp.png?v=4">
+<meta name="twitter:image" content="https://gllit-pkp.github.io/illit-tier-studio/ogp.png?v=5">
 <meta name="twitter:image:alt" content="ILLIT TIER STUDIO - ILLIT SONG TIER LIST">
 <!-- /OGP -->
 <title>ILLIT SONG TIER LIST</title>
@@ -171,7 +171,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .board-meta span{color:#927b9d;font-size:9px;font-weight:950}
 .board-toolbar{padding:9px 11px;border-radius:13px;background:linear-gradient(110deg,#fff0f7,#f4edff);}
 .board-toolbar-note{color:#80688e;font-size:10px;font-weight:800}
-.text-button{border:1px solid #e2d2ec;border-radius:10px;background:#fff;color:#6d4e83;font-size:10px;font-weight:900}
+.text-button{border:1px solid #e2d2ec;border-radius:10px;background:#fff;color:#6d4e83;font-size:10px;font-weight:900;transition:background .16s,border-color .16s,color .16s,box-shadow .16s}.text-button.is-active{border-color:#b996d0;background:linear-gradient(120deg,#ead9f7,#f9dfec);color:#56376d;box-shadow:0 2px 0 rgba(194,163,215,.45)}.tier-edit-status{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:5px 9px;border:1px solid #e4dfe6;border-radius:999px;background:#f4f2f5;color:#817687;font-size:10px;font-weight:900;white-space:nowrap}.tier-edit-status-dot{width:7px;height:7px;border-radius:50%;background:#a7a0aa;box-shadow:0 0 0 3px rgba(167,160,170,.13)}.tier-edit-status.is-on{border-color:#c8a9dc;background:#f2e8fa;color:#5c3e73}.tier-edit-status.is-on .tier-edit-status-dot{background:#8b5cb0;box-shadow:0 0 0 3px rgba(139,92,176,.16)}.tier-settings-note{margin:0 0 10px;color:#826f8d;font-size:10px;line-height:1.55}
 .tier-list{gap:10px}
 .tier-row{grid-template-columns:62px minmax(0,1fr);gap:9px;min-height:101px}
 .tier-label{border:1.5px solid rgba(255,255,255,.9);border-radius:17px;box-shadow:0 4px 0 rgba(112,82,132,.10),0 6px 14px rgba(91,64,113,.07);transform:rotate(-1deg)}
@@ -917,6 +917,31 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
   .welcome-guide-step p{font-size:9px}
   .journey-help-button{min-height:36px;padding:7px 9px}
 }
+
+/* v4.30.0 — independent, always-available category switches for OST/collabs/versions and remixes. */
+.extra-category-access{display:grid;gap:11px;margin:16px 0 4px;padding:14px;border:1px solid #e8d9ef;border-radius:17px;background:linear-gradient(135deg,rgba(250,244,255,.92),rgba(255,249,252,.96));}
+.extra-category-access-heading{display:grid;gap:3px;}
+.extra-category-access-heading strong{color:#5b426d;font:900 12px var(--font-jp);}
+.extra-category-access-heading span{color:#806f89;font:650 9px/1.55 var(--font-jp);}
+.extra-category-switch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+.extra-category-switch{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:66px;padding:11px 12px;border:1px solid #e5d9eb;border-radius:14px;background:rgba(255,255,255,.9);color:#5a4668;text-align:left;cursor:pointer;transition:background .16s,border-color .16s,box-shadow .16s;}
+.extra-category-switch:hover{border-color:#cbb4d9;background:#fff;box-shadow:0 3px 10px rgba(93,66,111,.07);}
+.extra-category-switch.is-on{border-color:#ae8cc6;background:linear-gradient(120deg,#f2e8fa,#fceaf3);box-shadow:inset 0 0 0 1px rgba(174,140,198,.12);}
+.extra-category-switch-copy{display:grid;gap:4px;min-width:0;}
+.extra-category-switch-copy strong{color:#59416c;font:900 10px/1.4 var(--font-jp);}
+.extra-category-switch-copy small{color:#887992;font:650 8px/1.45 var(--font-jp);}
+.extra-category-switch-control{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+.extra-category-switch-state{min-width:23px;color:#9a8da0;font:900 8px var(--font-ui);text-align:right;}
+.extra-category-switch-track{position:relative;display:block;width:38px;height:22px;flex:0 0 38px;padding:3px;border:1px solid #d8d1dc;border-radius:99px;background:#e9e5eb;transition:background .18s,border-color .18s;}
+.extra-category-switch-track i{display:block;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(40,25,50,.2);transition:transform .18s;}
+.extra-category-switch.is-on .extra-category-switch-track{border-color:#8d6aa5;background:#8d6aa5;}
+.extra-category-switch.is-on .extra-category-switch-track i{transform:translateX(16px);}
+.extra-category-switch.is-on .extra-category-switch-state{color:#76518d;}
+.extra-category-access-note{margin:0;color:#8c7b94;font:600 8px/1.55 var(--font-jp);}
+.extra-picker .extra-category-access{margin:2px 0 4px;}
+.extra-picker .extra-category-access-heading span{font-size:9px;}
+@media(max-width:600px){.extra-category-switch-grid{grid-template-columns:1fr}.extra-category-switch{min-height:61px;padding:10px 11px}.extra-category-switch-copy strong{font-size:10px}.extra-category-switch-copy small{font-size:8px;}}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -992,9 +1017,9 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
     </section>
     <section class="panel board" aria-label="ランキング">
       <div class="board-head"><div class="board-name-wrap"><h2 id="boardTitle" class="board-title">My ILLIT Ranking</h2><p id="boardTitleHelp" class="board-title-help">タイトルは「共有・保存」のときに設定できます。</p><div class="board-meta" hidden><strong id="boardCount">0 / 45</strong><span>ランク済み</span></div></div></div>
-      <div class="board-toolbar"><button id="tierSettingsBtn" class="text-button edit-only" type="button" aria-expanded="false">ランクを編集 ⚙</button></div>
+      <div class="board-toolbar"><div id="tierEditStatus" class="tier-edit-status is-off" role="status" aria-live="polite"><span class="tier-edit-status-dot" aria-hidden="true"></span><span>編集モード：OFF</span></div><button id="tierSettingsBtn" class="text-button edit-only" type="button" aria-expanded="false" aria-pressed="false" aria-controls="tierSettings">ランクを編集する ⚙</button></div>
       <div id="tierList" class="tier-list"></div>
-      <div id="tierSettings" class="tier-settings edit-only"><div class="tier-settings-title">ランク名・色</div><div id="tierSettingsList" class="tier-settings-list"></div><button id="addTierBtn" class="small-button" type="button" style="margin-top:9px">＋ ランクを追加</button></div>
+      <div id="tierSettings" class="tier-settings edit-only"><div class="tier-settings-title">ランク編集モード：ON</div><p class="tier-settings-note">ここでランク名・色の変更、ランクの追加・削除ができます。</p><div id="tierSettingsList" class="tier-settings-list"></div><button id="addTierBtn" class="small-button" type="button" style="margin-top:9px">＋ ランクを追加</button></div>
       <div class="board-actions">
         <button id="jumpLibraryBtn" class="small-button primary mobile-return-button" type="button" aria-label="曲の選択画面に戻る" title="曲の選択画面に戻る">曲の選択に戻る</button>
         <details id="dataManagementMenu" class="data-management edit-only">
@@ -1075,7 +1100,7 @@ body.touch-drag-active .preview-dock{visibility:hidden!important}
     <div class="welcome-guide-steps">
       <section class="welcome-guide-step">
         <span class="welcome-guide-number">01</span>
-        <div><strong>作品を選ぶ</strong><p>最初にアルバムやシングルのカードをタップ。収録曲が表示されるよ。まずは好きな作品からでOK！</p></div>
+        <div><strong>作品を選ぶ</strong><p>最初にアルバムやシングルのカードをタップ。収録曲が表示されるよ。OST・コラボ・別バージョンやRemixも、下のスイッチからいつでも選べるよ。</p></div>
       </section>
       <section class="welcome-guide-step">
         <span class="welcome-guide-number">02</span>
@@ -1142,6 +1167,7 @@ function validYoutubeId(s){return typeof s==='string'&&/^[A-Za-z0-9_-]{11}$/.tes
 // Original songs are the main ranking. Other versions, collaborations, OSTs and remixes are opt-in, one track at a time.
 const CORE_SINGLE_KEY='__CORE_SINGLES__';
 const OPTIONAL_WORK_KEY='__OPTIONAL_TRACKS__';
+const REMIX_WORK_KEY='__REMIX_TRACKS__';
 const EVALUATION_TRACKS=TRACKS;
 const CORE_SINGLE_TRACKS=TRACKS.filter(t=>t.type==='original'&&!MAIN_RELEASES.has(t.release));
 const CORE_SINGLE_IDS=CORE_SINGLE_TRACKS.map(t=>t.id);
@@ -1192,7 +1218,7 @@ function coreWorkTrackIds(release){return release===CORE_SINGLE_KEY?CORE_SINGLE_
 function normalTrackIds(){return CORE_WORKS.flatMap(work=>coreWorkTrackIds(work.release));}
 function albumIsResolved(draft,release){return coreWorkTrackIds(release).every(id=>resolvedIn(draft,id));}
 function allAlbumsResolved(draft){return normalTrackIds().every(id=>resolvedIn(draft,id));}
-function getPostAlbumStages(){return[{key:OPTIONAL_WORK_KEY,phase:'optional',title:'追加曲',description:'必要な曲だけ選んでランキングに追加できます。',ids:ADDITIONAL_TRACK_IDS.slice()}];}
+function getPostAlbumStages(){return[{key:OPTIONAL_WORK_KEY,phase:'optional',title:'OST・コラボ・別バージョン',description:'通常曲をすべて評価する前でも、必要な曲だけ選べます。',ids:OPTIONAL_TRACK_IDS.slice()},{key:REMIX_WORK_KEY,phase:'remix',title:'Remix・アレンジ',description:'通常曲をすべて評価する前でも、必要な曲だけ選べます。',ids:REMIX_TRACK_IDS.slice()}];}
 function isCoreWork(release){return CORE_WORKS.some(work=>work.release===release);}
 function normalStats(draft=state){const ids=normalTrackIds();const ranked=ids.filter(id=>!!draft.placements?.[id]).length;const unranked=ids.filter(id=>(draft.unrankedIds||[]).includes(id)).length;const unheard=ids.filter(id=>(draft.unheardIds||[]).includes(id)).length;const later=ids.filter(id=>(draft.deferredIds||[]).includes(id)).length;const skipped=ids.filter(id=>(draft.skippedIds||[]).includes(id)).length;const resolved=ids.filter(id=>resolvedIn(draft,id)).length;const statusResolved=unranked+unheard+later+skipped;return{total:ids.length,ranked,unranked,unheard,later,skipped,statusResolved,resolved,remaining:ids.length-resolved,full:resolved===ids.length};}
 function optionalStats(draft=state){const ids=OPTIONAL_TRACK_IDS;return{total:ids.length,ranked:ids.filter(id=>!!draft.placements?.[id]).length,unranked:ids.filter(id=>(draft.unrankedIds||[]).includes(id)).length,resolved:ids.filter(id=>resolvedIn(draft,id)).length,remaining:ids.filter(id=>!resolvedIn(draft,id)).length};}
@@ -1348,7 +1374,7 @@ function isSkipped(id){return (state.skippedIds||[]).includes(String(id));}
 function trackStatus(id){return isUnheard(id)?'unheard':isDeferred(id)?'later':isSkipped(id)?'skip':null;}
 function clearSelectedContext(){selectedId=null;stopPreview();hidePreviewDock();}
 function selectJourneyAlbum(release){if(sourceMode!=='local'||!isCoreWork(release))return;clearSelectedContext();releaseFilter='all';$('releaseFilter').value='all';$('searchInput').value='';commit(()=>{if(state.activeAlbumRelease&&state.activeAlbumRelease!==release)removeUnresolvedAlbumTracks(state,state.activeAlbumRelease);state.journeyMode='album';state.normalCompletion=null;state.rankingFinalized=false;state.albumPickerOpen=false;state.activeExtraRelease=null;state.activeAlbumRelease=release;state.reviewingAlbumRelease=albumIsResolved(state,release)?release:null;},`${CORE_WORKS.find(w=>w.release===release)?.title||release}${albumIsResolved(state,release)?'を表示しました':'を選びました'}`);}
-function selectOptionalWork(){if(sourceMode!=='local')return;clearSelectedContext();libraryView='pending';$('libraryViewSelect').value='pending';releaseFilter='all';$('releaseFilter').value='all';$('searchInput').value='';commit(()=>{if(state.activeAlbumRelease)removeUnresolvedAlbumTracks(state,state.activeAlbumRelease);state.journeyMode='album';state.normalCompletion='all';state.rankingFinalized=false;state.activeAlbumRelease=null;state.reviewingAlbumRelease=null;state.activeExtraRelease=OPTIONAL_WORK_KEY;state.albumPickerOpen=false;},'追加曲を選べます');}
+function selectOptionalWork(categoryKey=OPTIONAL_WORK_KEY){if(sourceMode!=='local'||![OPTIONAL_WORK_KEY,REMIX_WORK_KEY].includes(categoryKey))return;clearSelectedContext();libraryView='pending';$('libraryViewSelect').value='pending';releaseFilter='all';$('releaseFilter').value='all';$('searchInput').value='';commit(()=>{if(state.activeAlbumRelease)removeUnresolvedAlbumTracks(state,state.activeAlbumRelease);state.journeyMode='album';state.normalCompletion=state.normalCompletion||(allAlbumsResolved(state)?'all':null);state.rankingFinalized=false;state.activeAlbumRelease=null;state.reviewingAlbumRelease=null;state.activeExtraRelease=categoryKey;state.albumPickerOpen=false;},'追加カテゴリーを開きました');}
 function returnToAlbumPicker(){if(sourceMode!=='local')return;clearSelectedContext();commit(()=>{if(state.activeAlbumRelease)removeUnresolvedAlbumTracks(state,state.activeAlbumRelease);state.activeAlbumRelease=null;state.activeExtraRelease=null;state.reviewingAlbumRelease=null;state.rankingFinalized=false;state.albumPickerOpen=!state.normalCompletion;},state.normalCompletion?'完成画面に戻りました':'アルバム選択に戻りました');}
 function resumeNormalJourney(){if(sourceMode!=='local')return;clearSelectedContext();commit(()=>{state.normalCompletion=null;state.rankingFinalized=false;state.activeAlbumRelease=null;state.activeExtraRelease=null;state.reviewingAlbumRelease=null;state.albumPickerOpen=true;state.journeyMode='album';},'通常曲の評価を再開します');}
 function openFinishDialog(){
@@ -1377,7 +1403,7 @@ function openFinishDialog(){
 }
 function confirmNormalCompletion(){if(sourceMode!=='local')return;const stats=normalStats();const dialog=$('completeRankingDialog');if(dialog.open)dialog.close();clearSelectedContext();commit(()=>{if(state.activeAlbumRelease)removeUnresolvedAlbumTracks(state,state.activeAlbumRelease);state.activeAlbumRelease=null;state.activeExtraRelease=null;state.reviewingAlbumRelease=null;state.albumPickerOpen=false;state.normalCompletion=stats.full?'all':'partial';state.rankingFinalized=true;state.journeyMode='album';},'ランキングを完成しました');}
 function markTrackStatus(id,status){if(sourceMode!=='local')return;if(isAdditionalTrack(id)){placeAdditionalTrackInStatus(String(id),status);if(selectedId===String(id))selectedId=null;renderSelected();return;}if(!state.includedIds.includes(String(id)))return;const song=songById(id);if(!song)return;commit(()=>{const sid=String(id);const old=state.placements[sid];if(old){state.tierOrders[old]=(state.tierOrders[old]||tierSongIds(old)).filter(x=>x!==sid);delete state.placements[sid];}state.unrankedIds=(state.unrankedIds||[]).filter(x=>x!==sid);state.unheardIds=(state.unheardIds||[]).filter(x=>x!==sid);state.deferredIds=(state.deferredIds||[]).filter(x=>x!==sid);state.skippedIds=(state.skippedIds||[]).filter(x=>x!==sid);if(status==='unheard')state.unheardIds.push(sid);else if(status==='later')state.deferredIds.push(sid);else if(status==='skip')state.skippedIds.push(sid);},({unheard:'未試聴',later:'あとで聴く',skip:'今回はパス'}[status]||'ステータス')+'に移しました');if(selectedId===String(id))selectedId=null;renderLibrary();renderSelected();}
-function restoreTrackStatus(id){if(sourceMode!=='local')return;const song=songById(id);if(!song||!EVALUATION_TRACKS.some(t=>t.id===String(id)))return;libraryView='pending';$('libraryViewSelect').value='pending';clearSelectedContext();commit(()=>{state.unrankedIds=(state.unrankedIds||[]).filter(x=>x!==String(id));state.unheardIds=(state.unheardIds||[]).filter(x=>x!==String(id));state.deferredIds=(state.deferredIds||[]).filter(x=>x!==String(id));state.skippedIds=(state.skippedIds||[]).filter(x=>x!==String(id));if(song.type==='original'){const work=MAIN_RELEASES.has(song.release)?song.release:CORE_SINGLE_KEY;if(state.activeAlbumRelease&&state.activeAlbumRelease!==work)removeUnresolvedAlbumTracks(state,state.activeAlbumRelease);state.normalCompletion=null;state.activeExtraRelease=null;state.activeAlbumRelease=work;state.albumPickerOpen=false;state.journeyMode='album';}else if(song.type==='other'||song.type==='version'||song.type==='remix'){if(state.activeAlbumRelease)removeUnresolvedAlbumTracks(state,state.activeAlbumRelease);state.activeAlbumRelease=null;state.activeExtraRelease=OPTIONAL_WORK_KEY;state.albumPickerOpen=false;state.journeyMode='album';}},'ステータスを解除しました');renderLibrary();renderSelected();}
+function restoreTrackStatus(id){if(sourceMode!=='local')return;const song=songById(id);if(!song||!EVALUATION_TRACKS.some(t=>t.id===String(id)))return;libraryView='pending';$('libraryViewSelect').value='pending';clearSelectedContext();commit(()=>{state.unrankedIds=(state.unrankedIds||[]).filter(x=>x!==String(id));state.unheardIds=(state.unheardIds||[]).filter(x=>x!==String(id));state.deferredIds=(state.deferredIds||[]).filter(x=>x!==String(id));state.skippedIds=(state.skippedIds||[]).filter(x=>x!==String(id));if(song.type==='original'){const work=MAIN_RELEASES.has(song.release)?song.release:CORE_SINGLE_KEY;if(state.activeAlbumRelease&&state.activeAlbumRelease!==work)removeUnresolvedAlbumTracks(state,state.activeAlbumRelease);state.normalCompletion=null;state.activeExtraRelease=null;state.activeAlbumRelease=work;state.albumPickerOpen=false;state.journeyMode='album';}else if(song.type==='other'||song.type==='version'||song.type==='remix'){if(state.activeAlbumRelease)removeUnresolvedAlbumTracks(state,state.activeAlbumRelease);state.activeAlbumRelease=null;state.activeExtraRelease=song.type==='remix'?REMIX_WORK_KEY:OPTIONAL_WORK_KEY;state.albumPickerOpen=false;state.journeyMode='album';}},'ステータスを解除しました');renderLibrary();renderSelected();}
 function restoreUnrankedTrack(id){
   if(sourceMode!=='local'||!isUnranked(id))return;
   const song=songById(id);if(!song)return;
@@ -1390,7 +1416,7 @@ function restoreUnrankedTrack(id){
       state.normalCompletion=null;state.activeExtraRelease=null;state.activeAlbumRelease=work;state.albumPickerOpen=false;state.journeyMode='album';
     }else if(song.type==='other'||song.type==='version'||song.type==='remix'){
       if(state.activeAlbumRelease)removeUnresolvedAlbumTracks(state,state.activeAlbumRelease);
-      state.activeAlbumRelease=null;state.activeExtraRelease=OPTIONAL_WORK_KEY;state.albumPickerOpen=false;state.journeyMode='album';
+      state.activeAlbumRelease=null;state.activeExtraRelease=song.type==='remix'?REMIX_WORK_KEY:OPTIONAL_WORK_KEY;state.albumPickerOpen=false;state.journeyMode='album';
     }
   },'ランク外を解除しました。未評価に戻しました');
 }
@@ -1473,7 +1499,7 @@ function getCover(song){const id=getVideoId(song);return validYoutubeId(id)?`htt
 function getOfficialReleaseCover(release){return OFFICIAL_RELEASE_ART[release]||'';}
 function getWorkCover(release,leadSong=null){return getOfficialReleaseCover(release)||(leadSong?getCover(leadSong):'');}
 function isRanked(song){return !!state.placements[song.id];}
-function activeTracks(){const ids=new Set(state.includedIds||STARTER_IDS);const added=new Set(state.optionalAddedIds||[]);const list=EVALUATION_TRACKS.filter(t=>ids.has(t.id)&&(t.type==='original'||resolvedIn(state,t.id)||(state.activeExtraRelease===OPTIONAL_WORK_KEY&&added.has(t.id))));if(state.activeAlbumRelease){const lead=CORE_WORKS.find(a=>a.release===state.activeAlbumRelease)?.lead;if(lead)list.sort((a,b)=>a.id===lead?-1:b.id===lead?1:0);}return list;}
+function activeTracks(){const ids=new Set(state.includedIds||STARTER_IDS);const added=new Set(state.optionalAddedIds||[]);const list=EVALUATION_TRACKS.filter(t=>ids.has(t.id)&&(t.type==='original'||resolvedIn(state,t.id)||added.has(t.id)));if(state.activeAlbumRelease){const lead=CORE_WORKS.find(a=>a.release===state.activeAlbumRelease)?.lead;if(lead)list.sort((a,b)=>a.id===lead?-1:b.id===lead?1:0);}return list;}
 function activeTrackCount(){return activeTracks().length;}
 function rankedCount(){return activeTracks().filter(t=>!!state.placements[t.id]).length;}
 function tierSongIds(tierId){const base=activeTracks().filter(t=>state.placements[t.id]===tierId).map(t=>t.id);const saved=state.tierOrders[tierId]||[];const order=new Map(saved.map((id,i)=>[id,i]));return base.sort((a,b)=>(order.has(a)?order.get(a):9999)-(order.has(b)?order.get(b):9999));}
@@ -1664,6 +1690,18 @@ function markWelcomeGuideSeen(){try{localStorage.setItem(WELCOME_GUIDE_SEEN,'1')
 function openWelcomeGuide(){const dialog=$('welcomeGuideDialog');if(!dialog||dialog.open)return;if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
 function closeWelcomeGuide(){const dialog=$('welcomeGuideDialog');markWelcomeGuideSeen();if(!dialog)return;if(dialog.open&&typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');}
 
+function renderExtraCategoryAccess(){
+  const categories=[
+    {key:OPTIONAL_WORK_KEY,title:'OST・コラボ・別バージョン',description:'OSTやコラボ、別言語版・別バージョン',tracks:OPTIONAL_TRACKS},
+    {key:REMIX_WORK_KEY,title:'Remix・アレンジ',description:'Remixやアレンジ音源',tracks:REMIX_TRACKS}
+  ];
+  return `<section class="extra-category-access" aria-label="追加カテゴリー"><div class="extra-category-access-heading"><strong>追加カテゴリー</strong><span>通常曲を全部評価しなくても、いつでも選べます。</span></div><div class="extra-category-switch-grid">${categories.map(category=>{
+    const active=state.activeExtraRelease===category.key;
+    const remaining=category.tracks.filter(song=>!resolvedIn(state,song.id)).length;
+    return `<button class="extra-category-switch${active?' is-on':''}" type="button" role="switch" aria-checked="${active?'true':'false'}" data-open-extra-category="${category.key}" ${sourceMode==='shared'?'disabled':''} aria-label="${category.title} ${active?'ON':'OFF'}。${active?'閉じる':'開く'}"><span class="extra-category-switch-copy"><strong>${category.title}</strong><small>${category.description} · ${remaining?`未設定 ${remaining}曲`:'すべて設定済み'}</small></span><span class="extra-category-switch-control"><span class="extra-category-switch-state">${active?'ON':'OFF'}</span><span class="extra-category-switch-track"><i></i></span></span></button>`;
+  }).join('')}</div><p class="extra-category-access-note">スイッチをONにすると、そのカテゴリーの曲を選べます。選んだ曲は通常曲と一緒にランキングへ追加されます。</p></section>`;
+}
+
 function renderJourney(){
   const root=$('journeyContent');
   if(!root)return;
@@ -1699,16 +1737,14 @@ function renderJourney(){
   if(state.activeExtraRelease){
     const q=$('searchInput').value.trim().toLocaleLowerCase();
     const matches=song=>!q||`${song.title} ${song.release}`.toLocaleLowerCase().includes(q);
-    // Only unresolved optional tracks remain in this pool. Any selection can be finalized at any time.
-    const isAvailable=song=>!resolvedIn(state,song.id)&&matches(song);
-    const optionalList=OPTIONAL_TRACKS.filter(isAvailable),remixList=REMIX_TRACKS.filter(isAvailable);
-    const optionalCards=optionalList.map(extraTrackCard).join('');
-    const remixCards=remixList.map(extraTrackCard).join('');
-    const hasAvailableTracks=optionalList.length+remixList.length>0;
-    const noMatch=q&&!hasAvailableTracks?'<p class="extra-no-results">該当する未設定の曲はありません。</p>':'';
-    const optionalEmpty=!optionalList.length&&!q?'<p class="extra-no-results">未設定の曲はありません。</p>':'';
-    const remixEmpty=!remixList.length&&!q?'<p class="extra-no-results">未設定の曲はありません。</p>':'';
-    root.innerHTML=`<div class="extra-picker"><div class="extra-picker-head extra-picker-head-sticky"><div><h3>追加曲</h3><p>ランキングに入れたい曲だけ追加できます。</p></div><button type="button" class="normal-finish-button extra-finish-button" data-finish-normal>ランキングを完成</button></div>${noMatch}<section class="extra-picker-section"><h4>OST・コラボ・別バージョン</h4><div class="extra-track-grid">${optionalCards||optionalEmpty}</div></section><section class="extra-picker-section"><h4>Remix・アレンジ</h4><div class="extra-track-grid">${remixCards||remixEmpty}</div></section></div>`;
+    const category=state.activeExtraRelease===REMIX_WORK_KEY
+      ? {title:'Remix・アレンジ',description:'Remixやアレンジ音源から、ランキングに入れたい曲だけ選べます。',tracks:REMIX_TRACKS}
+      : {title:'OST・コラボ・別バージョン',description:'OSTやコラボ、別言語版・別バージョンから、ランキングに入れたい曲だけ選べます。',tracks:OPTIONAL_TRACKS};
+    // Only unresolved tracks in the selected category are shown. Other categories stay independently accessible.
+    const available=category.tracks.filter(song=>!resolvedIn(state,song.id)&&matches(song));
+    const cards=available.map(extraTrackCard).join('');
+    const empty=q?'<p class="extra-no-results">該当する未設定の曲はありません。</p>':'<p class="extra-no-results">このカテゴリーの未設定曲はありません。</p>';
+    root.innerHTML=`<div class="extra-picker"><div class="extra-picker-head extra-picker-head-sticky"><div><h3>${category.title}</h3><p>${category.description}</p></div><button type="button" class="extra-picker-back" data-return-album-picker>作品選択へ戻る</button></div>${renderExtraCategoryAccess()}<section class="extra-picker-section"><h4>${category.title} · ${available.length}曲</h4><div class="extra-track-grid">${cards||empty}</div></section><div class="extra-picker-footer"><button type="button" data-finish-normal>この内容でランキングを完成</button></div></div>`;
     return;
   }
   if(state.normalCompletion){
@@ -1717,7 +1753,7 @@ function renderJourney(){
     const heading=finalized?'ランキングを完成しました':full?'通常曲の評価が完了しました':'ランキングを完成しました';
     const description=finalized?(stats.remaining?`未対応の${stats.remaining}曲は今回のランキングに含まれません。後から「未対応の曲を評価する」から再開できます。`:'現在の内容でランキングを完成しました。追加曲は後からいつでも編集できます。'):full?'通常曲をすべて設定しました。追加曲は必要な場合だけ選べます。':`現在の内容でランキングを完成できます。未対応の${stats.remaining}曲は完成後のランキングに含まれません。後から評価できます。`;
     const followUp=full?`<button type="button" class="completion-optional-link" data-journey-poststage>${finalized?'追加曲を編集する':'追加曲を選ぶ'}</button>`:`<button type="button" data-resume-normal>未対応の曲を評価する</button>`;
-    root.innerHTML=`<div class="journey-complete"><strong>${heading}</strong><p>${description}</p><div class="completion-stats"><div class="completion-stat"><strong>${displayStats.ranked}</strong><span>ランク済み</span></div><div class="completion-stat"><strong>${displayStats.unranked}</strong><span>ランク外</span></div><div class="completion-stat"><strong>${displayStats.unheard}</strong><span>未試聴</span></div><div class="completion-stat"><strong>${displayStats.later}</strong><span>あとで聴く</span></div><div class="completion-stat"><strong>${displayStats.skipped}</strong><span>今回はパス</span></div><div class="completion-stat"><strong>${displayStats.remaining}</strong><span>未対応</span></div></div><section class="completion-output-panel" aria-label="ランキングの出力"><div class="completion-output-copy"><strong>完成したランキングを出力できます</strong><span>画像として保存したり、共有リンクで友達に見せたりできます。</span></div><div class="completion-output-buttons"><button type="button" class="completion-output-button primary" data-ranking-output="x">Xでシェア</button><button type="button" class="completion-output-button" data-ranking-output="export">画像として保存</button><button type="button" class="completion-output-button" data-ranking-output="share">共有リンクをコピー</button></div></section><div class="completion-actions"><button type="button" class="primary" data-view-board>ランキングを見る</button>${followUp}</div></div>`;
+    root.innerHTML=`<div class="journey-complete"><strong>${heading}</strong><p>${description}</p>${renderExtraCategoryAccess()}<div class="completion-stats"><div class="completion-stat"><strong>${displayStats.ranked}</strong><span>ランク済み</span></div><div class="completion-stat"><strong>${displayStats.unranked}</strong><span>ランク外</span></div><div class="completion-stat"><strong>${displayStats.unheard}</strong><span>未試聴</span></div><div class="completion-stat"><strong>${displayStats.later}</strong><span>あとで聴く</span></div><div class="completion-stat"><strong>${displayStats.skipped}</strong><span>今回はパス</span></div><div class="completion-stat"><strong>${displayStats.remaining}</strong><span>未対応</span></div></div><section class="completion-output-panel" aria-label="ランキングの出力"><div class="completion-output-copy"><strong>完成したランキングを出力できます</strong><span>画像として保存したり、共有リンクで友達に見せたりできます。</span></div><div class="completion-output-buttons"><button type="button" class="completion-output-button primary" data-ranking-output="x">Xでシェア</button><button type="button" class="completion-output-button" data-ranking-output="export">画像として保存</button><button type="button" class="completion-output-button" data-ranking-output="share">共有リンクをコピー</button></div></section><div class="completion-actions"><button type="button" class="primary" data-view-board>ランキングを見る</button>${followUp}</div></div>`;
     return;
   }
   const showAlbumPicker=state.albumPickerOpen||!state.journeyMode||(!state.activeAlbumRelease&&!state.activeExtraRelease);
@@ -1725,6 +1761,7 @@ function renderJourney(){
     root.innerHTML=`${coreProgress}<div class="journey-intro"><div><span class="journey-step-pill">STEP 1</span><h3 class="journey-title">まずは作品を選ぼう</h3><p class="journey-copy">アルバムやシングルをタップすると、収録曲が表示されます。</p></div><button class="journey-help-button" type="button" data-open-guide>使い方を見る</button></div><div class="album-journey-grid" id="albumJourneyGrid"></div>`;
     const grid=$('albumJourneyGrid');
     CORE_WORKS.forEach(work=>grid.append(albumCard(work)));
+    root.insertAdjacentHTML('beforeend',renderExtraCategoryAccess());
     return;
   }
   if(state.activeAlbumRelease){
@@ -1749,7 +1786,7 @@ function renderJourney(){
           : `<section class="next-work-panel" aria-label="通常曲の完了"><div class="next-work-empty"><div><strong>通常曲はすべて設定済みです</strong><small>必要な追加曲だけ選べます。</small></div>${stats.full?'<button type="button" data-journey-poststage>追加曲を選ぶ</button>':''}</div></section>`)
         : '';
       const albumPickerButton=stats.full?'':`<button class="journey-mode-change" type="button" data-return-album-picker ${sourceMode==='shared'?'disabled':''}>アルバムを選びなおす</button>`;
-      root.innerHTML=`${coreProgress}<div class="journey-intro"><div><h3 class="journey-title">${escapeHtml(title)}</h3><p class="journey-copy">${complete?'この作品は完了しました。':'収録曲をすべて表示しています。好きな順番で評価できます。'}</p></div><div class="journey-progress"><strong>${done}/${ids.length}</strong><span>設定済み</span></div></div><div class="active-album-card"><div class="active-album-art${cover?'':' no-art'}">${cover?`<img src="${escapeHtml(cover)}" data-fallback="${escapeHtml(lead?getCover(lead):'')}" alt="" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.parentElement.classList.add('no-art');this.remove();}">`:'<span>ILLIT</span>'}</div><div class="active-album-info"><span class="journey-step-pill">${complete?'完了':'評価中'}</span><strong>${complete?'評価済み':`全${ids.length}曲`}</strong><small>${complete?'次の作品を選べます。':`未対応 ${remaining}曲`}</small><div class="active-album-meter"><i style="width:${ids.length?done/ids.length*100:0}%"></i></div></div></div>${nextWorkMarkup}<div class="journey-controls"><span class="journey-mode-note">S〜Dでランク付け・あとで聴く・今回はパス</span>${albumPickerButton}</div>`;
+      root.innerHTML=`${coreProgress}<div class="journey-intro"><div><h3 class="journey-title">${escapeHtml(title)}</h3><p class="journey-copy">${complete?'この作品は完了しました。':'収録曲をすべて表示しています。好きな順番で評価できます。'}</p></div><div class="journey-progress"><strong>${done}/${ids.length}</strong><span>設定済み</span></div></div><div class="active-album-card"><div class="active-album-art${cover?'':' no-art'}">${cover?`<img src="${escapeHtml(cover)}" data-fallback="${escapeHtml(lead?getCover(lead):'')}" alt="" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.parentElement.classList.add('no-art');this.remove();}">`:'<span>ILLIT</span>'}</div><div class="active-album-info"><span class="journey-step-pill">${complete?'完了':'評価中'}</span><strong>${complete?'評価済み':`全${ids.length}曲`}</strong><small>${complete?'次の作品を選べます。':`未対応 ${remaining}曲`}</small><div class="active-album-meter"><i style="width:${ids.length?done/ids.length*100:0}%"></i></div></div></div>${nextWorkMarkup}<div class="journey-controls"><span class="journey-mode-note">S〜Dでランク付け・あとで聴く・今回はパス</span>${albumPickerButton}</div>${renderExtraCategoryAccess()}`;
       if(complete && unfinishedWorks.length){const nextGrid=$('nextWorkGrid');unfinishedWorks.forEach(candidate=>nextGrid.append(albumCard(candidate)));}
       return;
     }
@@ -1764,7 +1801,7 @@ function reorderSelected(direction){if(sourceMode!=='local'||!selectedId||!state
 function updateRankSetting(tierId,field,value){if(sourceMode!=='local')return;const tier=state.tiers.find(t=>t.id===tierId);if(!tier)return;if(field==='color'&&!/^#[0-9a-f]{6}$/i.test(value))return;if(field==='label')value=String(value).replace(/[\u0000-\u001f]/g,'').slice(0,12)||'追加';if(tier[field]===value)return;commit(()=>{const target=state.tiers.find(t=>t.id===tierId);if(target)target[field]=value;},'ランク設定を更新しました');}
 function addTier(){if(sourceMode!=='local'||state.tiers.length>=10)return toast('ランクは最大10個まで追加できます');const palette=['#e7dff0','#f1dfd1','#dce9ed','#e9dce4','#dfe9dc'];commit(()=>state.tiers.push({id:'tier-'+Date.now(),label:'追加',color:palette[state.tiers.length%palette.length]}),'ランクを追加しました');}
 function deleteTier(id){if(sourceMode!=='local'||state.tiers.length<=1)return;const tier=state.tiers.find(t=>t.id===id);if(!tier)return;const n=tierSongIds(id).length;if(!confirm(`${tier.label}ランクを削除します。中の${n}曲は未評価に戻ります。よろしいですか？`))return;commit(()=>{tierSongIds(id).forEach(songId=>delete state.placements[songId]);delete state.tierOrders[id];state.tiers=state.tiers.filter(t=>t.id!==id);},'ランクを削除しました');}
-function toggleTierSettings(){const open=$('tierSettings').classList.toggle('show');$('tierSettingsBtn').setAttribute('aria-expanded',String(open));renderTierSettings();}
+function toggleTierSettings(){const open=$('tierSettings').classList.toggle('show');const button=$('tierSettingsBtn');const status=$('tierEditStatus');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-pressed',String(open));button.textContent=open?'編集を終了する ✓':'ランクを編集する ⚙';button.classList.toggle('is-active',open);status.classList.toggle('is-on',open);status.classList.toggle('is-off',!open);status.querySelector('span:last-child').textContent=open?'編集モード：ON':'編集モード：OFF';if(open)renderTierSettings();}
 function renderTierSettings(){const root=$('tierSettingsList');root.innerHTML='';state.tiers.forEach(t=>{const row=document.createElement('div');row.className='tier-setting';row.innerHTML=`<input type="text" maxlength="12" value="${escapeHtml(t.label)}" data-edit-label="${t.id}" aria-label="${escapeHtml(t.label)}のランク名"><input type="color" value="${t.color}" data-edit-color="${t.id}" aria-label="${escapeHtml(t.label)}の色"><span>${tierSongIds(t.id).length}曲</span><button type="button" class="small-button" data-delete-tier="${t.id}" ${state.tiers.length<=1?'disabled':''}>削除</button>`;root.append(row);});}
 function setMobileView(view){document.body.dataset.mobileView=view;$('libraryTab').classList.toggle('active',view==='library');$('boardTab').classList.toggle('active',view==='board');$('libraryTab').setAttribute('aria-pressed',String(view==='library'));$('boardTab').setAttribute('aria-pressed',String(view==='board'));if(view==='board')window.scrollTo({top:0,behavior:'smooth'});}
 function encodeShare(){const bytes=new TextEncoder().encode(JSON.stringify(state));if(bytes.length>36000)throw new Error('共有データが大きすぎます');let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
@@ -2046,7 +2083,7 @@ function drawWrap(c,text,x,y,max,line){let s='',lines=[];for(const ch of String(
 // Progressive library: works are visible directly below 曲一覧. No separate "add" button is needed.
 // Events
 // Journey setup and deferred / skipped tracks.
-$('journeyContent').addEventListener('click',e=>{const guide=e.target.closest('[data-open-guide]');if(guide){openWelcomeGuide();return;}const output=e.target.closest('[data-ranking-output]');if(output){openRankingTitleDialog(output.dataset.rankingOutput);return;}const select=e.target.closest('[data-select]');if(select){selectSong(select.dataset.select);return;}const play=e.target.closest('[data-play]');if(play){playPreview(play.dataset.play);return;}const restoreTrack=e.target.closest('[data-restore-track]');if(restoreTrack){restoreTrackStatus(restoreTrack.dataset.restoreTrack);return;}const pick=e.target.closest('[data-journey-album]');if(pick&&!pick.disabled){selectJourneyAlbum(pick.dataset.journeyAlbum);return;}const post=e.target.closest('[data-journey-poststage]');if(post){selectOptionalWork();return;}const addExtra=e.target.closest('[data-add-extra-track]');if(addExtra){addAndSelectAdditionalTrack(addExtra.dataset.addExtraTrack);return;}const removeExtra=e.target.closest('[data-remove-extra-track]');if(removeExtra){removeAdditionalTrack(removeExtra.dataset.removeExtraTrack);return;}const finish=e.target.closest('[data-finish-normal]');if(finish){openFinishDialog();return;}const resume=e.target.closest('[data-resume-normal]');if(resume){resumeNormalJourney();return;}const board=e.target.closest('[data-view-board]');if(board){setMobileView('board');$('tierList').scrollIntoView({behavior:'smooth',block:'start'});return;}const back=e.target.closest('[data-return-album-picker]');if(back){returnToAlbumPicker();return;}});
+$('journeyContent').addEventListener('click',e=>{const categorySwitch=e.target.closest('[data-open-extra-category]');if(categorySwitch){const key=categorySwitch.dataset.openExtraCategory;if(state.activeExtraRelease===key)returnToAlbumPicker();else selectOptionalWork(key);return;}const guide=e.target.closest('[data-open-guide]');if(guide){openWelcomeGuide();return;}const output=e.target.closest('[data-ranking-output]');if(output){openRankingTitleDialog(output.dataset.rankingOutput);return;}const select=e.target.closest('[data-select]');if(select){selectSong(select.dataset.select);return;}const play=e.target.closest('[data-play]');if(play){playPreview(play.dataset.play);return;}const restoreTrack=e.target.closest('[data-restore-track]');if(restoreTrack){restoreTrackStatus(restoreTrack.dataset.restoreTrack);return;}const pick=e.target.closest('[data-journey-album]');if(pick&&!pick.disabled){selectJourneyAlbum(pick.dataset.journeyAlbum);return;}const post=e.target.closest('[data-journey-poststage]');if(post){selectOptionalWork();return;}const addExtra=e.target.closest('[data-add-extra-track]');if(addExtra){addAndSelectAdditionalTrack(addExtra.dataset.addExtraTrack);return;}const removeExtra=e.target.closest('[data-remove-extra-track]');if(removeExtra){removeAdditionalTrack(removeExtra.dataset.removeExtraTrack);return;}const finish=e.target.closest('[data-finish-normal]');if(finish){openFinishDialog();return;}const resume=e.target.closest('[data-resume-normal]');if(resume){resumeNormalJourney();return;}const board=e.target.closest('[data-view-board]');if(board){setMobileView('board');$('tierList').scrollIntoView({behavior:'smooth',block:'start'});return;}const back=e.target.closest('[data-return-album-picker]');if(back){returnToAlbumPicker();return;}});
 $('cancelFinishDialog').addEventListener('click',()=>{const d=$('completeRankingDialog');if(d.open)d.close();});$('confirmFinishDialog').addEventListener('click',confirmNormalCompletion);$('completeRankingDialog').addEventListener('click',e=>{if(e.target===$('completeRankingDialog'))$('completeRankingDialog').close();});
 
 $('rankOptions').addEventListener('click',e=>{const restoreUnranked=e.target.closest('[data-restore-unranked]');if(restoreUnranked){restoreUnrankedTrack(restoreUnranked.dataset.restoreUnranked);return;}const set=e.target.closest('[data-set-status]');if(set&&selectedId){markTrackStatus(selectedId,set.dataset.setStatus);return;}const later=e.target.closest('[data-defer-song]');if(later){markTrackStatus(later.dataset.deferSong,'later');return;}const skip=e.target.closest('[data-skip-song]');if(skip){markTrackStatus(skip.dataset.skipSong,'skip');return;}const restore=e.target.closest('[data-restore-status]');if(restore){restoreTrackStatus(restore.dataset.restoreStatus);return;}});
